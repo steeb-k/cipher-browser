@@ -6,7 +6,11 @@ Every value changed here exists to keep this extension from colliding with a
 KeePassXC-Browser install running side by side in the same browser:
 
   * the extension ID separates storage, permissions and the native host
-    allowlist entry;
+    allowlist entry. Firefox takes the ID as written. Chromium derives it
+    from a public key, which is why the Chromium manifests carry one: without
+    it an unpacked extension gets an ID made from the directory it was loaded
+    from, different on every machine, and Cipher could not allow it to start
+    the native messaging host without being told the ID by hand;
   * the name distinguishes the two in about:addons and the toolbar;
   * the keyboard shortcuts must differ because a browser silently drops a
     duplicate suggested_key, which would break shortcuts in whichever
@@ -28,6 +32,21 @@ ROOT = Path(__file__).resolve().parent.parent
 NAME = "Cipher Bridge"
 EXTENSION_ID = "cipher-bridge@steeb-k.github.io"
 AUTHOR = "steeb-k"
+
+# Chromium's "key": the public half of the key pair the extension ID is
+# derived from. It is not a secret. The ID it yields is
+# lgagepfankgfhilohiffgajjgckgleih, which Cipher writes into the native
+# messaging host manifest; the two have to change together. The private half
+# is only needed to pack a .crx that keeps this ID, and is not in this
+# repository.
+CHROMIUM_KEY = (
+    "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtGKZzGoi4nXY1ZHbs+6WGFE6wrI6"
+    "zYfidmnILicYsSIyr31YM0kJ8s17ZlRqu2RCddzAQ76Z3SupgKLcBpStr3VccRL6labuYEO4"
+    "YM/tI5gKIYieEkqzro5x/VEB3Ga0qMwKkLMXnbEzKF0JDGQQXM/ulaPrxf2heJYfW8mvrKx+"
+    "dGIl/sDcZ8N+BOJG/7R+j/nFO/EPupvbY4+teSblxOKMbsvScFD/N8iXheSH1haBioZ326/Z"
+    "bl6eccl8NLhlqUIZCPdXUGg4uHjbLlFlFxd8x16c+/QOL9lBk0XA6kIK0sixOZpe1/rVX8B5"
+    "AYBf6sUtMRIh8R7jQsXkKEE2OwIDAQAB"
+)
 
 # What the extension collects, as addons.mozilla.org asks every new submission
 # to declare: nothing.
@@ -92,6 +111,10 @@ def rebrand(path: Path) -> list[str]:
         if gecko.get("data_collection_permissions") != DATA_COLLECTION:
             gecko["data_collection_permissions"] = DATA_COLLECTION
             changes.append("browser_specific_settings.gecko.data_collection_permissions")
+    elif data.get("key") != CHROMIUM_KEY:
+        # A manifest with no Firefox settings is a Chromium one.
+        data["key"] = CHROMIUM_KEY
+        changes.append("key")
 
     commands = data.get("commands", {})
     for command, (default, mac) in SHORTCUTS.items():

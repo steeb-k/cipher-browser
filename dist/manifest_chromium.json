@@ -193,5 +193,6 @@
         "managed_schema": "managed_storage.json"
     },
     "default_locale": "en",
-    "homepage_url": "https://github.com/steeb-k/cipher-browser"
+    "homepage_url": "https://github.com/steeb-k/cipher-browser",
+    "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtGKZzGoi4nXY1ZHbs+6WGFE6wrI6zYfidmnILicYsSIyr31YM0kJ8s17ZlRqu2RCddzAQ76Z3SupgKLcBpStr3VccRL6labuYEO4YM/tI5gKIYieEkqzro5x/VEB3Ga0qMwKkLMXnbEzKF0JDGQQXM/ulaPrxf2heJYfW8mvrKx+dGIl/sDcZ8N+BOJG/7R+j/nFO/EPupvbY4+teSblxOKMbsvScFD/N8iXheSH1haBioZ326/Zbl6eccl8NLhlqUIZCPdXUGg4uHjbLlFlFxd8x16c+/QOL9lBk0XA6kIK0sixOZpe1/rVX8B5AYBf6sUtMRIh8R7jQsXkKEE2OwIDAQAB"
 }

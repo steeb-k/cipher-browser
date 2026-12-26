@@ -32,17 +32,16 @@ developer mode on, after `tools/stage-manifest.py chromium`.
 
 ### Connecting to Cipher
 
-The browser launches a small proxy that relays messages to Cipher's socket.
-Cipher's repository ships it together with an installer for the native
-messaging host manifest the browser needs:
+The browser launches a small proxy that relays messages to Cipher's socket,
+and has to be told about it by a native messaging host manifest. Cipher
+writes that manifest itself, for Firefox, LibreWolf, Chromium, Chrome, Brave,
+Vivaldi and Edge, whenever browser integration is on.
 
-```
-tools/install-native-host.py --install            # Firefox
-tools/install-native-host.py --browser chromium   # see the note it prints
-```
+Turn browser integration on in Cipher's preferences, then press *Connect* in
+the extension's toolbar popup and name the association when Cipher asks.
 
-Turn browser integration on in Cipher, then press *Connect* in the
-extension's toolbar popup and name the association when Cipher asks.
+A browser installed as a Flatpak or a Snap cannot start a program outside
+its own sandbox, so it cannot reach Cipher.
 
 ## How it works
 
