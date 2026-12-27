@@ -159,11 +159,12 @@ options.initGeneralSettings = async function() {
     });
 
     $('#tab-general-settings input#clearCredentialTimeout').addEventListener('change', async function(e) {
-        if (e.target.valueAsNumber < 0 || e.target.valueAsNumber > 3600) {
+        const timeoutValue = e.target.valueAsNumber;
+        if (!Number.isInteger(timeoutValue) || timeoutValue < 0 || timeoutValue > 3600) {
             return;
         }
 
-        options.settings['clearCredentialsTimeout'] = e.target.valueAsNumber;
+        options.settings['clearCredentialsTimeout'] = timeoutValue;
         await options.saveSettings();
     });
 
@@ -213,10 +214,57 @@ options.initGeneralSettings = async function() {
     });
 
     // Connection method
-    $('#tab-general-settings select#connectionMethod').value = options.settings['connectionMethod'];
+    const connectionMethod = options.settings['connectionMethod'];
+    if (connectionMethod === 'nativemessaging') {
+        $('#tab-general-settings #webSocketPortOption').hide();
+    }
+    $('#tab-general-settings select#connectionMethod').value = connectionMethod;
     $('#tab-general-settings select#connectionMethod').addEventListener('change', async function(e) {
+        $('#optionsConnectionError').hide();
         options.settings['connectionMethod'] = e.currentTarget.value;
         await options.saveSettings();
+
+        if (options.settings['connectionMethod'] === 'nativemessaging') {
+            $('#tab-general-settings #webSocketPortOption').hide();
+        } else {
+            $('#tab-general-settings #webSocketPortOption').show();
+        }
+    });
+    $('#tab-general-settings input#webSocketPort').value = options.settings['webSocketPort'];
+    $('#tab-general-settings input#webSocketPort').addEventListener('change', async function(e) {
+        $('#tab-general-settings #webSocketPortInvalidFeedback').hide();
+        const port = e.target.valueAsNumber;
+        if (!Number.isInteger(port) || port < 0 || port > 65535) {
+            $('#tab-general-settings #webSocketPortInvalidFeedback').show();
+            return;
+        }
+
+        options.settings['webSocketPort'] = port;
+        await options.saveSettings();
+    });
+
+    $('#webSocketReconnectButton').addEventListener('click', async function() {
+        const result = await browser.runtime.sendMessage({ action: 'reconnect' }).catch(err => {
+            console.log(err);
+        });
+
+        const connectionMethod = options.settings['connectionMethod'];
+        const connectionErrorElement = $('span#optionsConnectionError');
+        connectionErrorElement.hide();
+
+        if (!result) {
+            // Cannot connect to proxy at all
+            connectionErrorElement.textContent = connectionMethod === 'nativemessaging'
+                ? tr('optionsNativeMessagingError')
+                : tr('optionsWebSocketError');
+            connectionErrorElement.show();
+        } else if (result?.keePassXCAvailable === false) {
+            // Connected to proxy, but KeePassXC is not found
+            connectionErrorElement.textContent = tr('errorMessageTimeout');
+            connectionErrorElement.show();
+        }
+
+        browser.runtime.sendMessage({ action: 'update_popup' });
     });
 
     // Default group
@@ -246,6 +294,10 @@ options.initGeneralSettings = async function() {
     });
 
     $('#passkeysFallback').disabled = options.settings['passkeys'] === false;
+
+    $('#permissionsPolicyObjectChecker').hidden =
+        // https://www.w3.org/TR/permissions-policy/#the-policy-object
+        Boolean(document.featurePolicy || document.permissionsPolicy);
 
     let temporarySettings;
     const dialogImportSettingsModal = new bootstrap.Modal('#dialogImportSettings',
@@ -305,6 +357,7 @@ options.initGeneralSettings = async function() {
         if (temporarySettings) {
             options.settings = temporarySettings;
             options.saveSettings();
+            location.reload();
         }
     });
 
@@ -469,9 +522,12 @@ options.initConnectedDatabases = function() {
                 return;
             }
 
-            for (const hash in hashList) {
-                const newHash = Object.keys(options.keyRing).find(h => h !== hash);
-                addHashToTable(newHash);
+            // Add new hash to the list
+            const keyRingSet = new Set(Object.keys(options.keyRing));
+            const hashListSet = new Set(Object.keys(hashList));
+            const newHash = keyRingSet.difference(hashListSet);
+            if (newHash.size > 0) {
+                addHashToTable(newHash.values().next().value);
             }
         }
     });

@@ -184,7 +184,7 @@
         "description": "Attestation not supported."
     },
     "errorMessagePasskeysCredentialIsExcluded": {
-        "message": "Passkey not registered due to an existing credential. Remove the existing credential to continue.",
+        "message": "La passkey non è stata registrata a causa di una credenziale già esistente. Rimuovi la credenziale esistente per continuare.",
         "description": "Passkey not registered due to an existing credential. Remove the existing credential to continue."
     },
     "errorMessagePasskeysRequestCanceled": {
@@ -235,9 +235,25 @@
         "message": "user.id non corrisponde alla lunghezza richiesta.",
         "description": "user.id does not match the required length."
     },
+    "errorMessagePasskeysEvalByCredentialNotSupported": {
+        "message": "evalByCredential non è supportato in fase di registrazione.",
+        "description": "evalByCredential is not supported at registration."
+    },
+    "errorMessagePasskeysEvalByCredentialNotEmpty": {
+        "message": "evalByCredential non è vuoto, mentre allowedCredentials lo è.",
+        "description": "evalByCredential is not empty, but allowedCredentials is."
+    },
+    "errorMessagePasskeysEvalByCredentialNotFound": {
+        "message": "L'ID delle credenziali fornito in evalByCredential non è stato trovato.",
+        "description": "Credential ID provided in evalByCredential not found."
+    },
     "errorMessagePasskeysContextIsNotSecure": {
         "message": "Contesto non sicuro.",
         "description": "Context is not secure."
+    },
+    "errorMessageCannotUseReferences": {
+        "message": "Il nome utente, la password o l'URL non possono contenere riferimenti.",
+        "description": "Username, password or URL cannot contain references."
     },
     "errorNotConnected": {
         "message": "Non connesso a KeePassXC",
@@ -710,6 +726,18 @@
         "message": "Salva",
         "description": "Save button text."
     },
+    "optionsButtonReconnect": {
+        "message": "Riconnetti",
+        "description": "Reconnect button text."
+    },
+    "optionsWebSocketError": {
+        "message": "Impossibile connettersi alla porta WebSocket.",
+        "description": "Cannot connect to WebSocket port text."
+    },
+    "optionsNativeMessagingError": {
+        "message": "Non è possibile connettersi a keepassxc-proxy usando la messaggistica nativa.",
+        "description": "Cannot connect to keepassxc-proxy using native messaging text."
+    },
     "optionsButtonConnect": {
         "message": "Connetti",
         "description": "Connect button text."
@@ -875,15 +903,15 @@
         "description": "Allow filling HTTP Basic Auth credentials checkbox text."
     },
     "optionsConnectionMethod": {
-        "message": "Connection method",
+        "message": "Metodo di connessione",
         "description": "Connection method selection text."
     },
     "optionsConnectionMethodHelpText": {
-        "message": "If native messaging is blocked in your browser, you can switch to a direct WebSocket sonnection. The feature must be enabled from KeePassXC side to work. Browser restart is required.",
+        "message": "Se la messaggistica nativa è bloccata nel tuo browser, puoi passare a una connessione WebSocket diretta. Questa funzionalità deve essere abilitata da KeePassXC per funzionare. È necessario riavviare il browser.",
         "description": "Connection method help text."
     },
     "optionsConnectionMethodNativeMessaging": {
-        "message": "Native messaging",
+        "message": "Messaggistica nativa",
         "description": "Native messaging option for Connection method."
     },
     "optionsConnectionMethodWebSocket": {
@@ -974,6 +1002,14 @@
         "message": "Aggiungi un'icona ai campi di input riconosciuti come OTP/2FA.",
         "description": "OTP field icon option help text."
     },
+    "optionsCheckboxHideTOTPIconsWithoutCredentials": {
+        "message": "Nascondi le icone TOTP senza credenziali",
+        "description": "Hide TOTP icons without credentials checkbox text."
+    },
+    "optionsHideTOTPIconsWithoutCredentialsHelpText": {
+        "message": "Se non vengono trovate credenziali con TOTP, l'icona viene nascosta. Disabilitando l'opzione verrà sempre mostrata l'icona.",
+        "description": "Hide TOTP icons without credentials help text."
+    },
     "optionsHideIconsAlertText": {
         "message": "Puoi nascondere le icone manualmente quando occorre con Maiusc+Clic",
         "description": "Hide icons alert text text."
@@ -1053,6 +1089,14 @@
     "optionsClearCredentialsTimeoutHelpText": {
         "message": "Le credenziali sono cancellate dalle schede in background dopo il timeout e le autorizzazioni per quelle pagine verranno richieste di nuovo. ",
         "description": "Clear credentials timeout help text."
+    },
+    "optionsWebSocketPort": {
+        "message": "Porta WebSocket (predefinita: 7580)",
+        "description": "WebSocket port"
+    },
+    "optionsIncorrectWebSocketPort": {
+        "message": "Porta WebSocket errata.",
+        "description": "Incorrect WebSocket port text."
     },
     "optionsVersionInfoText": {
         "message": "Per recuperare le credenziali KeePassXC-Browser richiede KeePassXC.",
@@ -1425,6 +1469,14 @@
     "optionsPasskeysEnableHelpText": {
         "message": "Abilita il supporto alla Web Authentication.",
         "description": "Passkeys option help text."
+    },
+    "optionsPermissionsPolicyObjectWarning": {
+        "message": "L'API dell'oggetto Autorizzazioni Policy è disabilitata nel tuo browser. Le chiavi di accesso non funzioneranno su alcuni siti web.",
+        "description": "Passkeys settings warning text. \"Permissions Policy object API\" probably better not to translate (for unambiguous identification)"
+    },
+    "optionsPermissionsPolicyObjectWarningLink": {
+        "message": "Informazione sulla modifica delle impostazioni.",
+        "description": "\"Settings change information\" link to website"
     },
     "optionsPasskeysEnableFallback": {
         "message": "Abilita alternativa alla passkey",

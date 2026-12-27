@@ -20,14 +20,29 @@ kpxcObserverHelper.ignoredNodeNames = [
     'HTML',
     'IMG',
     'LINK',
+    'META',
     'SCRIPT',
+    'TIME',
     'VIDEO',
 ];
 
 kpxcObserverHelper.ignoredPartialNodeNames = [
+    'AC-PUBLISH',
+    'AC-TRACK',
+    'COMMENT-BODY-HEADER',
+    'CUJ-TRACKER',
+    'FACEPLATE-EXPANDABLE',
+    'FACEPLATE-LOADER',
+    'FACEPLATE-PARTIAL',
+    'FACEPLATE-TRACKER',
+    'REDDIT-CHAT',
     'REDDIT-PDP',
     'RENDER-TEMPLATE',
     'SHREDDIT',
+];
+
+kpxcObserverHelper.ignoredClassNames = [
+    'faceplate-internal-input'
 ];
 
 kpxcObserverHelper.ignoredNodeTypes = [
@@ -43,6 +58,7 @@ kpxcObserverHelper.ignoredNodeTypes = [
 kpxcObserverHelper.inputTypes = [
     'text',
     'email',
+    'mail', // Note: Not a standard
     'password',
     'tel',
     'number',
@@ -74,6 +90,9 @@ kpxcObserverHelper.initObserver = async function() {
         }
 
         const styleMutations = [];
+        const addedNodes = new Set();
+        let nodesRemoved = false;
+
         for (const mut of mutations) {
             if (kpxcObserverHelper.ignoredNode(mut.target)) {
                 continue;
@@ -90,11 +109,9 @@ kpxcObserverHelper.initObserver = async function() {
 
             if (mut.type === 'childList') {
                 mut.addedNodes.forEach(function (node) {
-                    kpxcObserverHelper.handleObserverAdd(node);
+                    addedNodes.add(node);
                 });
-                mut.removedNodes.forEach(function (node) {
-                    kpxcObserverHelper.handleObserverRemove(node);
-                });
+                nodesRemoved = mut.removedNodes?.length > 0;
             } else if (mut.type === 'attributes' && (mut.attributeName === 'class' || mut.attributeName === 'style')) {
                 // Only accept targets with forms
                 const forms = matchesWithNodeName(mut.target, 'FORM')
@@ -105,17 +122,27 @@ kpxcObserverHelper.initObserver = async function() {
                 }
 
                 // There's an issue here. We cannot know for sure if the class attribute if added or removed.
-                kpxcObserverHelper.handleObserverAdd(mut.target);
+                addedNodes.add(mut.target);
             }
         }
 
-        // Handle cached style mutations
+        // Add cached style mutations to the list
         for (const styleMut of styleMutations) {
             if (styleMut.display !== 'none' && styleMut.display !== '') {
-                kpxcObserverHelper.handleObserverAdd(styleMut.target);
-            } else {
-                kpxcObserverHelper.handleObserverRemove(styleMut.target);
+                addedNodes.add(styleMut.target);
+                continue;
             }
+            nodesRemoved = true;
+        }
+
+        // Handle all nodes that were added, or cached in styleMutations
+        for (const target of addedNodes) {
+            kpxcObserverHelper.handleObserverAdd(target);
+        }
+
+        // Run delete icons check if nodes were added or removed
+        if (addedNodes.size > 0 || nodesRemoved) {
+            kpxcIcons.deleteAllHiddenIcons();
         }
     });
 
@@ -160,11 +187,16 @@ kpxcObserverHelper.cacheStyle = function(mut, styleMutations, mutationCount) {
     }
 };
 
+kpxcObserverHelper.inputTypeIsAccepted = function(elem) {
+    return elem && kpxcObserverHelper.inputTypes.includes(elem?.getLowerCaseAttribute('type'));
+};
+
 // Gets input fields from the target
 kpxcObserverHelper.getInputs = function(target, ignoreVisibility = false) {
     // Basic check for input element
-    const inputAllowed = (elem) => !elem.disabled
-        && elem.getLowerCaseAttribute('type') !== 'hidden'
+    const inputAllowed = (elem) => elem && !elem.disabled
+        && kpxcObserverHelper.inputTypeIsAccepted(elem)
+        && !hasIgnoredClassNames(elem)
         && !kpxcObserverHelper.alreadyIdentified(elem);
 
     // Ignores target element if it's not an element node
@@ -172,7 +204,7 @@ kpxcObserverHelper.getInputs = function(target, ignoreVisibility = false) {
         return [];
     }
 
-    // Filter out any input fields with type 'hidden' right away
+    // Filter out any input fields with unwanted types right away
     let inputFields = [];
     target.childElementCount > 0 && target.querySelectorAll('input')?.forEach((elem) => {
         if (inputAllowed(elem)) {
@@ -180,6 +212,7 @@ kpxcObserverHelper.getInputs = function(target, ignoreVisibility = false) {
         }
     });
 
+    // If target is already an input field
     if (matchesWithNodeName(target, 'input')) {
         inputFields.push(target);
     }
@@ -214,18 +247,14 @@ kpxcObserverHelper.getInputs = function(target, ignoreVisibility = false) {
         inputFields = inputFields.slice(0, MAX_INPUTS);
     }
 
-    // Only include input fields that match with kpxcObserverHelper.inputTypes
+    // Only include input fields that are visible
     const inputs = [];
     for (const field of inputFields) {
-        if ((!ignoreVisibility && !kpxcFields.isVisible(field))
-            || kpxcFields.isSearchField(field)) {
+        if ((!ignoreVisibility && !kpxcFields.isVisible(field)) || kpxcFields.isSearchField(field)) {
             continue;
         }
 
-        const type = field.getLowerCaseAttribute('type');
-        if (kpxcObserverHelper.inputTypes.includes(type)) {
-            inputs.push(field);
-        }
+        inputs.push(field);
     }
 
     logDebug('Input fields found:', inputs);
@@ -299,22 +328,6 @@ kpxcObserverHelper.handleObserverAdd = async function(target) {
 
         kpxc.prepareCredentials();
     }
-
-    kpxcIcons.deleteAllHiddenIcons();
-};
-
-// Removes monitored elements
-kpxcObserverHelper.handleObserverRemove = function(target) {
-    if (kpxcObserverHelper.ignoredElement(target)) {
-        return;
-    }
-
-    const inputs = kpxcObserverHelper.getInputs(target, true);
-    if (inputs.length === 0) {
-        return;
-    }
-
-    kpxcIcons.deleteAllHiddenIcons();
 };
 
 // Handles CSS transitionend event
@@ -362,7 +375,9 @@ const getShadowDOM = function(elem) {
     }
 
     try {
-        return elem.openOrClosedShadowRoot ? elem.openOrClosedShadowRoot : browser.dom.openOrClosedShadowRoot(elem);
+        return 'openOrClosedShadowRoot' in elem
+            ? elem.openOrClosedShadowRoot
+            : browser.dom.openOrClosedShadowRoot(elem);
     } catch (_e) {
         return elem.shadowRoot;
     }
@@ -387,7 +402,9 @@ const traverseShadowDOM = function(target, inputFields) {
     while (currentNode) {
         if (!kpxcObserverHelper.ignoredNode(currentNode)
             && matchesWithNodeName(currentNode, 'input')
-            && !kpxcObserverHelper.alreadyIdentified(currentNode)) {
+            && kpxcObserverHelper.inputTypeIsAccepted(currentNode)
+            && !kpxcObserverHelper.alreadyIdentified(currentNode)
+            && !hasIgnoredClassNames(currentNode)) {
             inputFields.push(currentNode);
         }
 
@@ -406,3 +423,5 @@ const traverseShadowDOM = function(target, inputFields) {
         currentNode = treeWalker?.nextNode();
     }
 };
+
+const hasIgnoredClassNames = (elem) => kpxcObserverHelper.ignoredClassNames.some(e => elem.classList?.contains(e));

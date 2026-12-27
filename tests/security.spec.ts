@@ -209,7 +209,7 @@ for (const interrupted of [ false, true ]) {
                 browser: {
                     storage: { local: { get: async () => ({ keyRing: {} }), set: async () => {} } },
                     i18n: { getMessage: (key: string) => key },
-                    tabs: { query: async () => [ { id: 1 } ], sendMessage: async (id: number, message: any) => sent.push([ id, message ]) },
+                    tabs: { query: async ({ currentWindow }: any) => currentWindow ? [ { id: 1 } ] : [], sendMessage: async (id: number, message: any) => sent.push([ id, message ]) },
                 },
                 browserAction: { showDefault: () => {} },
                 navigator: { locks: { request: async (_name: string, callback: any) => callback() } },
@@ -293,6 +293,170 @@ test('A page hidden while the safe opens looks again when it reappears', async (
     expect(listeners[0][2]).toMatchObject({ once: true });
     listeners[0][1]();
     expect(activated).toBe(1);
+});
+
+//--------------------------------------------------------------------------
+// Submitted credentials
+//--------------------------------------------------------------------------
+
+test('A content script can remove the submitted credentials of its tab', async () => {
+    const stored = new Map<string, any>();
+    const { kpxcEvent } = load([ 'background/credentials.js', 'background/event.js' ], [ 'kpxcEvent' ], {
+        browser: { storage: { session: {
+            get: async (key: string) => ({ [key]: stored.get(key) }),
+            set: async (items: object) => Object.entries(items).forEach(([ key, value ]) => stored.set(key, value)),
+            remove: async (key: string) => stored.delete(key),
+        } } },
+        // Only named in the table of message handlers
+        browserAction: {},
+        keepass: {},
+        page: {},
+    });
+    const send = (action: string, args?: any[]) => kpxcEvent.onMessage({ action, args }, { tab: { id: 7 } });
+
+    await send('page_set_submitted', [ true, 'u', 'p', 'https://example.com', [] ]);
+    expect((await send('page_get_submitted')).password).toBe('p');
+    await send('page_clear_submitted');
+    expect(stored.size).toBe(0);
+});
+
+test('Submitted credentials are dropped after five minutes', async () => {
+    const stored = new Map<string, any>();
+    const timers: any[] = [];
+    let now = 1000;
+    const { credentials } = load([ 'background/credentials.js' ], [ 'credentials' ], {
+        browser: { storage: { session: {
+            get: async (key: string) => stored.has(key) ? { [key]: stored.get(key) } : {},
+            set: async (items: object) => Object.entries(items).forEach(([ key, value ]) => stored.set(key, value)),
+            remove: async (key: string) => stored.delete(key),
+        } } },
+        Date: { now: () => now },
+        setTimeout: (callback: any, delay: number) => timers.push([ callback, delay ]),
+    });
+    const tab = { id: 7 };
+    const submit = (password: string) => credentials.setSubmittedCredentials(tab, [ true, 'u', password, 'https://example.com', [] ]);
+
+    await submit('first');
+    expect(timers[0][1]).toBe(5 * 60 * 1000);
+    now += 1000;
+    await submit('second');
+
+    // The first timer leaves the later submission alone
+    await timers[0][0]();
+    expect((await credentials.getSubmittedCredentials(tab)).password).toBe('second');
+    await timers[1][0]();
+    expect(stored.size).toBe(0);
+
+    // Without the timer, as after the background script was suspended
+    await submit('third');
+    now += 5 * 60 * 1000 + 1;
+    expect(await credentials.getSubmittedCredentials(tab)).toBeUndefined();
+    expect(stored.size).toBe(0);
+});
+
+//--------------------------------------------------------------------------
+// Icons
+//--------------------------------------------------------------------------
+
+const loadIcons = (called: boolean, credentials: object[], hide = true) => load(
+    [ 'content/icon-handler.js', 'content/totp-field.js' ],
+    [ 'kpxcIcons', 'kpxcTOTPIcons' ],
+    {
+        _called: { retrieveCredentials: called },
+        DatabaseState: {},
+        Icon: class {
+            inputField: any;
+            initField(field: any) {
+                this.inputField = field;
+            }
+        },
+        kpxc: { credentials, entryHasTotp: (c: any) => c.totp, settings: { hideTOTPIconsWithoutCredentials: hide } },
+        kpxcFields: {},
+        kpxcUsernameIcons: {},
+        kpxcPasswordIcons: {},
+        window: { addEventListener: () => {} },
+    });
+
+test('TOTP icons are hidden only when credentials without TOTP were found', async () => {
+    const display = (...args: [ boolean, object[], boolean? ]) => {
+        const icon = { style: { display: '' } };
+        loadIcons(...args).kpxcIcons.setTOTPIconVisibility(icon);
+        return icon.style.display;
+    };
+
+    expect(display(true, [ { totp: '123456' } ])).toBe('block');
+    expect(display(true, [ { totp: '' } ])).toBe('none');
+    expect(display(true, [])).toBe('none');
+    // Not asked for yet, as on a page with nothing but a TOTP field
+    expect(display(false, [])).toBe('block');
+    expect(display(true, [], false)).toBe('block');
+});
+
+test('A TOTP field gets one icon however often it is identified', async () => {
+    const { kpxcIcons, kpxcTOTPIcons } = loadIcons(true, []);
+    kpxcTOTPIcons.isValid = () => true;
+
+    const field = {};
+    kpxcTOTPIcons.icons.push({ inputField: field });
+    kpxcIcons.icons.push({ field, iconType: kpxcIcons.iconTypes.TOTP });
+    await kpxcIcons.addIcon(field, kpxcIcons.iconTypes.TOTP);
+    kpxcTOTPIcons.newIcon(field, 0, true);
+
+    expect(kpxcTOTPIcons.icons).toHaveLength(1);
+    expect(kpxcIcons.icons).toHaveLength(1);
+});
+
+test('The toolbar icon is updated in every window', async () => {
+    const shown: number[] = [];
+    const { keepass } = load([ 'common/global.js', 'background/keepass.js' ], [ 'keepass' ], {
+        browser: {
+            storage: { local: { get: async () => ({ keyRing: {} }) } },
+            tabs: { query: async (filter: any) => filter.active && filter.currentWindow === undefined ? [ { id: 1 }, { id: 5 } ] : [] },
+        },
+        browserAction: { showDefault: (tab: any) => shown.push(tab?.id) },
+        page: {},
+        tabs: { tabList: new Map([ [ 1, {} ], [ 5, {} ] ]) },
+    });
+    await keepass.updatePopup();
+
+    expect(shown).toEqual([ 1, 5 ]);
+});
+
+//--------------------------------------------------------------------------
+// WebSocket
+//--------------------------------------------------------------------------
+
+test('Imported settings cannot point the WebSocket connection at KeePassXC', async () => {
+    const opened: string[] = [];
+    const { keepassClient } = load([ 'common/global.js', 'background/client.js' ], [ 'keepassClient' ], {
+        browser: { i18n: { getMessage: (key: string) => key } },
+        page: { settings: { webSocketPort: 7580 } },
+        keepass: {},
+        logError: () => {},
+        WebSocket: class {
+            constructor(url: string) {
+                opened.push(url);
+            }
+
+            addEventListener() {}
+        },
+    });
+    keepassClient.connectToWebSocket();
+
+    expect(opened).toEqual([ 'ws://localhost:7581' ]);
+});
+
+test('Stored settings cannot select the WebSocket connection', async () => {
+    const stored: any = { settings: { connectionMethod: 'websocket', webSocketPort: 7580 } };
+    const { page } = load([ 'common/global.js', 'background/page.js' ], [ 'page' ], {
+        browser: { storage: { local: { get: async () => structuredClone(stored), set: async (items: object) => Object.assign(stored, items) } } },
+        chrome: { storage: {} },
+        logError: () => {},
+        debugLogMessage: () => {},
+    });
+
+    expect((await page.initSettings()).connectionMethod).toBe('nativemessaging');
+    expect(stored.settings.connectionMethod).toBe('nativemessaging');
 });
 
 //--------------------------------------------------------------------------

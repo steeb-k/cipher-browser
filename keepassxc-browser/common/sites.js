@@ -77,7 +77,10 @@ kpxcSites.exceptionFound = function(identifier, field) {
 
     if (document.location.origin === 'https://idmsa.apple.com'
         && ((typeof identifier === 'string' && identifier === 'password_text_field')
-        || (typeof identifier === 'object' && [ 'password', 'form-row', 'show-password' ].every(c => identifier.contains(c))))) {
+        || (typeof identifier === 'object'
+            && ([ 'password', 'form-row', 'show-password' ].every(c => identifier.contains(c))
+                || [ 'password', 'show-password', 'show-placeholder' ].every(c => identifier.contains(c)))
+        ))) {
         return true;
     } else if (document.location.origin.startsWith('https://signin.ebay.')
                && (identifier === 'null' || identifier?.value === 'null' || identifier === 'pass')) {
@@ -112,6 +115,14 @@ kpxcSites.exceptionFound = function(identifier, field) {
         && ((field?.style?.opacity === '1' && field?.style?.willChange === 'auto') || identifier === 'password')) {
         return true;
     } else if (document.location.origin === 'https://www.paypal.com' && field?.id === 'splitPassword') {
+        return true;
+    } else if (document.location.origin === 'https://app.fastmail.com'
+        && [ 'v-TextInput', 'is-focused', 'v-TextInput--standard' ].every(c => identifier.contains(c))) {
+        return true;
+    } else if (
+        (document.location.origin === 'https://auth.gmx.net'
+            || document.location.origin === 'https://auth.web.de')
+        && field?.nodeName === 'LUX-PASSWORD') {
         return true;
     }
 
@@ -164,6 +175,14 @@ kpxcSites.totpExceptionFound = function(field) {
     if (document.location.href === 'https://twitter.com/i/flow/login'
         && field.autocomplete === 'on' && field.dir === 'auto'
         && field.name === 'text' && field.type === 'text') {
+        return true;
+    } else if (
+        [
+            'https://login.live.com',
+            'https://login.microsoftonline.com',
+            'https://outlook.live.com'
+        ].includes(document.location.origin)
+        && field?.getAttribute('aria-describedby')?.includes('validationMessage')) {
         return true;
     }
 

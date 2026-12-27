@@ -31,6 +31,7 @@ const defaultSettings = {
     // pushes an icon-color signal when it changes. Stored so the toolbar icon is
     // right from the moment the browser starts, before any connection exists.
     iconColor: 'pink',
+    hideTOTPIconsWithoutCredentials: true,
     passkeys: false,
     passkeysFallback: true,
     redirectAllowance: 3,
@@ -47,6 +48,7 @@ const defaultSettings = {
     useObserver: true,
     usePredefinedSites: true,
     usePasswordGeneratorIcons: false,
+    webSocketPort: 7581 // Unused: see WEBSOCKET_PORT in client.js
 };
 
 const AUTO_SUBMIT_TIMEOUT = 5000;
@@ -65,9 +67,6 @@ page.isSafari = false;
 page.manualFill = ManualFill.NONE;
 page.menuContexts = [ 'editable' ];
 page.passwordFilled = false;
-page.redirectCount = 0;
-page.submitted = false;
-page.submittedCredentials = {};
 
 page.popupData = {
     iconType: 'normal',
@@ -99,6 +98,10 @@ page.initSettings = async function() {
 
         page.settings = item.settings;
         page.settings.autoReconnect = false;
+
+        // Cipher has no WebSocket server, and the option to switch back is hidden. Imported or managed
+        // settings may still ask for it.
+        page.settings.connectionMethod = ConnectionMethod.NATIVE_MESSAGING;
 
         // Set default settings if needed
         for (const [ key, value ] of Object.entries(defaultSettings)) {
@@ -178,20 +181,6 @@ page.clearAllLogins = function() {
     });
 };
 
-page.setSubmittedCredentials = function(submitted, username, password, url, oldCredentials, tabId) {
-    page.submittedCredentials.submitted = submitted;
-    page.submittedCredentials.username = username;
-    page.submittedCredentials.password = password;
-    page.submittedCredentials.url = url;
-    page.submittedCredentials.oldCredentials = oldCredentials;
-    page.submittedCredentials.tabId = tabId;
-};
-
-page.clearSubmittedCredentials = async function() {
-    page.submitted = false;
-    page.submittedCredentials = {};
-};
-
 // Retrieves the credentials. Returns cached values when found.
 // Page reload or tab switch clears the cache.
 // If the retrieval is forced (from Credential Banner), get new credentials normally.
@@ -254,20 +243,6 @@ page.getBannerPosition = async function(tab) {
 page.setBannerPosition = async function(tab, position) {
     page.settings.bannerPosition = position;
     await browser.storage.local.set({ 'settings': page.settings });
-};
-
-page.getSubmitted = async function(tab) {
-    // Do not return any credentials if the tab ID does not match.
-    if (tab?.id !== page.submittedCredentials.tabId) {
-        return {};
-    }
-
-    return page.submittedCredentials;
-};
-
-page.setSubmitted = async function(tab, args = []) {
-    const [ submitted, username, password, url, oldCredentials ] = args;
-    page.setSubmittedCredentials(submitted, username, password, url, oldCredentials, tab.id);
 };
 
 page.getAutoSubmitPerformed = async function(tab) {

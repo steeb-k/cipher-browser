@@ -6,6 +6,7 @@ keepassClient.messageTimeout = 500; // Milliseconds
 keepassClient.nativeHostName = 'io.github.steeb_k.cipher_bridge';
 keepassClient.nativePort = null;
 keepassClient.webSocket = null;
+keepassClient.webSocketHeartBeat = -1;
 
 // Deliberately not KeePassXC's 7580. Cipher serves no WebSocket transport, so
 // leaving the original port would mean that selecting the WebSocket connection
@@ -49,6 +50,10 @@ const kpErrors = {
     PASSKEYS_UNKNOWN_ERROR: 31,
     PASSKEYS_INVALID_CHALLENGE: 32,
     PASSKEYS_INVALID_USER_ID: 33,
+    CANNOT_USE_REFERENCES: 34,
+    PASSKEYS_EVAL_BY_CREDENTIAL_NOT_SUPPORTED: 35,
+    PASSKEYS_EVAL_BY_CREDENTIAL_NOT_EMPTY: 36,
+    PASSKEYS_EVAL_BY_CREDENTIAL_NOT_FOUND: 37,
 
     errorMessages: {
         0: { msg: tr('errorMessageUnknown') },
@@ -85,6 +90,10 @@ const kpErrors = {
         31: { msg: tr('errorMessagePasskeysUnknownError') },
         32: { msg: tr('errorMessagePasskeysInvalidChallenge') },
         33: { msg: tr('errorMessagePasskeysInvalidUserId') },
+        34: { msg: tr('errorMessageCannotUseReferences') },
+        35: { msg: tr('errorMessagePasskeysEvalByCredentialNotSupported') },
+        36: { msg: tr('errorMessagePasskeysEvalByCredentialNotEmpty') },
+        37: { msg: tr('errorMessagePasskeysEvalByCredentialNotFound') }
     },
 
     getError(errorCode) {
@@ -466,6 +475,10 @@ keepassClient.onNativeMessage = function(response) {
 // WebSocket related
 //--------------------------------------------------------------------------
 
+keepassClient.sendWebSocketHeartBeat = function() {
+    keepassClient.webSocket.send(JSON.stringify({ type: 'ping' }));
+};
+
 keepassClient.connectToWebSocket = async function() {
     return new Promise((resolve, reject) => {
         if (keepassClient.webSocket) {
@@ -475,23 +488,31 @@ keepassClient.connectToWebSocket = async function() {
         console.log(`${EXTENSION_NAME}: Connecting to WebSocket`);
     
         try {
+            // Not page.settings.webSocketPort: imported KeePassXC-Browser settings would point it at KeePassXC
             keepassClient.webSocket = new WebSocket(`ws://localhost:${WEBSOCKET_PORT}`);
+
             keepassClient.webSocket.addEventListener('close', (event) => {
                 logError('Close WebSocket:', event);
                 onDisconnected();
+                clearInterval(keepassClient.webSocketHeartBeat);
                 reject();
             });
+
             keepassClient.webSocket.addEventListener('error', (event) => {
                 logError('WebSocket error:', event);
                 onDisconnected();
                 reject();
             });
+
             keepassClient.webSocket.addEventListener('message', (event) => {
                 keepassClient.onNativeMessage(JSON.parse(event?.data));
             });
+
             keepassClient.webSocket.addEventListener('open', (event) => {
                 console.log(`${EXTENSION_NAME}: WebSocket connected`);
                 keepass.isConnected = true;
+                clearInterval(keepassClient.webSocketHeartBeat);
+                keepassClient.webSocketHeartBeat = setInterval(keepassClient.sendWebSocketHeartBeat, 25000);
                 resolve();
             });
         } catch (_e) {

@@ -27,7 +27,7 @@ keepass.requiredKeePassXC = '2.6.0';
 keepass.serverPublicKey = '';
 
 const DEFAULT_FETCH_TIMEOUT = 5000; // ms
-const MAX_RELATED_ORIGIN_LABELS = 60;
+const MAX_RELATED_ORIGIN_LABELS = 300;
 
 const kpActions = {
     SET_LOGIN: 'set-login',
@@ -67,6 +67,12 @@ keepass.addCredentials = async function(tab, args = []) {
 keepass.updateCredentials = async function(tab, args = []) {
     try {
         const [ entryId, username, password, url, group, groupUuid ] = args;
+
+        if (containsPlaceholder(username) || containsPlaceholder(password) || containsPlaceholder(url)) {
+            logError('References are not allowed in username, password or URL');
+            return CreationError.REFERENCES;
+        }
+
         const taResponse = await keepass.testAssociation(tab);
         if (!taResponse) {
             browserAction.showDefault(tab);
@@ -104,12 +110,12 @@ keepass.updateCredentials = async function(tab, args = []) {
             // KeePassXC versions lower than 2.5.0 will have an empty parsed.error
             let successMessage = response.error;
             if (response.error === 'success' || response.error === '') {
-                successMessage = entryId ? 'updated' : 'created';
+                successMessage = entryId ? CreationError.UPDATED : CreationError.CREATED;
             }
 
             return successMessage;
         } else {
-            return 'error';
+            return CreationError.GENERAL;
         }
     } catch (err) {
         logError(`updateCredentials failed: ${err}`);
@@ -648,7 +654,7 @@ keepass.passkeysRegister = async function(tab, args = []) {
         const taResponse = await keepass.testAssociation(tab, [ false ]);
         if (!taResponse || !keepass.isConnected || args.length < 2) {
             browserAction.showDefault(tab);
-            return [];
+            return null;
         }
 
         const kpAction = kpActions.PASSKEYS_REGISTER;
@@ -672,10 +678,10 @@ keepass.passkeysRegister = async function(tab, args = []) {
         }
 
         browserAction.showDefault(tab);
-        return [];
+        return null;
     } catch (err) {
         logError(`passkeysRegister failed: ${err}`);
-        return [];
+        return null;
     }
 };
 
@@ -684,14 +690,14 @@ keepass.passkeysGet = async function(tab, args = []) {
         const taResponse = await keepass.testAssociation(tab, [ false ]);
         if (!taResponse || !keepass.isConnected || args.length < 2) {
             browserAction.showDefault(tab);
-            return [];
+            return null;
         }
 
         const kpAction = kpActions.PASSKEYS_GET;
         const nonce = keepassClient.getNonce();
         const [ publicKey, origin ] = args;
         const passkeyPublicKey = JSON.parse(JSON.stringify(publicKey));
-        const relatedOrigins = await keepass.getPasskeysRelatedOrigins(passkeyPublicKey?.rp?.id);
+        const relatedOrigins = await keepass.getPasskeysRelatedOrigins(passkeyPublicKey?.rpId);
 
         const messageData = {
             action: kpAction,
@@ -707,10 +713,10 @@ keepass.passkeysGet = async function(tab, args = []) {
         }
 
         browserAction.showDefault(tab);
-        return [];
+        return null;
     } catch (err) {
         logError(`passkeysGet failed: ${err}`);
-        return [];
+        return null;
     }
 };
 
@@ -856,7 +862,7 @@ keepass.reconnect = async function(tab = null, connectionTimeout = 1500) {
     } else {
         keepassClient.connectToNative();
     }
-    
+
     keepass.generateNewKeyPair();
     const keyChangeResult = await keepass
         .changePublicKeys(tab, !!connectionTimeout, connectionTimeout)
@@ -997,9 +1003,13 @@ keepass.setIconColor = async function(color) {
 // the database-locked/unlocked signals both go through here -- silently did
 // nothing, and the toolbar icon only caught up when a tab event happened to
 // call browserAction.showDefault() by another route.
-keepass.updatePopup = function() {
+//
+// The toolbar icon is set for each tab, so every tab in view needs it. The
+// others get theirs when they are activated.
+keepass.updatePopup = async function() {
     if (page && tabs.tabList.size > 0) {
-        browserAction.showDefault();
+        const activeTabs = await browser.tabs.query({ active: true }).catch(() => []);
+        activeTabs.forEach(tab => browserAction.showDefault(tab));
     }
 };
 
@@ -1017,18 +1027,25 @@ keepass.updateDatabase = async function() {
 
 keepass.updateDatabaseHashToContent = async function() {
     try {
-        const tab = await getCurrentTab();
-        if (tab?.id) {
-            // Send message to content script
-            browser.tabs.sendMessage(tab.id, {
-                action: 'check_database_hash',
-                hash: { old: keepass.previousDatabaseHash, new: keepass.databaseHash },
-                connected: keepass.isKeePassXCAvailable
-            }).catch((err) => {
-                logError('No content script available for this tab.');
-            });
-            keepass.previousDatabaseHash = keepass.databaseHash;
+        // Get all active tabs from all windows
+        const currentWindowTabs = await browser.tabs.query({ active: true, currentWindow: true, discarded: false });
+        const otherTabs = await browser.tabs.query({ active: true, currentWindow: false, discarded: false });
+        const allTabs = [ ...currentWindowTabs, ...otherTabs ];
+
+        for (const tab of allTabs) {
+            if (tab?.id) {
+                // Send message to content script
+                browser.tabs.sendMessage(tab.id, {
+                    action: 'check_database_hash',
+                    hash: { old: keepass.previousDatabaseHash, new: keepass.databaseHash },
+                    connected: keepass.isKeePassXCAvailable
+                }).catch((err) => {
+                    logError('No content script available for this tab.');
+                });
+            }
         }
+
+        keepass.previousDatabaseHash = keepass.databaseHash;
     } catch (err) {
         logError(`updateDatabaseHashToContent failed: ${err}`);
     }

@@ -1,6 +1,6 @@
 {
     "extensionDescription": {
-        "message": "Integracja KeePassXC z nowoczesnymi przeglądarkami internetowymi",
+        "message": "Integracja KeePassXC z nowoczesnymi przeglądarkami internetowymi.",
         "description": "Name of the extension."
     },
     "addSitePreferenceButtonTitle": {
@@ -235,9 +235,25 @@
         "message": "user.id nie ma wymaganej długości.",
         "description": "user.id does not match the required length."
     },
+    "errorMessagePasskeysEvalByCredentialNotSupported": {
+        "message": "evalByCredential nie jest obsługiwany podczas rejestracji.",
+        "description": "evalByCredential is not supported at registration."
+    },
+    "errorMessagePasskeysEvalByCredentialNotEmpty": {
+        "message": "evalByCredential nie jest pusty, ale permittedCredentials jest pusty.",
+        "description": "evalByCredential is not empty, but allowedCredentials is."
+    },
+    "errorMessagePasskeysEvalByCredentialNotFound": {
+        "message": "Nie znaleziono identyfikatora danych uwierzytelniających podanych w evalByCredential.",
+        "description": "Credential ID provided in evalByCredential not found."
+    },
     "errorMessagePasskeysContextIsNotSecure": {
         "message": "Kontekst nie jest bezpieczny.",
         "description": "Context is not secure."
+    },
+    "errorMessageCannotUseReferences": {
+        "message": "Nazwa użytkownika, hasło lub adres URL nie mogą zawierać odniesień.",
+        "description": "Username, password or URL cannot contain references."
     },
     "errorNotConnected": {
         "message": "Brak podłączenia do KeePassXC.",
@@ -710,6 +726,18 @@
         "message": "Zapisz",
         "description": "Save button text."
     },
+    "optionsButtonReconnect": {
+        "message": "Połącz ponownie",
+        "description": "Reconnect button text."
+    },
+    "optionsWebSocketError": {
+        "message": "Nie można nawiązać połączenia z portem WebSocket.",
+        "description": "Cannot connect to WebSocket port text."
+    },
+    "optionsNativeMessagingError": {
+        "message": "Nie można nawiązać połączenia z keepassxc-proxy przy użyciu komunikacji natywnej.",
+        "description": "Cannot connect to keepassxc-proxy using native messaging text."
+    },
     "optionsButtonConnect": {
         "message": "Podłącz",
         "description": "Connect button text."
@@ -974,6 +1002,14 @@
         "message": "Dodaje ikonę do pól wejściowych, które są rozpoznawane jako OTP/2FA.",
         "description": "OTP field icon option help text."
     },
+    "optionsCheckboxHideTOTPIconsWithoutCredentials": {
+        "message": "Ukryj ikony TOTP, dla których brak danych uwierzytelniających.",
+        "description": "Hide TOTP icons without credentials checkbox text."
+    },
+    "optionsHideTOTPIconsWithoutCredentialsHelpText": {
+        "message": "Jeśli nie zostaną znalezione żadne dane uwierzytelniające z użyciem TOTP, ikona jest ukrywana. Wyłączenie tej opcji sprawi, że ikona będzie zawsze widoczna.",
+        "description": "Hide TOTP icons without credentials help text."
+    },
     "optionsHideIconsAlertText": {
         "message": "W razie potrzeby możesz także ukrywać ikony ręcznie za pomocą klawisza Shift i kliknięcia.",
         "description": "Hide icons alert text text."
@@ -1054,6 +1090,14 @@
         "message": "Dane uwierzytelniające są usuwane z kart w tle po przekroczeniu limitu czasu, a prośby o uprawnienia do tych stron pojawią się ponownie.",
         "description": "Clear credentials timeout help text."
     },
+    "optionsWebSocketPort": {
+        "message": "Port WebSocket (domyślnie: 7580)",
+        "description": "WebSocket port"
+    },
+    "optionsIncorrectWebSocketPort": {
+        "message": "Nieprawidłowy port WebSocket.",
+        "description": "Incorrect WebSocket port text."
+    },
     "optionsVersionInfoText": {
         "message": "KeePassXC-Browser potrzebuje KeePassXC do pobierania danych uwierzytelniających.",
         "description": "Settings page version info text."
@@ -1103,7 +1147,7 @@
         "description": "Error message for changing keyboard shortcuts."
     },
     "optionsImportExportSettings": {
-        "message": "Importuj/Eksportuj ustawienia",
+        "message": "Importowanie i eksportowanie ustawień",
         "description": "Settings page header text for import/export."
     },
     "optionsImportSettingsDialogTitle": {
@@ -1425,6 +1469,14 @@
     "optionsPasskeysEnableHelpText": {
         "message": "Włącz obsługę Web Authentication.",
         "description": "Passkeys option help text."
+    },
+    "optionsPermissionsPolicyObjectWarning": {
+        "message": "Interfejs API zasad uprawnień jest w przeglądarce wyłączony. W niektórych witrynach klucze dostępu nie będą działać.",
+        "description": "Passkeys settings warning text. \"Permissions Policy object API\" probably better not to translate (for unambiguous identification)"
+    },
+    "optionsPermissionsPolicyObjectWarningLink": {
+        "message": "Informacja o zmianie ustawień.",
+        "description": "\"Settings change information\" link to website"
     },
     "optionsPasskeysEnableFallback": {
         "message": "Włącz zastępstwo kluczy dostępu",

@@ -19,11 +19,11 @@
     <script src="options.js"></script>
     <script src="../common/translate.js" defer></script>
   </head>
-  <body class="pt-3 pb-5 no-transitions">
+  <body class="no-transitions">
     <div class="container-fluid">
       <div class="row">
-        <nav class="col-md-3 col-lg-2 sidebar">
-          <button class="navbar-dark navbar-toggler collapsed d-block d-md-none pt-2" type="button" data-bs-toggle="collapse" data-bs-target="#sidebar" aria-controls="sidebar">
+        <nav class="col col-md-auto position-sticky sidebar">
+          <button class="navbar-dark navbar-toggler collapsed d-block d-md-none pt-2 pb-2 border border-0" type="button" data-bs-toggle="collapse" data-bs-target="#sidebar" aria-controls="sidebar">
             <span class="navbar-toggler-icon"></span>
           </button>
           <div class="collapse d-none d-md-block" id="sidebar">
@@ -61,12 +61,12 @@
               </li>
             </ul>
           </div>
-          <footer class="px-3 mt-4 mb-1 text-uppercase position-absolute small text-muted">
-            Cipher Bridge — a fork of KeePassXC-Browser, © 2017-2025 KeePassXC Team
+          <footer class="px-2 mt-4 mb-1 text-uppercase position-absolute small text-muted">
+            Cipher Bridge — a fork of KeePassXC-Browser, © 2017-2026 KeePassXC Team
           </footer>
         </nav>
 
-        <main class="col-md-9 col-lg-10 offset-md-3 offset-lg-2 px-4 mt-5 mt-md-0">
+        <main class="col px-4 mt-md-0 pt-3 pb-5">
           <div class="content" id="main-content">
 
             <!-- General Settings -->
@@ -122,6 +122,14 @@
                       <input class="form-check-input" type="checkbox" name="showOTPIcon" id="totpIconsCheckBox" value="true">
                       <label class="form-check-label" for="totpIconsCheckBox" data-i18n="optionsCheckboxOTPIcons"></label>
                       <div class="form-text" data-i18n="optionsShowOTPIconHelpText"></div>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <div class="form-check form-switch">
+                      <input class="form-check-input" type="checkbox" name="hideTOTPIconsWithoutCredentials" id="hideTotpIconsWithoutCredentialsCheckBox" value="true">
+                      <label class="form-check-label" for="hideTotpIconsWithoutCredentialsCheckBox" data-i18n="optionsCheckboxHideTOTPIconsWithoutCredentials"></label>
+                      <div class="form-text" data-i18n="optionsHideTOTPIconsWithoutCredentialsHelpText"></div>
                     </div>
                   </div>
 
@@ -390,6 +398,13 @@
                     </div>
                   </div>
 
+                  <!-- Permissions Policy warning (for Firefox users) -->
+                  <div hidden id="permissionsPolicyObjectChecker" class="alert alert-warning mt-1">
+                    <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+                    <span data-i18n="optionsPermissionsPolicyObjectWarning"></span>
+                    <a data-i18n="optionsPermissionsPolicyObjectWarningLink" target="_blank" href="https://github.com/keepassxreboot/keepassxc-browser/wiki/Passkeys:-Permissions-policy"></a>
+                  </div>
+
                   <!-- Enable Passkeys fallback -->
                   <div class="form-group pb-1">
                     <div class="form-check form-switch">
@@ -505,22 +520,44 @@
                   <!-- Clear credential timeout -->
                   <div class="form-group mt-2 pb-1">
                     <label for="clearCredentialTimeout" data-i18n="optionsClearCredentialsTimeout"></label>
-                    <div class="input-group w-25 mt-2">
+                    <div class="input-group w-25 mt-2 pe-2">
                       <input class="form-control form-control-sm" type="number" id="clearCredentialTimeout" min="0" max="3600" required>
                     </div>
                     <div class="form-text" data-i18n="optionsClearCredentialsTimeoutHelpText"></div>
                   </div>
 
-                  <!-- Connection method -->
-                  <div class="form-group col-sm-3 pb-2 py-2" id="connectionMethodOptions">
-                    <label for="connectionMethod" class="form-label" data-i18n="optionsConnectionMethod"></label>
-                    <select class="form-select form-select-sm col-md-3 col-lg-2" id="connectionMethod" data-i18n="[title]optionsConnectionMethodSelection">
-                      <option value="nativemessaging" data-i18n="optionsConnectionMethodNativeMessaging"></option>
-                      <option value="websocket" data-i18n="optionsConnectionMethodWebSocket"></option>
-                    </select>
-                  </div>
-                  <div>
-                    <span class="form-text text-muted" data-i18n="optionsConnectionMethodHelpText"></span>
+                  <div id="connectionMethodOptions">
+                    <!-- Connection method -->
+                    <div class="form-group pb-1 py-2">
+                      <label for="connectionMethod" class="form-label" data-i18n="optionsConnectionMethod"></label>
+                      <div class="d-flex">
+                        <div class="w-25">
+                          <select class="form-select form-select-sm" id="connectionMethod" data-i18n="[title]optionsConnectionMethodSelection">
+                            <option value="nativemessaging" data-i18n="optionsConnectionMethodNativeMessaging"></option>
+                            <option value="websocket" data-i18n="optionsConnectionMethodWebSocket"></option>
+                          </select>
+                        </div>
+                        <div class="px-2">
+                          <button class="btn btn-sm btn-primary" type="button" id="webSocketReconnectButton" data-i18n="[title]optionsButtonReconnect">
+                            <i class="fa fa-repeat" aria-hidden="true"></i>
+                            <span data-i18n="optionsButtonReconnect"></span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="">
+                      <span id="optionsConnectionError" class="invalid-feedback"></span>
+                    </div>
+
+                     <!-- WebSocket port -->
+                    <div class="form-group mt-2 pb-1" id="webSocketPortOption">
+                      <label for="webSocketPort" data-i18n="optionsWebSocketPort"></label>
+                      <div class="input-group w-25 mt-2 pe-2">
+                        <input class="form-control form-control-sm" type="number" id="webSocketPort" min="1" max="65535" required>
+                      </div>
+                      <div id="webSocketPortInvalidFeedback" class="invalid-feedback" data-i18n="optionsIncorrectWebSocketPort"></div>
+                      <span class="form-text text-muted" data-i18n="optionsConnectionMethodHelpText"></span>
+                    </div>
                   </div>
 
                   <!-- Debug logging -->
@@ -772,7 +809,7 @@
                         <span data-i18n="optionsButtonAdd"></span>
                       </button>
                     </div>
-                    <span class="invalid-feedback d-block" data-i18n="optionsSitePreferencesManualAddHelp"></span>
+                    <span class="invalid-feedback d-block" id="manualUrlAdd" data-i18n="optionsSitePreferencesManualAddHelp"></span>
                   </div>
 
                   <div class="table-responsive">
