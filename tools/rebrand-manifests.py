@@ -19,6 +19,12 @@ KeePassXC-Browser install running side by side in the same browser:
   * the author and homepage are shown in about:addons and are where a user
     goes to report a problem, so they must name this fork, not upstream.
 
+A merge can also bring back what this fork has renamed, or drop what it has
+added, without either being noticed until something does not work. So the files
+renamed here are named by their new names again, the files added here are put
+back on the lists they belong on, and the commands and permissions removed here
+are removed again.
+
 Re-runnable: applies cleanly to a freshly pulled upstream manifest.
 """
 
@@ -61,7 +67,7 @@ STRICT_MIN_VERSION = "140.0"
 HOMEPAGE_URL = "https://github.com/steeb-k/cipher-browser"
 
 MANIFESTS = [
-    ROOT / "keepassxc-browser" / "manifest.json",
+    ROOT / "cipher-bridge" / "manifest.json",
     ROOT / "dist" / "manifest_firefox.json",
     ROOT / "dist" / "manifest_chromium.json",
 ]
@@ -75,9 +81,87 @@ SHORTCUTS = {
 }
 
 
+# Upstream's file names, and what this fork calls the same files
+RENAMED = {
+    "content/keepassxc-browser.js": "content/cipher-bridge.js",
+    "icons/keepassxc.svg": "icons/cipher-bridge.svg",
+    "icons/keepassxc_": "icons/cipher-bridge_",
+}
+
+
+# Added by this fork, and only named in the manifests: the content script that
+# colors the icons in the fields, and what web pages have to be able to load.
+CONTENT_SCRIPTS = ["content/cipher-icons.js"]
+WEB_ACCESSIBLE = ["css/cipher-icons.css", "icons/field/*"]
+
+# Global Auto-Type, and permissions that only code removed here made use of
+REMOVED_COMMANDS = ["request_autotype"]
+REMOVED_PERMISSIONS = ["cookies", "https://api.github.com/"]
+DESCRIPTIONS = {"show_password_generator": "__MSG_contextMenuGeneratePassword__"}
+
+
+def renamed(value):
+    if isinstance(value, str):
+        for old, new in RENAMED.items():
+            value = value.replace(old, new)
+        return value
+    if isinstance(value, dict):
+        return {key: renamed(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [renamed(item) for item in value]
+    return value
+
+
+def restore(data: dict) -> list[str]:
+    """Puts back the lists as this fork has them, whatever a merge made of them."""
+    changes = []
+
+    for entry in data.get("content_scripts", []):
+        if "content/cipher-bridge.js" in entry.get("js", []):
+            for script in CONTENT_SCRIPTS:
+                if script not in entry["js"]:
+                    entry["js"].append(script)
+                    changes.append(script)
+
+    # A plain list in Manifest V2, and lists for different pages in V3
+    resources = data.get("web_accessible_resources", [])
+    for group in [resources] if resources and isinstance(resources[0], str) else [
+        entry["resources"] for entry in resources
+    ]:
+        if "icons/cipher-bridge.svg" in group:
+            for resource in WEB_ACCESSIBLE:
+                if resource not in group:
+                    group.append(resource)
+                    changes.append(resource)
+
+    for command in REMOVED_COMMANDS:
+        if data.get("commands", {}).pop(command, None):
+            changes.append(f"without {command}")
+
+    for key in ("permissions", "optional_permissions", "host_permissions"):
+        for permission in REMOVED_PERMISSIONS:
+            if permission in data.get(key, []):
+                data[key].remove(permission)
+                changes.append(f"without {permission}")
+
+    for command, description in DESCRIPTIONS.items():
+        entry = data.get("commands", {}).get(command)
+        if entry and entry.get("description") != description:
+            entry["description"] = description
+            changes.append(f"commands.{command}.description")
+
+    return changes
+
+
 def rebrand(path: Path) -> list[str]:
     data = json.loads(path.read_text())
     changes = []
+
+    if renamed(data) != data:
+        data = renamed(data)
+        changes.append("file names")
+
+    changes += restore(data)
 
     if data.get("name") != NAME:
         data["name"] = NAME

@@ -1,0 +1,51 @@
+.kpxc-username-icon {
+    border: 0;
+    cursor: pointer;
+    padding: 0 !important;
+    pointer-events: auto !important;
+    position: absolute;
+}
+
+.kpxc-username-icon.disconnected {
+    background: url('chrome-extension://__MSG_@@extension_id__/icons/disconnected.svg') right no-repeat;
+    background-size: contain;
+}
+
+/* Firefox: drawn as border images. A background image here is reported to the
+   page as its largest contentful paint, with the extension's per-profile URL. */
+.kpxc-username-icon.disconnected-moz {
+    border-image: url('moz-extension://__MSG_@@extension_id__/icons/disconnected.svg') 0 fill / 0 stretch;
+}
+
+.kpxc-username-icon.disconnected-safari {
+    background: url('safari-web-extension://__MSG_@@extension_id__/icons/disconnected.svg') right no-repeat;
+    background-size: contain;
+}
+
+.kpxc-username-icon.lock {
+    background: url('chrome-extension://__MSG_@@extension_id__/icons/locked.svg') right no-repeat;
+    background-size: contain;
+}
+
+.kpxc-username-icon.lock-moz {
+    border-image: url('moz-extension://__MSG_@@extension_id__/icons/locked.svg') 0 fill / 0 stretch;
+}
+
+.kpxc-username-icon.lock-safari {
+    background: url('safari-web-extension://__MSG_@@extension_id__/icons/locked.svg') right no-repeat;
+    background-size: contain;
+}
+
+.kpxc-username-icon.unlock {
+    background: url('chrome-extension://__MSG_@@extension_id__/icons/cipher-bridge.svg') right no-repeat;
+    background-size: contain;
+}
+
+.kpxc-username-icon.unlock-moz {
+    border-image: url('moz-extension://__MSG_@@extension_id__/icons/cipher-bridge.svg') 0 fill / 0 stretch;
+}
+
+.kpxc-username-icon.unlock-safari {
+    background: url('safari-web-extension://__MSG_@@extension_id__/icons/cipher-bridge.svg') right no-repeat;
+    background-size: contain;
+}

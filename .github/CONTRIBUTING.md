@@ -28,7 +28,7 @@ easy to compare against.
 
 ### Translations
 
-Strings live in `keepassxc-browser/_locales/`. A pull request that adds new
+Strings live in `cipher-bridge/_locales/`. A pull request that adds new
 strings only needs to touch `_locales/en/messages.json`; translations for
 other languages are welcome as pull requests against the matching file.
 
@@ -37,7 +37,7 @@ other languages are welcome as pull requests against the matching file.
 The extension's structure is described in KeePassXC-Browser's
 [Extension details](https://github.com/keepassxreboot/keepassxc-browser/wiki/Extension-details)
 wiki page, which still applies. The messaging protocol is documented in
-[keepassxc-protocol.md](../keepassxc-protocol.md).
+[protocol.md](../protocol.md).
 
 ## Styleguides
 

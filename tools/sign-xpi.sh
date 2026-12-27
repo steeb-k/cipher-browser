@@ -32,7 +32,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-SOURCE="$ROOT/keepassxc-browser"
+SOURCE="$ROOT/cipher-bridge"
 CREDENTIALS="${CIPHER_AMO_CREDENTIALS:-$HOME/.config/cipher/amo-credentials}"
 ARTIFACTS="$ROOT/dist"
 METADATA="$ROOT/tools/amo-metadata.json"

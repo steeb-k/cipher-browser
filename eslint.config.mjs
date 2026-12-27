@@ -54,7 +54,6 @@ export default defineConfig([globalIgnores(["**/*.min.js"]), {
             getCurrentTab: "readonly",
             getIconClass: "readonly",
             getLoginData: "readonly",
-            getTopLevelDomainFromUrl: "readonly",
             GRAY_BUTTON_CLASS: "readonly",
             GREEN_BUTTON: "readonly",
             httpAuth: "readonly",

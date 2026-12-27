@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 
-const ROOT = path.join(__dirname, '..', 'keepassxc-browser');
+const ROOT = path.join(__dirname, '..', 'cipher-bridge');
 const source = (file: string) => fs.readFileSync(path.join(ROOT, file), 'utf8');
 
 //--------------------------------------------------------------------------
@@ -525,20 +525,75 @@ test('Saving from the context menu asks for the unlock first', async ({ page }) 
     await element(page, '#kpxc-banner-btn-new');
 });
 
+// Holds the answer to a message back until release() is called on the page
+const hold = (page: Page, action: string) => page.evaluate(`app.locked = false;
+    const send = browser.runtime.sendMessage;
+    const held = new Promise(resolve => window.release = resolve);
+    browser.runtime.sendMessage = async (message) => {
+        const answer = await send(message);
+        if (message.action === '${action}') {
+            await held;
+        }
+        return answer;
+    }`);
+
 test('Pressing the button again while the login is being saved saves once', async ({ page }) => {
     await showBanner(page, 'carol');
-    await page.evaluate(`app.locked = false; window.slow = browser.runtime.sendMessage;
-        browser.runtime.sendMessage = async (message) => {
-            await new Promise(resolve => setTimeout(resolve, message.action === 'add_credentials' ? 300 : 0));
-            return slow(message);
-        }`);
+    await hold(page, 'add_credentials');
     for (let i = 0; i < 4; i++) {
         await click(page, '#kpxc-banner-btn-new');
-        await page.waitForTimeout(40);
     }
 
+    await expect.poll(() => sent(page, 'add_credentials')).toHaveLength(1);
+    await page.evaluate('release()');
     await expect.poll(() => page.evaluate('kpxcBanner.created')).toBe(false);
     expect(await sent(page, 'add_credentials')).toHaveLength(1);
+});
+
+for (const [ name, button, saves ] of [
+    [ 'after a save', '#kpxc-banner-btn-new', 1 ],
+    [ 'after Cancel', '#kpxc-banner-btn-dismiss', 0 ],
+] as const) {
+    test(`Pressing the button while the banner closes ${name} does not save`, async ({ page }) => {
+        await showBanner(page, 'carol');
+        await hold(page, 'remove_credentials_from_tab_information');
+        await click(page, button);
+        await expect.poll(() => sent(page, 'remove_credentials_from_tab_information')).toHaveLength(1);
+
+        // Still there until the background script has answered
+        await click(page, '#kpxc-banner-btn-new');
+        await page.waitForTimeout(200);
+        await page.evaluate('release()');
+        await expect.poll(() => page.evaluate('kpxcBanner.created')).toBe(false);
+        expect(await sent(page, 'add_credentials')).toHaveLength(saves);
+    });
+}
+
+test('Cancel before the login is on its way gives the save up', async ({ page }) => {
+    await showBanner(page, 'carol');
+    await hold(page, 'get_database_groups');
+    await click(page, '#kpxc-banner-btn-new');
+    await expect.poll(() => sent(page, 'get_database_groups')).toHaveLength(1);
+    await click(page, '#kpxc-banner-btn-dismiss');
+    await expect.poll(() => page.evaluate('kpxcBanner.created')).toBe(false);
+    await page.evaluate('release()');
+    await page.waitForTimeout(100);
+    expect(await sent(page, 'add_credentials')).toEqual([]);
+});
+
+test('Going back from the entries before the update is on its way leaves the banner usable', async ({ page }) => {
+    await showBanner(page, 'alice');
+    await hold(page, 'retrieve_credentials');
+    await click(page, '#kpxc-banner-btn-update');
+    await click(page, 'a[entryId="0"]');
+    await expect.poll(() => sent(page, 'retrieve_credentials')).not.toHaveLength(0);
+    await click(page, '#kpxc-banner-btn-dismiss');
+    await page.evaluate('release()');
+    await page.waitForTimeout(100);
+    expect(await sent(page, 'update_credentials')).toEqual([]);
+
+    await click(page, '#kpxc-banner-btn-new');
+    await expect.poll(() => sent(page, 'add_credentials')).toHaveLength(1);
 });
 
 test('A service worker stopped during the wait leaves the banner open', async ({ page }) => {

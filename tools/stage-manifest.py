@@ -2,14 +2,14 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """Stage a per-browser manifest for loading the extension unpacked.
 
-The checked-in working manifest (keepassxc-browser/manifest.json) is the
+The checked-in working manifest (cipher-bridge/manifest.json) is the
 Manifest V3 / Chromium one, whose background section uses a service_worker.
 Firefox does not support service_worker backgrounds, so loading the tree
-as-is in Firefox fails. build.js only swaps manifests while packaging zips,
-which is no help for `about:debugging` or `web-ext run`.
+as-is in Firefox fails. tools/package-xpi.py only swaps manifests inside the
+packages, which is no help for `about:debugging` or `web-ext run`.
 
-This stages the variant you want, preserving the original the same way
-build.js does (as manifest_default.json) so it can be put back.
+This stages the variant you want, preserving the original (as
+manifest_default.json) so it can be put back.
 
     tools/stage-manifest.py firefox      # prepare for Firefox
     tools/stage-manifest.py --restore    # put the working manifest back
@@ -24,7 +24,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-WORKING = ROOT / "keepassxc-browser" / "manifest.json"
+WORKING = ROOT / "cipher-bridge" / "manifest.json"
 BACKUP = ROOT / "manifest_default.json"
 
 VARIANTS = {

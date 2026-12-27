@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 
-const ROOT = path.join(__dirname, '..', 'keepassxc-browser');
+const ROOT = path.join(__dirname, '..', 'cipher-bridge');
 const source = (file: string) => fs.readFileSync(path.join(ROOT, file), 'utf8');
 
 const load = (files: string[], names: string[], globals: Record<string, any>) => {
@@ -320,12 +320,11 @@ test('Checking the connection notices a restarted Cipher, but does not disturb a
     expect(app.requests).toHaveLength(length);
 });
 
-test('Requests made by the user are not held back by the delay', async () => {
-    const calls: Record<string, any[]> = {
-        generatePassword: [], getDatabaseGroups: [], createNewGroup: [ [ 'a' ] ],
-        updateCredentials: [ [ null, 'u', 'p', 'https://example.com' ] ], getTotp: [ [ 'id', '1' ] ],
-    };
-    for (const [ name, args ] of Object.entries(calls)) {
+for (const [ name, args ] of Object.entries({
+    generatePassword: [], getDatabaseGroups: [], createNewGroup: [ [ 'a' ] ],
+    updateCredentials: [ [ null, 'u', 'p', 'https://example.com' ] ], getTotp: [ [ 'id', '1' ] ],
+} as Record<string, any[]>)) {
+    test(`A request made by the user is not held back by the delay: ${name}`, async () => {
         const { keepass, app } = loadBackground();
         await keepass.reconnect();
         keepass.isConnected = false;
@@ -333,9 +332,9 @@ test('Requests made by the user are not held back by the delay', async () => {
         const { length } = app.requests;
 
         await keepass[name](tab, ...args);
-        expect(app.requests.slice(length), name).toContain('change-public-keys');
-    }
-});
+        expect(app.requests.slice(length)).toContain('change-public-keys');
+    });
+}
 
 test('A message sent while the extension is starting is answered', async () => {
     const listeners: any[] = [];

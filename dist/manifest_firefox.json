@@ -1,7 +1,7 @@
 {
     "manifest_version": 2,
     "name": "Cipher Bridge",
-    "version": "0.9.8",
+    "version": "0.9.9",
     "description": "__MSG_extensionDescription__",
     "browser_specific_settings": {
         "gecko": {
@@ -16,22 +16,22 @@
     },
     "author": "steeb-k",
     "icons": {
-        "16": "icons/keepassxc.svg",
-        "32": "icons/keepassxc.svg",
-        "48": "icons/keepassxc.svg",
-        "64": "icons/keepassxc.svg",
-        "96": "icons/keepassxc.svg",
-        "128": "icons/keepassxc.svg"
+        "16": "icons/cipher-bridge.svg",
+        "32": "icons/cipher-bridge.svg",
+        "48": "icons/cipher-bridge.svg",
+        "64": "icons/cipher-bridge.svg",
+        "96": "icons/cipher-bridge.svg",
+        "128": "icons/cipher-bridge.svg"
     },
     "browser_action": {
         "default_icon": {
-            "16": "icons/keepassxc.svg",
-            "18": "icons/keepassxc.svg",
-            "19": "icons/keepassxc.svg",
-            "32": "icons/keepassxc.svg",
-            "36": "icons/keepassxc.svg",
-            "38": "icons/keepassxc.svg",
-            "64": "icons/keepassxc.svg"
+            "16": "icons/cipher-bridge.svg",
+            "18": "icons/cipher-bridge.svg",
+            "19": "icons/cipher-bridge.svg",
+            "32": "icons/cipher-bridge.svg",
+            "36": "icons/cipher-bridge.svg",
+            "38": "icons/cipher-bridge.svg",
+            "64": "icons/cipher-bridge.svg"
         },
         "default_title": "Cipher Bridge",
         "default_popup": "popups/popup.html"
@@ -81,7 +81,7 @@
                 "content/form.js",
                 "content/icon.js",
                 "content/icon-handler.js",
-                "content/keepassxc-browser.js",
+                "content/cipher-bridge.js",
                 "content/observer-helper.js",
                 "content/pwgen.js",
                 "content/totp-autocomplete.js",
@@ -162,7 +162,7 @@
     "web_accessible_resources": [
         "icons/disconnected.svg",
         "icons/help.svg",
-        "icons/keepassxc.svg",
+        "icons/cipher-bridge.svg",
         "icons/key.svg",
         "icons/locked.svg",
         "icons/otp.svg",

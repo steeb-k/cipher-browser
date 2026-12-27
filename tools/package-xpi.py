@@ -10,9 +10,10 @@ extension directory, with the manifest of the browser it is for.
     tools/package-xpi.py firefox chromium   (what `npm run build` does)
     tools/package-xpi.py --out FILE  -> write somewhere else
 
-This replaces upstream's build.js, which shells out to `tar -a -cf out.zip`.
-GNU tar cannot create zip archives at all; only bsdtar can. It also pulls
-upstream's translations from Transifex, and with them upstream's names.
+This takes the place of upstream's build.js, which this fork does not carry:
+it shells out to `tar -a -cf out.zip` (GNU tar cannot create zip archives at
+all; only bsdtar can), and pulls upstream's translations from Transifex, and
+with them upstream's names.
 
 Installing the XPI permanently needs a Firefox that accepts unsigned
 add-ons; see the README.
@@ -27,7 +28,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE = ROOT / "keepassxc-browser"
+SOURCE = ROOT / "cipher-bridge"
 WORKING_MANIFEST = SOURCE / "manifest.json"
 PACKAGES = {
     "firefox": (ROOT / "dist" / "manifest_firefox.json", "cipher-bridge-{version}.xpi"),

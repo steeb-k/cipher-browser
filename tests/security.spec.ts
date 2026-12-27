@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 
-const ROOT = path.join(__dirname, '..', 'keepassxc-browser');
+const ROOT = path.join(__dirname, '..', 'cipher-bridge');
 const source = (file: string) => fs.readFileSync(path.join(ROOT, file), 'utf8');
 
 // Runs extension scripts in a fresh context. Top-level constants are not
@@ -68,7 +68,7 @@ test('Credentials cached for a tab are not given to a frame from another origin'
 });
 
 test('Content script asks the background even when the top window is readable', async () => {
-    const script = source('content/keepassxc-browser.js');
+    const script = source('content/cipher-bridge.js');
     const start = script.indexOf('const isIframeAllowed = async function');
     const code = script.slice(start, script.indexOf('\n};\n', start) + 4);
 
@@ -271,7 +271,7 @@ for (const interrupted of [ false, true ]) {
 }
 
 test('A page hidden while the safe opens looks again when it reappears', async () => {
-    const script = source('content/keepassxc-browser.js');
+    const script = source('content/cipher-bridge.js');
     const start = script.indexOf('kpxc.detectDatabaseChange = async function');
     const code = script.slice(start, script.indexOf('\n};\n', start) + 4);
 

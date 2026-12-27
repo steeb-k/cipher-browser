@@ -47,7 +47,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ICONS = ROOT / "keepassxc-browser" / "icons"
+ICONS = ROOT / "cipher-bridge" / "icons"
 TOOLBAR = ICONS / "toolbar"
 FIELD = ICONS / "field"
 ARTWORK = ROOT / "tools" / "artwork"
@@ -233,14 +233,12 @@ def wheel_svg(paths: list[str], colour: str, badge: str = "") -> str:
 
 
 def toolbar_variants(paths: list[str], open_colour: str, locked_colour: str) -> dict[str, str]:
-    """The five toolbar drawings for one theme."""
+    """The four toolbar drawings for one theme."""
     out = {}
     out["icon_normal"] = wheel_svg(paths, open_colour)
     out["icon_locked"] = wheel_svg(paths, locked_colour)
     out["icon_cross"] = wheel_svg(paths, locked_colour, BADGE_CROSS)
     out["icon_bang"] = wheel_svg(paths, open_colour, BADGE_BANG)
-    # Legacy variant still referenced by generateIconName's iconType passthrough.
-    out["icon_dark"] = wheel_svg(paths, open_colour)
     return out
 
 
@@ -357,17 +355,16 @@ def main() -> int:
 
     # Extension icon: the application icon itself, so the add-on and the
     # application look like one product in about:addons and the listing.
-    # Filename kept so no manifest or code reference moves.
-    app_icon = ICONS / "keepassxc.svg"
+    app_icon = ICONS / "cipher-bridge.svg"
     shutil.copyfile(APP_ICON, app_icon)
     written += 1
 
-    pngs = sorted(ICONS.glob("keepassxc_*.png"))
+    pngs = sorted(ICONS.glob("cipher-bridge_*.png"))
     for png in pngs:
         w, h = (int(v) for v in png.stem.split("_")[-1].split("x"))
         rasterise(app_icon, png, w, h)
         written += 1
-    print(f"extension icon: keepassxc.svg + {len(pngs)} png")
+    print(f"extension icon: cipher-bridge.svg + {len(pngs)} png")
 
     print(f"\n{written} files written")
     return 0

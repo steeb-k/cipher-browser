@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 
 const ROOT = path.join(__dirname, '..');
-const LOCALES = path.join(ROOT, 'keepassxc-browser', '_locales');
+const LOCALES = path.join(ROOT, 'cipher-bridge', '_locales');
 const script = (...args: string[]) => execFileSync('python3', [ path.join(ROOT, 'tools', 'rebrand-locales.py'), ...args ],
     { encoding: 'utf8', stdio: 'pipe' });
 
@@ -59,6 +59,6 @@ test('Product names are rewritten with the endings of each language', async () =
 
 test('The license is part of the extension', () => {
     const root = path.join(__dirname, '..');
-    expect(fs.readFileSync(path.join(root, 'keepassxc-browser', 'LICENSE'), 'utf8'))
+    expect(fs.readFileSync(path.join(root, 'cipher-bridge', 'LICENSE'), 'utf8'))
         .toBe(fs.readFileSync(path.join(root, 'LICENSE'), 'utf8'));
 });

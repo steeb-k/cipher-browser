@@ -1,8 +1,7 @@
 {
   "name": "cipher-bridge",
-  "version": "0.9.8",
+  "version": "0.9.9",
   "description": "Cipher Bridge, a fork of KeePassXC-Browser that talks to Cipher",
-  "main": "build.js",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@eslint/eslintrc": "^3.3.7",
@@ -12,15 +11,13 @@
     "globals": "17.15.0",
     "web-ext": "^10.7.0"
   },
-  "dependencies": {
-    "@npmcli/fs": "^2.1.0"
-  },
   "scripts": {
     "build": "python3 tools/package-xpi.py firefox chromium",
-    "debug:chromium": "cp dist/manifest_chromium.json keepassxc-browser/manifest.json",
-    "debug:firefox": "cp dist/manifest_firefox.json keepassxc-browser/manifest.json",
-    "lint": "npx eslint --no-warn-ignored keepassxc-browser/**/*.js && npm run lint:locales",
+    "debug:chromium": "cp dist/manifest_chromium.json cipher-bridge/manifest.json",
+    "debug:firefox": "cp dist/manifest_firefox.json cipher-bridge/manifest.json",
+    "lint": "npx eslint --no-warn-ignored cipher-bridge/**/*.js && npm run lint:locales && npm run lint:paths",
     "lint:locales": "python3 tools/rebrand-locales.py --check",
+    "lint:paths": "python3 -B tools/check-paths.py",
     "test": "npx playwright test",
     "tests": "npx playwright test"
   },

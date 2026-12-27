@@ -15,7 +15,7 @@
 set -euo pipefail
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
-ICONS="$REPO/keepassxc-browser/icons"
+ICONS="$REPO/cipher-bridge/icons"
 UPSTREAM_REF="${UPSTREAM_REF:-upstream/develop}"
 
 # KeePassXC brand green -> Cipher pink, sampled from the application icon:
@@ -45,9 +45,11 @@ IN_PAGE=(
     otp.svg
 )
 
+# Upstream still keeps them under its own directory name, so they are read out
+# of the ref and written here rather than checked out by path.
 echo "Restoring in-page icons from $UPSTREAM_REF"
 for name in "${IN_PAGE[@]}"; do
-    git -C "$REPO" checkout "$UPSTREAM_REF" -- "keepassxc-browser/icons/$name"
+    git -C "$REPO" show "$UPSTREAM_REF:keepassxc-browser/icons/$name" >"$ICONS/$name"
 done
 
 recolour() {
@@ -62,13 +64,11 @@ echo "Recolouring SVGs"
 for svg in "$ICONS"/*.svg; do
     [ -f "$svg" ] || continue
     case "$(basename "$svg")" in
-        keepassxc.svg) continue ;;
+        cipher-bridge.svg) continue ;;
     esac
     recolour "$svg"
     echo "  ${svg#"$ICONS"/}"
 done
 
 echo
-echo "Done. Filenames are intentionally unchanged so that no reference in the"
-echo "code or manifests can be missed; rename them during the UI rework."
-echo "For the application and toolbar icons, run tools/generate-icons.py."
+echo "Done. For the application and toolbar icons, run tools/generate-icons.py."

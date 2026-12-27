@@ -6,6 +6,24 @@ than the upstream releases they descend from. Upstream's own history is kept
 under the heading further down, unchanged.
 
 
+0.9.9 (2026-12-26)
+=========================
+- Rename the files that still carried KeePassXC's name: the source directory
+  is now cipher-bridge/, the main content script content/cipher-bridge.js, the
+  extension icons icons/cipher-bridge*, and the protocol document protocol.md.
+  Names inside the code are upstream's still, so that its fixes stay easy to
+  merge, and settings and pairing carry over
+- Delete upstream's build.js with the package it needed, the Transifex
+  configuration, the source drawing of upstream's toolbar icons, and icons
+  that nothing showed
+- Fix a login being saved after all, or a second time, when the save button of
+  the banner was pressed while the banner was closing, or Cancel right after it
+- Check that every file the extension names is in the packages, and that every
+  script and stylesheet in them is used
+- Describe in the README how to merge from upstream, and have
+  tools/rebrand-manifests.py put back everything this fork changes in the
+  manifests
+
 0.9.8 (2026-12-26)
 =========================
 - Fix a login being lost when it was saved or updated from the banner while

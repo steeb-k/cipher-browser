@@ -28,7 +28,7 @@ Firefox refuses unsigned add-ons, and needs a build signed through
 File* from the gear menu, and pick the XPI. For a single session,
 `about:debugging` → *Load Temporary Add-on* works on any Firefox.
 
-Chromium loads `keepassxc-browser/` unpacked from `chrome://extensions` with
+Chromium loads `cipher-bridge/` unpacked from `chrome://extensions` with
 developer mode on, after `tools/stage-manifest.py chromium`.
 
 ### Connecting to Cipher
@@ -80,7 +80,7 @@ included: Cipher supports neither.
 
 ## Protocol
 
-Check [keepassxc-protocol](keepassxc-protocol.md) for the details of the
+Check [protocol.md](protocol.md) for the details of the
 messaging protocol, which Cipher implements as KeePassXC does. Cipher adds
 one unsolicited signal, `icon-color`, so the toolbar icon can follow the
 color chosen in the application.
@@ -89,29 +89,68 @@ color chosen in the application.
 
 `tools/stage-manifest.py firefox` swaps in the Firefox manifest for loading
 the tree unpacked; `--restore` puts the working one back. `npm run lint`
-runs ESLint. `tools/generate-icons.py` regenerates every icon from the
+runs ESLint and checks the translations and the file references.
+`tools/generate-icons.py` regenerates every icon from the
 artwork under `tools/artwork` and needs `rsvg-convert`.
 
-### After merging from upstream
+### Merging from upstream
 
-Upstream's manifests and translations name KeePassXC. Put Cipher Bridge's
-names back with:
+Upstream keeps the extension in `keepassxc-browser/`, this fork in
+`cipher-bridge/`, and a few files have other names too. Git follows those
+renames, so upstream's changes arrive in this fork's files. Names inside the
+code are upstream's on purpose; do not rename them.
 
 ```
+git remote add upstream https://github.com/keepassxreboot/keepassxc-browser  # once
+git fetch upstream --tags
+git -c merge.directoryRenames=true merge --no-commit <tag>
+```
+
+Without `merge.directoryRenames=true`, every file upstream added is reported as
+a conflict. Even with it, a folder that is new upstream can stay behind under
+`keepassxc-browser/`. Move what is left there:
+
+```
+git ls-files keepassxc-browser | while read -r file; do
+    to="cipher-bridge/${file#keepassxc-browser/}"
+    mkdir -p "$(dirname "$to")" && git mv "$file" "$to"
+done
+```
+
+Then resolve the conflicts. Expect them in the manifests, `package.json`,
+`package-lock.json` and `CHANGELOG`. A change to a file this fork has deleted,
+such as `build.js`, is settled with `git rm`, and a conflict in an icon with
+`git checkout --ours`, because `tools/generate-icons.py` draws those. In a
+manifest it is safe to take upstream's side, for instance with
+`git checkout --theirs dist`, and set the version. The first of these copies the
+Firefox manifest to `cipher-bridge/manifest.json`, so a conflict there needs
+nothing else, and the second puts back what this fork has changed:
+
+```
+npm run debug:firefox
 tools/rebrand-manifests.py
 tools/rebrand-locales.py
+npm install
+npm run lint
+npm test
+npm run build
+tools/check-paths.py dist/*.xpi dist/*-chromium.zip
 ```
 
-Both can be run any number of times. `rebrand-locales.py` rewrites only the
-product names in translated messages, and reports any ending attached to a
-name that it does not know; add it to the tables in the script. Messages that
-give credit to KeePassXC are listed there and left alone. `npm run lint` and
-`npm test` fail if a translation names KeePassXC anywhere else.
+The two `rebrand` scripts can be run any number of times.
+`rebrand-manifests.py` restores the identity, the shortcuts, the file names and
+what this fork has added to or removed from the manifests, but leaves the
+version to you. Whatever this fork adds to a manifest from now on has to be
+added to that script too. Pages, stylesheets and scripts
+that upstream adds still name files the old way; `npm run lint` lists each one.
+`rebrand-locales.py` rewrites only the product names in translated messages,
+and reports any ending attached to a name that it does not know; add it to the
+tables in the script. Messages that give credit to KeePassXC are listed there
+and left alone. `npm run lint` and `npm test` fail if a translation names
+KeePassXC anywhere else.
 
 `tools/package-xpi.py`, which `npm run build` runs for both browsers, is the
-one way to package the extension. `build.js` is upstream's, unchanged to keep
-merges easy, and not used: it names the packages after KeePassXC-Browser, and
-pulls upstream's translations from Transifex, upstream's names included.
+one way to package the extension.
 
 ## Contributing
 

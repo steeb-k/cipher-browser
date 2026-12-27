@@ -33,7 +33,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-LOCALES = ROOT / "keepassxc-browser" / "_locales"
+LOCALES = ROOT / "cipher-bridge" / "_locales"
 
 APPLICATION = "Cipher"
 EXTENSION = "Cipher Bridge"
