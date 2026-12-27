@@ -26,11 +26,13 @@ keepass.reconnectDelay = 0;
 keepass.reconnectNotBefore = 0;
 keepass.requiredKeePassXC = '2.6.0';
 keepass.serverPublicKey = '';
+keepass.unlockWaiters = new Set();
 
 const DEFAULT_FETCH_TIMEOUT = 5000; // ms
 const MAX_RELATED_ORIGIN_LABELS = 300;
 const RECONNECT_FIRST_DELAY = 1000; // ms
 const RECONNECT_MAX_DELAY = 30 * 1000; // ms
+const UNLOCK_WAIT_TIMEOUT = 2 * 60 * 1000; // ms
 
 const kpActions = {
     SET_LOGIN: 'set-login',
@@ -78,8 +80,9 @@ keepass.updateCredentials = async function(tab, args = []) {
         await keepass.autoReconnect(tab, true);
         const taResponse = await keepass.testAssociation(tab);
         if (!taResponse) {
+            // The caller keeps the login and lets the user try again
             browserAction.showDefault(tab);
-            return [];
+            return CreationError.LOCKED;
         }
 
         const kpAction = kpActions.SET_LOGIN;
@@ -114,6 +117,8 @@ keepass.updateCredentials = async function(tab, args = []) {
             let successMessage = response.error;
             if (response.error === 'success' || response.error === '') {
                 successMessage = entryId ? CreationError.UPDATED : CreationError.CREATED;
+                // Not left to the page, which may be gone by now: the next one would offer the login again
+                await credentials.clearSubmittedCredentials(tab);
             }
 
             return successMessage;
@@ -123,6 +128,49 @@ keepass.updateCredentials = async function(tab, args = []) {
     } catch (err) {
         logError(`updateCredentials failed: ${err}`);
         return [];
+    }
+};
+
+// Resolves with true when a safe is open and paired, after asking Cipher to unlock if it is locked. Cipher
+// does not say when the user declines, so that ends in the timeout.
+keepass.waitForUnlock = async function(tab) {
+    // Listening from before the request, so that an unlock right after it is not missed
+    let waiter;
+    const unlocked = new Promise((resolve) => {
+        const timeout = setTimeout(() => waiter.settle(false), UNLOCK_WAIT_TIMEOUT);
+        waiter = {
+            waiting: false,
+            settle: (result) => {
+                clearTimeout(timeout);
+                keepass.unlockWaiters.delete(waiter);
+                resolve(result);
+            }
+        };
+        keepass.unlockWaiters.add(waiter);
+    });
+
+    try {
+        await keepass.autoReconnect(tab, true);
+        if (await keepass.testAssociation(tab, [ false, true ])) {
+            waiter.settle(true);
+        } else if (!keepass.isConnected || !keepass.isDatabaseClosed) {
+            waiter.settle(false);
+        }
+    } catch (err) {
+        logError(`waitForUnlock failed: ${err}`);
+        waiter.settle(false);
+    }
+
+    waiter.waiting = true;
+    return unlocked;
+};
+
+// With onlyWaiting, those still checking are left alone: they may be about to connect again
+keepass.settleUnlockWaiters = function(result, onlyWaiting = false) {
+    for (const waiter of [ ...keepass.unlockWaiters ]) {
+        if (!onlyWaiting || waiter.waiting) {
+            waiter.settle(result);
+        }
     }
 };
 
@@ -1057,6 +1105,12 @@ keepass.updateDatabase = async function() {
     page.clearAllLogins();
 
     await keepass.testAssociation(null, [ true ]);
+    if (keepass.isAssociated()) {
+        keepass.settleUnlockWaiters(true);
+    } else if (!keepass.isDatabaseClosed) {
+        // Another safe was opened, one that is not paired
+        keepass.settleUnlockWaiters(false);
+    }
 
     keepass.updatePopup();
     keepass.updateDatabaseHashToContent();

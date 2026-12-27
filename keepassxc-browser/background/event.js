@@ -128,6 +128,7 @@ kpxcEvent.onGetTabInformation = async function(tab) {
 kpxcEvent.onGetConnectedDatabase = async function() {
     return Promise.resolve({
         count: Object.keys(keepass.keyRing).length,
+        hash: keepass.associated.hash,
         identifier: (keepass.keyRing[keepass.associated.hash]) ? keepass.keyRing[keepass.associated.hash].id : null
     });
 };
@@ -238,6 +239,7 @@ kpxcEvent.messageHandlers = {
     'banner_get_position': page.getBannerPosition,
     'banner_set_position': page.setBannerPosition,
     'check_database_hash': keepass.checkDatabaseHash,
+    'check_submitted': credentials.checkSubmittedCredentials,
     'create_new_group': keepass.createNewGroup,
     'fill_http_auth': page.fillHttpAuth,
     'frame_message': kpxcEvent.sendBackToTabs,
@@ -287,6 +289,7 @@ kpxcEvent.messageHandlers = {
     'show_default_browseraction': browserAction.showDefault,
     'update_credentials': keepass.updateCredentials,
     'username_field_detected': kpxcEvent.onUsernameFieldDetected,
+    'wait_for_unlock': keepass.waitForUnlock,
     'save_settings': kpxcEvent.onSaveSettings,
     'update_context_menu': page.updateContextMenu,
     'update_popup': page.updatePopup

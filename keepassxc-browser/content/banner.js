@@ -1,19 +1,26 @@
 'use strict';
 
 const DEFAULT_BROWSER_GROUP = 'KeePassXC-Browser Passwords';
+// Not to flash the message when the safe is open already
+const UNLOCK_NOTICE_DELAY = 300; // ms
 
 const kpxcBanner = {};
 kpxcBanner.banner = undefined;
 kpxcBanner.created = false;
 kpxcBanner.credentials = {};
+kpxcBanner.saveAttempt = 0;
+kpxcBanner.saving = false;
 kpxcBanner.wrapper = undefined;
 
 kpxcBanner.destroy = async function() {
+    kpxcBanner.saving = false;
     if (!kpxcBanner.created) {
         return;
     }
 
     kpxcBanner.credentials = {};
+    // A save still waiting for the unlock is given up
+    kpxcBanner.saveAttempt++;
 
     const dialog = kpxcBanner.shadowSelector('.kpxc-banner-dialog');
     if (dialog) {
@@ -37,16 +44,20 @@ kpxcBanner.destroy = async function() {
 
 kpxcBanner.create = async function(credentials = {}) {
     const connectedDatabase = await sendMessage('get_connected_database');
-    if (!kpxc.settings.showLoginNotifications
-        || kpxcBanner.created
-        || connectedDatabase.identifier === null
-        || kpxc.databaseState !== DatabaseState.UNLOCKED) {
+    // A login that is waiting to be saved is shown on a locked safe too
+    const locked = connectedDatabase.identifier === null || kpxc.databaseState !== DatabaseState.UNLOCKED;
+    if (!kpxc.settings.showLoginNotifications || kpxcBanner.created || (locked && !credentials.awaitingUnlock)) {
         return;
     }
 
     // Don't show anything if the site is in the ignore
     if (await kpxc.siteIgnored(IGNORE_NORMAL)) {
         return;
+    }
+
+    // The entries found are those of this safe
+    if (!locked) {
+        credentials.database ??= connectedDatabase.hash;
     }
 
     credentials.username = credentials.username.trim();
@@ -65,7 +76,7 @@ kpxcBanner.create = async function(credentials = {}) {
     const className = getIconClass('kpxc-banner-icon');
     const icon = kpxcUI.createElement('span', className, { 'alt': 'logo' });
 
-    const infoText = kpxcUI.createElement('span', 'banner-info-text', {}, tr('rememberInfoText'));
+    const infoText = kpxcUI.createElement('span', 'banner-info-text', { role: 'status' }, tr('rememberInfoText'));
     const usernameText = kpxcUI.createElement('span', 'small', {}, tr('popupUsername') + ' ');
     const usernameSpan = kpxcUI.createElement('span', 'small info information-username', {}, credentials.username);
 
@@ -114,7 +125,6 @@ kpxcBanner.create = async function(credentials = {}) {
             return;
         }
         kpxcBanner.updateCredentials(credentials);
-        dismissButton.textContent = tr('popupButtonBack');
     });
 
     kpxcUI.makeBannerDraggable(banner);
@@ -132,6 +142,10 @@ kpxcBanner.create = async function(credentials = {}) {
             kpxcBanner.shadowSelector('.kpxc-checkbox').disabled = false;
             kpxcBanner.banner.removeChild(dialog);
             dismissButton.textContent = tr('popupButtonCancel');
+
+            // So is a choice made in it that still waits for the unlock
+            kpxcBanner.saveAttempt++;
+            kpxcBanner.showStatus('');
         } else {
             if (ignoreCheckbox.checked) {
                 const ignoreUrl = window.location.href.slice(0, window.location.href.lastIndexOf('/') + 1) + '*';
@@ -171,12 +185,104 @@ kpxcBanner.create = async function(credentials = {}) {
     }
 };
 
+// Takes the place of the question, or brings it back. The banner has no room for both.
+kpxcBanner.showStatus = function(message) {
+    const infoText = kpxcBanner.shadowSelector('.banner-info-text');
+    if (infoText) {
+        infoText.textContent = message || tr('rememberInfoText');
+    }
+};
+
+// Says why nothing was saved, leaving the banner open for another try
+kpxcBanner.keepOpen = function(message) {
+    kpxcBanner.saving = false;
+    if (kpxcBanner.created) {
+        kpxcBanner.showStatus(message);
+    } else {
+        kpxcUI.createNotification('error', message);
+    }
+};
+
+// Saving needs an open safe. As when filling, Cipher is asked to unlock, and the save goes on once it has.
+// Returns false if it should not: the safe stayed locked, or the user has clicked again or closed the banner.
+kpxcBanner.waitForUnlock = async function(credentials) {
+    // Not once more for a click while the login is on its way to Cipher
+    if (kpxcBanner.saving) {
+        return false;
+    }
+
+    const attempt = ++kpxcBanner.saveAttempt;
+    if (kpxcBanner.created) {
+        // The tab holds on to the login, in case the page goes away before the safe is open
+        await sendMessage('page_set_submitted', [ true, credentials.username, credentials.password,
+            credentials.url, credentials.oldCredentials,
+            { awaitingUnlock: true, database: credentials.database } ]);
+    }
+
+    const notice = setTimeout(() => kpxcBanner.showStatus(tr('rememberWaitingForUnlock')), UNLOCK_NOTICE_DELAY);
+    // Fails if the service worker is stopped during the wait
+    const unlocked = await sendMessage('wait_for_unlock').catch(() => false);
+    clearTimeout(notice);
+    if (attempt !== kpxcBanner.saveAttempt) {
+        return false;
+    }
+
+    if (!unlocked) {
+        kpxcBanner.keepOpen(tr('rememberStillLocked'));
+        return false;
+    }
+
+    const { hash } = await sendMessage('get_connected_database');
+    if (attempt !== kpxcBanner.saveAttempt) {
+        return false;
+    }
+
+    if (credentials.database && hash && credentials.database !== hash) {
+        await kpxcBanner.askAgain(credentials);
+        return false;
+    }
+
+    kpxcBanner.showStatus('');
+    kpxcBanner.saving = true;
+    return true;
+};
+
+// The login may have been dealt with on another page before the browser brings this one back
+window.addEventListener('pageshow', async (e) => {
+    if (e.persisted && kpxcBanner.created && !(await sendMessage('page_get_submitted'))?.submitted) {
+        kpxcBanner.destroy();
+    }
+});
+
+// Another safe was opened than the one the banner was made for: its entries and groups are different ones
+kpxcBanner.askAgain = async function(credentials) {
+    await kpxcBanner.destroy();
+    await sendMessage('page_set_submitted', [ true, credentials.username, credentials.password, credentials.url, [],
+        { unchecked: true } ]);
+    await kpxc.updateDatabaseState();
+    await kpxc.checkSubmittedCredentials();
+};
+
+// A page that is left gives up waiting. The next one offers the login again, and it must not be saved by this one
+// too if the browser brings it back.
+window.addEventListener('pagehide', () => {
+    if (!kpxcBanner.saving) {
+        kpxcBanner.saveAttempt++;
+        kpxcBanner.showStatus('');
+    }
+});
+
 kpxcBanner.saveNewCredentials = async function(credentials = {}) {
     const saveToDefaultGroup = async function(creds) {
         const args = [ creds.username, creds.password, creds.url ];
         const res = await sendMessage('add_credentials', args);
         kpxcBanner.verifyResult(res);
     };
+
+    // Before asking for the groups, which a locked safe would not give
+    if (!await kpxcBanner.waitForUnlock(credentials)) {
+        return;
+    }
 
     const result = await sendMessage('get_database_groups');
     if (!result || !result.groups) {
@@ -213,6 +319,7 @@ kpxcBanner.saveNewCredentials = async function(credentials = {}) {
                         ]);
                         kpxcBanner.verifyResult(res);
                     } else {
+                        kpxcBanner.saving = false;
                         kpxcUI.createNotification('error', tr('rememberErrorCreatingNewGroup'));
                     }
 
@@ -258,6 +365,10 @@ kpxcBanner.saveNewCredentials = async function(credentials = {}) {
                 return;
             }
 
+            if (!await kpxcBanner.waitForUnlock(credentials)) {
+                return;
+            }
+
             const res = await sendMessage('add_credentials', [
                 credentials.username,
                 credentials.password,
@@ -274,6 +385,7 @@ kpxcBanner.saveNewCredentials = async function(credentials = {}) {
         return a;
     };
 
+    kpxcBanner.saving = false;
     kpxcBanner.createGroupDialog();
 
     // Create the link list for group selection
@@ -294,6 +406,10 @@ kpxcBanner.updateCredentials = async function(credentials = {}) {
         // Use the current username if it's empty
         credentials.username ??= credentials.list[0].login;
 
+        if (!await kpxcBanner.waitForUnlock(credentials)) {
+            return;
+        }
+
         const res = await sendMessage('update_credentials', [
             credentials.list[0].uuid,
             credentials.username,
@@ -303,6 +419,7 @@ kpxcBanner.updateCredentials = async function(credentials = {}) {
         kpxcBanner.verifyResult(res);
     } else {
         await kpxcBanner.createCredentialDialog();
+        kpxcBanner.shadowSelector('#kpxc-banner-btn-dismiss').textContent = tr('popupButtonBack');
         kpxcBanner.shadowSelector('.kpxc-banner-dialog .username-new .strong').textContent = credentials.username;
         kpxcBanner.shadowSelector('.kpxc-banner-dialog .username-exists .strong').textContent = credentials.username;
 
@@ -321,7 +438,7 @@ kpxcBanner.updateCredentials = async function(credentials = {}) {
                 { href: '#', entryId: i },
                 `${cred.login} (${cred.name})`,
             );
-            a.addEventListener('click', function(e) {
+            a.addEventListener('click', async function(e) {
                 e.preventDefault();
                 if (!e.isTrusted) {
                     return;
@@ -337,12 +454,22 @@ kpxcBanner.updateCredentials = async function(credentials = {}) {
                 let url = credentials.url;
                 url = (url.length > 50) ? url.substring(0, 50) + '...' : url;
 
+                if (!await kpxcBanner.waitForUnlock(credentials)) {
+                    return;
+                }
+
                 // Check if the password has changed for the updated credentials
                 browser.runtime.sendMessage({
                     action: 'retrieve_credentials',
                     args: [ url, '', true ] // Sets triggerUnlock to true
                 }).then(async creds => {
-                    if (!creds || creds.length !== credentials.list.length) {
+                    // Nothing comes back for a safe that has just been locked, or a tab that is not in view
+                    if (!creds?.length) {
+                        kpxcBanner.keepOpen(tr('rememberErrorCannotSaveCredentials'));
+                        return;
+                    }
+
+                    if (creds.length !== credentials.list.length) {
                         kpxcBanner.verifyResult('error');
                         return;
                     }
@@ -369,6 +496,15 @@ kpxcBanner.updateCredentials = async function(credentials = {}) {
 };
 
 kpxcBanner.verifyResult = async function(code) {
+    // Locked again, or gone, between the unlock and the save
+    if (code === CreationError.LOCKED) {
+        kpxcBanner.keepOpen(tr('rememberStillLocked'));
+        return;
+    }
+
+    // Nothing is left to hold on to, and the reload below must not offer it again
+    await sendMessage('page_clear_submitted');
+
     if (code === CreationError.GENERAL) {
         kpxcUI.createNotification('error', tr('rememberErrorCannotSaveCredentials'));
     } else if (code === CreationError.REFERENCES) {

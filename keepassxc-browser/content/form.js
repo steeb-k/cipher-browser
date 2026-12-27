@@ -32,7 +32,9 @@ kpxcForm.activateCredentialBanner = async function(usernameValue, passwordInputs
     }
 
     const url = trimURL(kpxc.settings.saveDomainOnlyNewCreds ? window.top.location.origin : window.top.location.href);
-    await sendMessage('page_set_submitted', [ true, usernameValue, passwordValue, url, kpxc.credentials ]);
+    // Without an open safe there is nothing to compare with. The login is kept, and looked up after the unlock.
+    await sendMessage('page_set_submitted', [ true, usernameValue, passwordValue, url, kpxc.credentials,
+        { unchecked: kpxc.databaseState !== DatabaseState.UNLOCKED } ]);
 
     // Show the banner if the page does not reload
     kpxc.rememberCredentials(usernameValue, passwordValue);
@@ -273,7 +275,9 @@ kpxcForm.onSubmit = async function(e) {
 
     // If the form username differs (input has removed etc.) use the username stored in the submitted object
     const creds = await sendMessage('page_get_submitted');
-    if (creds?.username && creds.username !== usernameValue) {
+    // One still waiting for the safe to be opened is kept for longer, and may be of another user
+    const isOtherUser = (creds?.unchecked || creds?.awaitingUnlock) && usernameField?.value;
+    if (creds?.username && creds.username !== usernameValue && !isOtherUser) {
         usernameValue = creds.username;
     }
 

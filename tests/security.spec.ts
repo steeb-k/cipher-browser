@@ -307,7 +307,7 @@ test('A content script can remove the submitted credentials of its tab', async (
         } } },
         // Only named in the table of message handlers
         browserAction: {},
-        keepass: {},
+        keepass: { isAssociated: () => true },
         page: {},
     });
     const send = (action: string, args?: any[]) => kpxcEvent.onMessage({ action, args }, { tab: { id: 7 } });
@@ -329,6 +329,7 @@ test('Submitted credentials are dropped after five minutes', async () => {
             remove: async (key: string) => stored.delete(key),
         } } },
         Date: { now: () => now },
+        keepass: { isAssociated: () => true },
         setTimeout: (callback: any, delay: number) => timers.push([ callback, delay ]),
     });
     const tab = { id: 7 };

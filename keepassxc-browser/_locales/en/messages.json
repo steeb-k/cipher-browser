@@ -578,6 +578,14 @@
         "message": "Credentials cannot be saved or updated to a closed database.",
         "description": "Error message shown when credentials cannot be saved or updated and the database is closed."
     },
+    "rememberWaitingForUnlock": {
+        "message": "Unlock Cipher to save this login.",
+        "description": "Shown while saving waits for the locked database to be unlocked."
+    },
+    "rememberStillLocked": {
+        "message": "Not saved yet. Unlock Cipher, then try again.",
+        "description": "Shown when the database was not unlocked, so that nothing could be saved."
+    },
     "rememberCredentialsNotSaved": {
         "message": "Operation cancelled. Credentials are not updated.",
         "description": "Message shown when saving operation was cancelled."

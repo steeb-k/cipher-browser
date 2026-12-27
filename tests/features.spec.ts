@@ -362,6 +362,7 @@ test('A message sent while the extension is starting is answered', async () => {
         page: { initBrowser: step('browser'), initSettings: step('settings'), removeStaleStorage: step('storage'),
             initSitePreferences: step('sites') },
         tabs: { initOpenedTabs: step('tabs'), initListeners: step('listeners') },
+        credentials: { restoreTimers: step('timers') },
         httpAuth: { init: step('auth') },
     });
 

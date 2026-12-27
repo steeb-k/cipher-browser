@@ -54,6 +54,7 @@ const CreationError = {
     CANCELED: 'canceled',
     CREATED: 'created',
     GENERAL: 'error',
+    LOCKED: 'locked',
     REFERENCES: 'references',
     UPDATED: 'updated'
 };

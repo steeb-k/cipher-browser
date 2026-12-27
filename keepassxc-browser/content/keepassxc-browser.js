@@ -126,6 +126,8 @@ kpxc.detectDatabaseChange = async function(response) {
             await kpxc.initCredentialFields();
             kpxcIcons.switchIcons();
 
+            await kpxc.checkSubmittedCredentials();
+
             // If user has requested a manual fill through context menu the actual credential filling
             // is handled here when the opened database has been regognized. It's not a pretty hack.
             const manualFill = await sendMessage('page_get_manual_fill');
@@ -540,8 +542,10 @@ kpxc.prepareCredentials = async function() {
  * @param {string} urlValue         URL of the page where password change was detected
  * @param {Array} oldCredentials    Credentials saved from the password change page, if available
  * @param {boolean} useBanner       If banner is disabled, save directly
+ * @param {Object} state            State of the submitted login. @see credentials.setSubmittedCredentials
  */
-kpxc.rememberCredentials = async function(usernameValue, passwordValue, urlValue, oldCredentials, useBanner = true) {
+kpxc.rememberCredentials = async function(usernameValue, passwordValue, urlValue, oldCredentials, useBanner = true,
+    state = {}) {
     const credentials = (oldCredentials !== undefined && oldCredentials.length > 0) ? oldCredentials : kpxc.credentials;
     if (passwordValue === '') {
         logDebug('Error: Empty password.');
@@ -602,7 +606,10 @@ kpxc.rememberCredentials = async function(usernameValue, passwordValue, urlValue
         password: passwordValue,
         url: urlValue,
         usernameExists: usernameExists,
-        list: credentialsList
+        list: credentialsList,
+        oldCredentials: credentials,
+        awaitingUnlock: state.awaitingUnlock,
+        database: state.database
     };
 
     if (useBanner) {
@@ -617,11 +624,6 @@ kpxc.rememberCredentials = async function(usernameValue, passwordValue, urlValue
 
 // Save credentials triggered from the context menu
 kpxc.rememberCredentialsFromContextMenu = async function() {
-    if (kpxc.databaseState === DatabaseState.LOCKED) {
-        kpxcUI.createNotification('error', tr('rememberErrorDatabaseClosed'));
-        return;
-    }
-
     const el = document.activeElement;
     if (!matchesWithNodeName(el, 'INPUT')) {
         return;
@@ -635,6 +637,22 @@ kpxc.rememberCredentialsFromContextMenu = async function() {
 
     const usernameValue = combination.username?.value ?? '';
     const passwordValue = combination.password?.value ?? '';
+
+    // As when filling: connect again if need be, and have a locked safe unlocked
+    if (!await kpxc.reconnect()) {
+        return;
+    }
+
+    if (kpxc.databaseState === DatabaseState.LOCKED) {
+        kpxcUI.createNotification('warning', tr('rememberWaitingForUnlock'));
+        if (!await sendMessage('wait_for_unlock')) {
+            kpxcUI.createNotification('error', tr('rememberStillLocked'));
+            return;
+        }
+
+        await kpxc.updateDatabaseState();
+        await kpxc.retrieveCredentials(true);
+    }
 
     const result = await kpxc.rememberCredentials(usernameValue, passwordValue, undefined, undefined,
         kpxc.settings.showLoginNotifications);
@@ -684,9 +702,24 @@ kpxc.retrieveCredentialsCallback = async function(credentials) {
 
     // Retrieve submitted credentials if available
     const creds = await sendMessage('page_get_submitted');
-    if (creds?.submitted) {
+    // One that is waiting for the unlock is left to initContentScript, and stays until the banner is closed.
+    // One that is still to be looked up is left to checkSubmittedCredentials.
+    if (creds?.submitted && !creds.awaitingUnlock && !creds.unchecked) {
         await sendMessage('page_clear_submitted');
         kpxc.rememberCredentials(creds.username, creds.password, creds.url, creds.oldCredentials);
+    }
+};
+
+// Offers to save a login that was submitted while the safe was locked, if it turns out to be new or changed
+kpxc.checkSubmittedCredentials = async function() {
+    // Once for the tab
+    if (window.self !== window.top || kpxc.databaseState !== DatabaseState.UNLOCKED) {
+        return;
+    }
+
+    const creds = await sendMessage('check_submitted');
+    if (creds) {
+        await kpxc.rememberCredentials(creds.username, creds.password, creds.url, creds.oldCredentials);
     }
 };
 
@@ -776,6 +809,7 @@ kpxc.triggerActivatedTab = async function() {
     }
 
     kpxcIcons.switchIcons();
+    await kpxc.checkSubmittedCredentials();
 };
 
 // Updates the database state to the content script
@@ -876,17 +910,20 @@ const initContentScript = async function() {
             await sendMessage('page_get_redirect_count')
         ]);
 
-        if (creds && creds.submitted) {
+        if (creds?.submitted && creds.unchecked) {
+            await kpxc.checkSubmittedCredentials();
+        } else if (creds?.submitted) {
             // If username field is not set, wait for credentials in kpxc.retrieveCredentialsCallback.
-            if (!creds.username) {
+            // A locked safe gives none, so one waiting for the unlock is shown at once.
+            if (!creds.username && !creds.awaitingUnlock) {
                 return;
             }
 
-            if (redirectCount >= kpxc.settings.redirectAllowance) {
+            if (redirectCount >= kpxc.settings.redirectAllowance && !creds.awaitingUnlock) {
                 await sendMessage('page_clear_submitted');
             }
 
-            kpxc.rememberCredentials(creds.username, creds.password, creds.url, creds.oldCredentials);
+            kpxc.rememberCredentials(creds.username, creds.password, creds.url, creds.oldCredentials, true, creds);
         }
 
         kpxcIcons.switchIcons();

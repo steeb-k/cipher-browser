@@ -142,6 +142,7 @@ browser.runtime.onMessage.addListener(async (request, sender) => {
         await page.initSettings();
         await page.removeStaleStorage();
         await page.initSitePreferences();
+        await credentials.restoreTimers();
         await tabs.initOpenedTabs();
         await tabs.initListeners();
         await initListeners();

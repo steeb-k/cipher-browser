@@ -463,6 +463,7 @@ function onDisconnected() {
     keepass.databaseHash = '';
 
     messageBuffer.failAll(kpErrors.TIMEOUT_OR_NOT_CONNECTED);
+    keepass.settleUnlockWaiters(false, true);
     page.clearAllLogins();
     keepass.updatePopup('cross');
     keepass.updateDatabaseHashToContent();
