@@ -1,7 +1,7 @@
 {
     "manifest_version": 2,
     "name": "Cipher Bridge",
-    "version": "0.9.11",
+    "version": "0.9.12",
     "description": "__MSG_extensionDescription__",
     "browser_specific_settings": {
         "gecko": {
@@ -196,9 +196,6 @@
     "optional_permissions": [
         "privacy"
     ],
-    "storage": {
-        "managed_schema": "managed_storage.json"
-    },
     "default_locale": "en",
     "homepage_url": "https://github.com/steeb-k/cipher-browser"
 }

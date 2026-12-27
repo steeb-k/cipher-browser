@@ -554,6 +554,22 @@
         "message": "Username or password changed! Save it?",
         "description": "Message when username or password has changed."
     },
+    "rememberInfoTextLocked": {
+        "message": "Save this login to Cipher?",
+        "description": "Message on the save banner while it cannot be told if the login is new, changed or saved."
+    },
+    "rememberSavingNow": {
+        "message": "Saving…",
+        "description": "Message on the save banner while a login is on its way to Cipher."
+    },
+    "rememberSubmittedOn": {
+        "message": "Site:",
+        "description": "Label on the save banner, followed by the host a login was entered on. Shown on the pages of other hosts."
+    },
+    "rememberSafeNotPaired": {
+        "message": "Not saved yet. The open safe is not connected to Cipher Bridge.",
+        "description": "Message on the save banner when the safe that is open in Cipher has not been paired with the extension."
+    },
     "rememberSaving": {
         "message": "Credentials will be saved in connected database with identifier $1",
         "description": "A message when saving or updating credentials."

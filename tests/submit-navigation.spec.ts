@@ -41,6 +41,7 @@ const loadBackground = () => {
             },
         } } },
     });
+    vm.runInContext(source('common/global.js'), context);
     vm.runInContext(source('background/credentials.js'), context);
     return { credentials: vm.runInContext('credentials', context), stored, tabInfo };
 };

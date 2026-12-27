@@ -6,6 +6,32 @@ than the upstream releases they descend from. Upstream's own history is kept
 under the heading further down, unchanged.
 
 
+0.9.12 (2026-12-27)
+=========================
+- Offer to save a submitted login right away while Cipher is locked or not
+  running, instead of only after it has been unlocked. The banner asks "Save
+  this login to Cipher?"; Save has Cipher unlocked, then saves the login as
+  new, offers to update the saved one with that username, or says that it is
+  saved already. Unlocking Cipher yourself does the same without saving
+  anything
+- Name the site of the login on the banner when it is shown on another site.
+  "Don't ask again for this site" is then about the site that is named, and
+  keeps the banner from appearing on the page that such a site leads to
+- Tell apart the sites of different people under hosts such as github.io
+- Do not save a login a second time when Cipher could not be asked for the
+  saved ones
+- Say that Cipher is not connected, instead of that it is locked, when a save
+  cannot reach it
+- Say that the open safe is not connected to Cipher Bridge, instead of that it is
+  locked, when a save finds one that is not paired
+- Say "Saving…" on the banner while a login is being written, instead of asking
+  again
+- Fix the gray icons for a locked or disconnected Cipher being drawn on a
+  white box in Firefox
+- Remove Chromium's managed storage schema from the Firefox manifest, which
+  Firefox warned about
+
+
 0.9.11 (2026-12-27)
 =========================
 - Fix the offer to save or update a login being lost when the page left right

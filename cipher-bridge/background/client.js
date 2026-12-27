@@ -238,11 +238,13 @@ keepassClient.isErrorResponse = function(response) {
     return hasCode || response?.success === false || response?.success === 'false';
 };
 
-keepassClient.handleResponse = function(response, incrementedNonce, tab) {
+// Calls onError with the code of an error, as the caller only gets undefined for it
+keepassClient.handleResponse = function(response, incrementedNonce, tab, onError = () => {}) {
     if (response.message && response.nonce) {
         const res = keepassClient.decrypt(response.message, response.nonce);
         if (!res) {
             keepass.handleError(tab, kpErrors.CANNOT_DECRYPT_MESSAGE);
+            onError(kpErrors.CANNOT_DECRYPT_MESSAGE);
             return undefined;
         }
 
@@ -255,9 +257,11 @@ keepassClient.handleResponse = function(response, incrementedNonce, tab) {
 
         if (keepassClient.isErrorResponse(parsed)) {
             keepass.handleError(tab, parsed.errorCode ?? kpErrors.UNKNOWN_ERROR, parsed.error);
+            onError(parsed.errorCode ?? kpErrors.UNKNOWN_ERROR);
         }
     } else {
         keepass.handleError(tab, response.errorCode ?? kpErrors.UNKNOWN_ERROR, response.error);
+        onError(response.errorCode ?? kpErrors.UNKNOWN_ERROR);
     }
 
     return undefined;
@@ -279,7 +283,7 @@ keepassClient.buildRequest = function(action, encrypted, nonce, clientID, trigge
 };
 
 keepassClient.sendMessage = async function(kpAction, tab, messageData, nonce, enableTimeout = false, triggerUnlock = false,
-    timeoutValue) {
+    timeoutValue, onError) {
     // Wait while the keys are being replaced. No await without need: an exchange could begin during it.
     while (keepass.pendingKeyExchange) {
         await keepass.pendingKeyExchange;
@@ -293,7 +297,7 @@ keepassClient.sendMessage = async function(kpAction, tab, messageData, nonce, en
     const response = await keepassClient.sendNativeMessage(request, enableTimeout, timeoutValue);
     const incrementedNonce = keepassClient.incrementedNonce(nonce);
 
-    return keepassClient.handleResponse(response, incrementedNonce, tab);
+    return keepassClient.handleResponse(response, incrementedNonce, tab, onError);
 };
 
 //--------------------------------------------------------------------------

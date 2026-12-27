@@ -546,8 +546,10 @@ kpxc.prepareCredentials = async function() {
  */
 kpxc.rememberCredentials = async function(usernameValue, passwordValue, urlValue, oldCredentials, useBanner = true,
     state = {}) {
-    // The entries of this page are not to be updated with a login from another site
-    const credentials = oldCredentials?.length > 0 || state.isOtherSite ? oldCredentials : kpxc.credentials;
+    // The entries of this page are not to be updated with a login from another site, nor with one that has been looked
+    // up: its own entries are known
+    const isKnown = oldCredentials?.length > 0 || state.isOtherSite || state.isHeld || state.isChecked;
+    const credentials = isKnown ? oldCredentials ?? [] : kpxc.credentials;
     if (passwordValue === '') {
         logDebug('Error: Empty password.');
         return undefined;
@@ -571,6 +573,7 @@ kpxc.rememberCredentials = async function(usernameValue, passwordValue, urlValue
     for (const c of credentials) {
         credentialsList.push({
             login: showGroupNameInAutocomplete ? `[${c.group}] ${c.login}` : c.login,
+            username: c.login,
             name: c.name,
             uuid: c.uuid
         });
@@ -611,11 +614,13 @@ kpxc.rememberCredentials = async function(usernameValue, passwordValue, urlValue
         list: credentialsList,
         oldCredentials: credentials,
         awaitingUnlock: state.awaitingUnlock,
-        database: state.database
+        database: state.database,
+        isChecked: state.isChecked,
+        isHeld: state.isHeld
     };
 
     if (useBanner) {
-        kpxcBanner.create(saveCredentials);
+        await kpxcBanner.create(saveCredentials);
     } else {
         kpxcBanner.credentials = saveCredentials;
         kpxcBanner.saveNewCredentials(saveCredentials);
@@ -713,16 +718,136 @@ kpxc.retrieveCredentialsCallback = async function(credentials) {
     }
 };
 
-// Offers to save a login that was submitted while the safe was locked, if it turns out to be new or changed
-kpxc.checkSubmittedCredentials = async function() {
-    // Once for the tab
-    if (window.self !== window.top || kpxc.databaseState !== DatabaseState.UNLOCKED) {
+// A login is looked after by the top page, unless a frame of this page submitted it: that frame, or the page it has
+// loaded since, shows the banner then.
+kpxc.isOwnSubmission = function(creds) {
+    try {
+        const isFromFrame = creds.fromFrameAt > window.top.performance.timeOrigin;
+        return window.self === window.top ? !isFromFrame : isFromFrame;
+    } catch (_err) {
+        return false;
+    }
+};
+
+// Those who ask while the look-up is under way get the same answer: there is only one to give
+const lookUpSubmitted = function() {
+    kpxc.submittedLookUp ??= sendMessage('check_submitted').finally(() => kpxc.submittedLookUp = undefined);
+    return kpxc.submittedLookUp;
+};
+
+/**
+ * Deals with a login that was submitted while the safe was not open, now that it is. One that is saved already is
+ * forgotten, and any other is offered as usual.
+ * pressed   The Save button of the banner is what asks. It then goes on to save, or says why nothing was.
+ * own       The login is known to be one for this frame
+ */
+kpxc.checkSubmittedCredentials = async function({ pressed = false, own = false } = {}) {
+    const isHeld = () => kpxcBanner.created && kpxcBanner.credentials.held;
+    if (!pressed) {
+        if (kpxc.databaseState !== DatabaseState.UNLOCKED) {
+            return;
+        }
+
+        // A frame only when its banner is waiting for this
+        if (!own && !isHeld()) {
+            if (window.self !== window.top) {
+                return;
+            }
+
+            const kept = await sendMessage('page_get_submitted');
+            if (!kept?.unchecked || !kpxc.isOwnSubmission(kept)) {
+                return;
+            }
+        }
+    }
+
+    const attempt = kpxcBanner.saveAttempt;
+    const wasHeld = isHeld();
+    // A press of the button deals with the answer itself
+    const isLeftToPress = () => kpxcBanner.pressed && !pressed;
+    // Cancel, or another submit, while this was under way
+    const isOutdated = () => (pressed || wasHeld) && attempt !== kpxcBanner.saveAttempt;
+    if (isLeftToPress()) {
         return;
     }
 
-    const creds = await sendMessage('check_submitted');
-    if (creds) {
-        await kpxc.rememberCredentials(creds.username, creds.password, creds.url, creds.oldCredentials);
+    let creds = await lookUpSubmitted();
+    if (isLeftToPress()) {
+        return;
+    }
+
+    if (pressed && !creds) {
+        // Asked for before the safe was open, or dealt with in the meantime
+        const kept = await sendMessage('page_get_submitted');
+        creds = kept?.unchecked ? await lookUpSubmitted() : kept;
+        if (attempt === kpxcBanner.saveAttempt && !creds) {
+            if (kept) {
+                const { identifier } = await sendMessage('get_connected_database');
+                kpxcBanner.keepOpen(tr(identifier === null
+                    ? 'rememberStillLocked' : 'rememberErrorCannotSaveCredentials'));
+            } else {
+                // The five minutes are over
+                kpxcBanner.discard();
+                kpxcUI.createNotification('error', tr('rememberErrorCannotSaveCredentials'));
+            }
+        }
+    }
+
+    if (isOutdated()) {
+        // The banner of another submit has still to be dealt with
+        if (!pressed && isHeld()) {
+            await kpxc.checkSubmittedCredentials();
+        }
+
+        return;
+    }
+
+    if (!creds) {
+        return;
+    }
+
+    if (creds.saved) {
+        if (isHeld()) {
+            kpxcBanner.discard();
+            if (pressed) {
+                kpxcUI.createNotification('warning', tr('rememberCredentialsExists'));
+            }
+        }
+
+        return;
+    }
+
+    // The page may not have been told yet that the safe is open
+    await kpxc.updateDatabaseState();
+    if (isOutdated() || isLeftToPress()) {
+        return;
+    }
+
+    // What the banner showed when its button was pressed is saved without another question. Not one submitted since, and
+    // not one without a username where some are saved: it can be for any of them.
+    const canSave = pressed && creds.password === kpxcBanner.credentials.password
+        && creds.username.trim() === kpxcBanner.credentials.username
+        && (creds.username || creds.oldCredentials.length === 0);
+
+    let ignoreChecked = false;
+    if (isHeld()) {
+        ignoreChecked = kpxcBanner.shadowSelector('.kpxc-checkbox').checked;
+        kpxcBanner.discard();
+    }
+
+    await kpxc.rememberCredentials(creds.username, creds.password, creds.url, creds.oldCredentials, true,
+        { ...creds, isChecked: true });
+    if (!kpxcBanner.created) {
+        return;
+    }
+
+    // Ticked while the banner was the one for a held login
+    if (ignoreChecked) {
+        kpxcBanner.shadowSelector('.kpxc-checkbox').checked = true;
+    }
+
+    if (canSave) {
+        await kpxcBanner.save();
     }
 };
 
@@ -946,7 +1071,15 @@ const initContentScript = async function() {
         ]);
 
         if (creds?.submitted && creds.unchecked) {
-            await kpxc.checkSubmittedCredentials();
+            if (kpxc.isOwnSubmission(creds)) {
+                if (kpxc.databaseState === DatabaseState.UNLOCKED) {
+                    await kpxc.checkSubmittedCredentials({ own: true });
+                } else {
+                    // Offered all the same. It is looked up once the safe is open.
+                    await kpxc.rememberCredentials(creds.username, creds.password, creds.url, [], true,
+                        { isHeld: true });
+                }
+            }
         } else if (creds?.submitted) {
             // If username field is not set, wait for credentials in kpxc.retrieveCredentialsCallback.
             // A locked safe gives none, so one waiting for the unlock is shown at once.

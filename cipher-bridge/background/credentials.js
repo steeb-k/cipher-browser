@@ -6,12 +6,15 @@
  */
 const credentials = {};
 
-// Submitted passwords, and those of the entries found for the page, are not kept any longer than this
-const SUBMITTED_CREDENTIALS_LIFETIME = 5 * 60 * 1000; // ms
-
 // The usual ones in suffixes like co.uk and com.au, in place of the full list of public suffixes
 const SECOND_LEVEL_SUFFIXES = [ 'ac', 'co', 'com', 'edu', 'go', 'gob', 'gouv', 'gov', 'ltd', 'mil', 'ne', 'net',
     'nom', 'or', 'org', 'plc', 'sch' ];
+
+// Hosts under these belong to whoever has registered them. A few well-known ones, for the same reason.
+const SHARED_SUFFIXES = [ 'appspot.com', 'azurewebsites.net', 'blogspot.com', 'cloudfront.net', 'duckdns.org',
+    'firebaseapp.com', 'fly.dev', 'github.io', 'gitlab.io', 'glitch.me', 'herokuapp.com', 'myshopify.com', 'neocities.org',
+    'netlify.app', 'ngrok.io', 'onrender.com', 'pages.dev', 'surge.sh', 'vercel.app', 'web.app', 'weebly.com',
+    'wixsite.com', 'wordpress.com', 'workers.dev' ];
 
 // The work on a tab's submitted login that is under way
 credentials.pending = new Map();
@@ -46,11 +49,12 @@ const readSubmitted = async function(tabId) {
 
 const writeSubmitted = async function(tabId, args) {
     const [ submitted, username, password, url, oldCredentials, state = {} ] = args;
-    const { awaitingUnlock = false, unchecked = false, database } = state;
+    const { awaitingUnlock = false, unchecked = false, database, fromFrameAt } = state;
     const time = Date.now();
     await browser.storage.session.set({ [String(tabId)]: {
         awaitingUnlock: awaitingUnlock,
         database: database,
+        fromFrameAt: fromFrameAt,
         oldCredentials: oldCredentials,
         password: password,
         redirectCount: 0,
@@ -149,8 +153,8 @@ credentials.submitCredentials = async function(tab, args = []) {
             page.passwordFilled = true;
         }
 
-        await writeSubmitted(tab.id,
-            [ true, username, password, url, oldCredentials, { unchecked: state.unchecked } ]);
+        await writeSubmitted(tab.id, [ true, username, password, url, oldCredentials,
+            { unchecked: state.unchecked, fromFrameAt: state.fromFrameAt } ]);
         return username;
     });
 };
@@ -167,6 +171,40 @@ credentials.setSubmittedCredentials = async function(tab, args = []) {
     }
 
     await credentials.inOrder(tab.id, () => writeSubmitted(tab.id, args));
+};
+
+/**
+ * Keeps a login until the safe can be asked about it, as one the banner offers to save while the safe is not open.
+ * One that is kept already does not get a new lifetime, unless renew is set: its Save button has been pressed, and the
+ * unlock may take a while. Another login is not replaced then, as it was submitted later. Returns what is kept.
+ */
+credentials.holdSubmittedCredentials = async function(tab, args = []) {
+    if (!tab?.id) {
+        return undefined;
+    }
+
+    const [ username, password, url, renew = false ] = args;
+    return await credentials.inOrder(tab.id, async () => {
+        const current = await readSubmitted(tab.id);
+        // The banner shows the username without the spaces around it
+        if (current?.username?.trim() !== username || current.password !== password) {
+            if (current && renew) {
+                return current;
+            }
+
+            await writeSubmitted(tab.id, [ true, username, password, url, [], { unchecked: true } ]);
+            return await readSubmitted(tab.id);
+        }
+
+        const time = renew ? Date.now() : current.time;
+        const held = { ...current, awaitingUnlock: false, oldCredentials: [], time, unchecked: true, username };
+        await browser.storage.session.set({ [String(tab.id)]: held });
+        if (renew) {
+            credentials.clearWhenExpired(String(tab.id), time, SUBMITTED_CREDENTIALS_LIFETIME);
+        }
+
+        return held;
+    });
 };
 
 credentials.clearWhenExpired = function(tabId, time, delay) {
@@ -191,33 +229,37 @@ credentials.restoreTimers = async function() {
 
 /**
  * Looks up a login that was submitted while the safe was not open, now that it is.
- * One that is in the safe already is forgotten. Otherwise returns it, with the entries found.
- * Nothing is returned, and the login is kept, if it cannot be looked up yet or the tab is on another site.
+ * One that is in the safe already is forgotten, and { saved: true } returned. Otherwise returns it, with the entries
+ * found. They are those for the page it was submitted on, never those for the one the tab has got to since.
+ * Nothing is returned, and the login is kept, if it cannot be looked up yet.
  */
 credentials.checkSubmittedCredentials = async function(tab) {
     const creds = await credentials.getSubmittedCredentials(tab);
-    if (!creds?.unchecked || !creds.password || !keepass.isAssociated() || !isSameSite(creds.url, tab.url)) {
+    if (!creds?.unchecked || !creds.password || !keepass.isAssociated()) {
         return undefined;
     }
 
-    const entries = await keepass.retrieveCredentials(tab, [ creds.url ]);
+    // Nothing if it failed. Taking that for no entries would save a login a second time.
+    const entries = await keepass.findCredentials(tab, [ creds.url ]);
 
     return await credentials.inOrder(tab.id, async () => {
         // Locked again, or another request has dealt with it
         const current = await readSubmitted(tab.id);
-        if (!keepass.isAssociated() || !current?.unchecked || current.time !== creds.time) {
+        if (!entries || !keepass.isAssociated() || !current?.unchecked || current.time !== creds.time) {
             return undefined;
         }
 
-        if (entries.some(e => e.login === creds.username && e.password === creds.password)) {
+        // Without a username it is taken for the only saved login, as when the safe is open
+        const username = current.username || (entries.length === 1 ? entries[0].login : '');
+        if (entries.some(e => e.login === username && e.password === current.password)) {
             await browser.storage.session.remove(String(tab.id));
-            return undefined;
+            return { saved: true };
         }
 
         // From here on it is like one submitted with the safe open
         const checked = { ...current, oldCredentials: entries, unchecked: false };
         await browser.storage.session.set({ [String(tab.id)]: checked });
-        return checked;
+        return { ...checked, isOtherSite: creds.isOtherSite };
     });
 };
 
@@ -239,6 +281,11 @@ const isSameSite = function(first, second) {
 
     const site = (host) => {
         const labels = host.split('.');
+        const shared = SHARED_SUFFIXES.find(suffix => host.endsWith('.' + suffix));
+        if (shared) {
+            return labels.slice(-shared.split('.').length - 1).join('.');
+        }
+
         const isLongSuffix = labels.length > 2 && labels.at(-1).length === 2
             && SECOND_LEVEL_SUFFIXES.includes(labels.at(-2));
         return labels.slice(isLongSuffix ? -3 : -2).join('.');

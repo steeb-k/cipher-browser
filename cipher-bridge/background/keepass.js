@@ -186,18 +186,23 @@ keepass.settleUnlockWaiters = function(result, onlyWaiting = false) {
 };
 
 keepass.retrieveCredentials = async function(tab, args = []) {
+    return await keepass.findCredentials(tab, args) ?? [];
+};
+
+// Returns nothing if Cipher could not be asked, which does not mean that there are no entries
+keepass.findCredentials = async function(tab, args = []) {
     try {
         const [ url, submiturl, triggerUnlock = false, httpAuth = false ] = args;
         const taResponse = await keepass.testAssociation(tab, [ false, triggerUnlock ]);
         if (!taResponse) {
             browserAction.showDefault(tab);
-            return [];
+            return undefined;
         }
 
         keepass.clearErrorMessage(tab);
 
         if (!keepass.isConnected) {
-            return [];
+            return undefined;
         }
 
         let entries = [];
@@ -220,7 +225,9 @@ keepass.retrieveCredentials = async function(tab, args = []) {
             messageData.httpAuth = 'true';
         }
 
-        const response = await keepassClient.sendMessage(kpAction, tab, messageData, nonce);
+        let errorCode;
+        const response = await keepassClient.sendMessage(kpAction, tab, messageData, nonce, false, false, undefined,
+            code => errorCode = code);
         if (response) {
             entries = removeDuplicateEntries(response.entries);
             keepass.updateLastUsed(keepass.databaseHash);
@@ -235,10 +242,10 @@ keepass.retrieveCredentials = async function(tab, args = []) {
         }
 
         browserAction.showDefault(tab);
-        return [];
+        return Number(errorCode) === kpErrors.NO_LOGINS_FOUND ? [] : undefined;
     } catch (err) {
         logError(`retrieveCredentials failed: ${err}`);
-        return [];
+        return undefined;
     }
 };
 

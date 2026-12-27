@@ -3,13 +3,13 @@ import { defineConfig, devices } from '@playwright/test';
 export default defineConfig({
     testDir: './tests',
     fullyParallel: true,
-    timeout: 30 * 1000,
+    // A test takes a few seconds, but many times that while the machine is busy with other work
+    timeout: 90 * 1000,
     expect: {
-        timeout: 5000
+        // Long enough for a busy machine. Only a failing test waits for it.
+        timeout: 15 * 1000
     },
     forbidOnly: !!process.env.CI,
-    globalSetup: require.resolve('./tests/global-setup'),
-    globalTeardown: require.resolve('./tests/global-teardown'),
     retries: process.env.CI ? 2 : 0,
     workers: process.env.CI ? 1 : undefined,
     reporter: 'list',

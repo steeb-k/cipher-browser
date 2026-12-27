@@ -129,6 +129,7 @@ export default defineConfig([globalIgnores(["**/*.min.js"]), {
             SORT_BY_RELEVANT_ENTRY: "readonly",
             SORT_BY_TITLE: "readonly",
             SORT_BY_USERNAME: "readonly",
+            SUBMITTED_CREDENTIALS_LIFETIME: "readonly",
             statusResponse: "readonly",
             tabs: "readonly",
             Tests: "readonly",

@@ -9,6 +9,12 @@ kpxcBanner.banner = undefined;
 kpxcBanner.closing = false;
 kpxcBanner.created = false;
 kpxcBanner.credentials = {};
+// Counts the calls of create, of which the last one is right
+kpxcBanner.createCall = 0;
+// Closes a banner that holds a login for longer than it may be kept
+kpxcBanner.expiry = undefined;
+// The Save button of a held login has been pressed, and its save is under way
+kpxcBanner.pressed = false;
 kpxcBanner.saveAttempt = 0;
 kpxcBanner.saving = false;
 kpxcBanner.wrapper = undefined;
@@ -25,6 +31,8 @@ kpxcBanner.destroy = async function() {
     kpxcBanner.credentials = {};
     // A save still waiting for the unlock is given up
     kpxcBanner.saveAttempt++;
+    kpxcBanner.pressed = false;
+    clearTimeout(kpxcBanner.expiry);
 
     const dialog = kpxcBanner.shadowSelector('.kpxc-banner-dialog');
     if (dialog) {
@@ -52,6 +60,9 @@ kpxcBanner.discard = function() {
     kpxcBanner.credentials = {};
     // A save still waiting for the unlock is given up
     kpxcBanner.saveAttempt++;
+    kpxcBanner.saving = false;
+    kpxcBanner.pressed = false;
+    clearTimeout(kpxcBanner.expiry);
     kpxcBanner.wrapper?.remove();
     kpxcBanner.created = false;
 };
@@ -68,27 +79,48 @@ kpxcBanner.create = async function(credentials = {}) {
         kpxcBanner.discard();
     }
 
+    const call = ++kpxcBanner.createCall;
     const connectedDatabase = await sendMessage('get_connected_database');
-    // A login that is waiting to be saved is shown on a locked safe too
-    const locked = connectedDatabase.identifier === null || kpxc.databaseState !== DatabaseState.UNLOCKED;
-    if (!kpxc.settings.showLoginNotifications || kpxcBanner.created || (locked && !credentials.awaitingUnlock)) {
+    const locked = connectedDatabase.identifier === null
+        || (!credentials.isChecked && kpxc.databaseState !== DatabaseState.UNLOCKED);
+    if (!kpxc.settings.showLoginNotifications || kpxcBanner.created) {
         return;
     }
 
     // Don't show anything if the site is in the ignore
-    if (await kpxc.siteIgnored(IGNORE_NORMAL)) {
+    if (await kpxc.siteIgnored(IGNORE_NORMAL) || kpxcBanner.isIgnored(credentials.url)) {
         return;
     }
 
-    // The entries found are those of this safe
-    if (!locked) {
+    // Something else has been submitted in the meantime, and is what the tab holds on to
+    if (call !== kpxcBanner.createCall) {
+        return;
+    }
+
+    // Without an open safe it is not known if the login is new, changed or saved. The banner offers to save it all
+    // the same, and it is looked up when a safe is open. One that already waits for the unlock keeps its buttons.
+    // So does one that was read while the safe was locked, if that has just been opened.
+    const held = (locked || credentials.isHeld) && !credentials.awaitingUnlock;
+    let keptSince;
+    if (held) {
+        const kept = await sendMessage('page_hold_submitted',
+            [ credentials.username.trim(), credentials.password, credentials.url ]);
+        keptSince = kept?.time;
+    } else if (!locked) {
+        // The entries found are those of this safe
         credentials.database ??= connectedDatabase.hash;
     }
 
+    const bannerPosition = await sendMessage('banner_get_position');
+    // Another call may have made one in the meantime
+    if (kpxcBanner.created || call !== kpxcBanner.createCall) {
+        return;
+    }
+
     credentials.username = credentials.username.trim();
+    credentials.held = held;
     kpxcBanner.credentials = credentials;
 
-    const bannerPosition = await sendMessage('banner_get_position');
     const bannerClass =
         bannerPosition === BannerPosition.TOP ? 'kpxc-banner kpxc-banner-on-top' : 'kpxc-banner kpxc-banner-on-bottom';
     const banner = kpxcUI.createElement('div', bannerClass, { 'id': 'kpxc-banner-container' });
@@ -101,9 +133,12 @@ kpxcBanner.create = async function(credentials = {}) {
     const className = getIconClass('kpxc-banner-icon');
     const icon = kpxcUI.createElement('span', className, { 'alt': 'logo' });
 
-    const infoText = kpxcUI.createElement('span', 'banner-info-text', { role: 'status' }, tr('rememberInfoText'));
+    const infoText = kpxcUI.createElement('span', 'banner-info-text', { role: 'status' }, kpxcBanner.question());
     const usernameText = kpxcUI.createElement('span', 'small', {}, tr('popupUsername') + ' ');
     const usernameSpan = kpxcUI.createElement('span', 'small info information-username', {}, credentials.username);
+
+    // A page can submit a login of its own making and then go to another site. The user has to see whose it is.
+    const otherHost = kpxcBanner.getOtherHost(credentials.url);
 
     const newButton = kpxcUI.createElement('button', GREEN_BUTTON, { id: 'kpxc-banner-btn-new' }, tr('popupButtonNew'));
     const updateButton = kpxcUI.createElement(
@@ -111,6 +146,12 @@ kpxcBanner.create = async function(credentials = {}) {
         ORANGE_BUTTON,
         { id: 'kpxc-banner-btn-update' },
         tr('popupButtonUpdate'),
+    );
+    const saveButton = kpxcUI.createElement(
+        'button',
+        GREEN_BUTTON,
+        { id: 'kpxc-banner-btn-save' },
+        tr('optionsButtonSave'),
     );
     const dismissButton = kpxcUI.createElement(
         'button',
@@ -133,7 +174,7 @@ kpxcBanner.create = async function(credentials = {}) {
     );
 
     // No existing credentials to update --> disable Update button
-    if (credentials.list.length === 0) {
+    if (!held && credentials.list.length === 0) {
         updateButton.classList.remove('kpxc-orange-button');
         updateButton.disabled = true;
     }
@@ -150,6 +191,13 @@ kpxcBanner.create = async function(credentials = {}) {
             return;
         }
         kpxcBanner.updateCredentials(credentials);
+    });
+
+    saveButton.addEventListener('click', function(e) {
+        if (!e.isTrusted) {
+            return;
+        }
+        kpxcBanner.saveHeldCredentials(credentials);
     });
 
     kpxcUI.makeBannerDraggable(banner);
@@ -173,7 +221,10 @@ kpxcBanner.create = async function(credentials = {}) {
             kpxcBanner.showStatus('');
         } else {
             if (ignoreCheckbox.checked) {
-                const ignoreUrl = window.location.href.slice(0, window.location.href.lastIndexOf('/') + 1) + '*';
+                // The site that the login is for, which the banner names if this is another one
+                const url = otherHost ? credentials.url : window.location.href;
+                const { host, pathname, protocol } = new URL(url);
+                const ignoreUrl = protocol + '//' + host + pathname.slice(0, pathname.lastIndexOf('/') + 1) + '*';
                 kpxc.ignoreSite([ ignoreUrl ]);
             }
             kpxcBanner.destroy();
@@ -181,8 +232,17 @@ kpxcBanner.create = async function(credentials = {}) {
     });
 
     kpxcBanner.banner = banner;
-    bannerInfo.appendMultiple(icon, infoText, usernameText, usernameSpan);
-    bannerButtons.appendMultiple(newButton, updateButton, separator, ignoreCheckbox, checkboxLabel, dismissButton);
+    bannerInfo.appendMultiple(icon, infoText);
+    // Before the username, which the page chooses and could make to look like a site
+    if (otherHost) {
+        bannerInfo.appendMultiple(
+            kpxcUI.createElement('span', 'small', {}, tr('rememberSubmittedOn') + ' '),
+            kpxcUI.createElement('span', 'small info information-site', {}, otherHost),
+        );
+    }
+    bannerInfo.appendMultiple(usernameText, usernameSpan);
+    bannerButtons.appendMultiple(...(held ? [ saveButton ] : [ newButton, updateButton ]),
+        separator, ignoreCheckbox, checkboxLabel, dismissButton);
     banner.appendMultiple(bannerInfo, bannerButtons);
 
     initColorTheme(banner);
@@ -194,7 +254,11 @@ kpxcBanner.create = async function(credentials = {}) {
     const wrapper = document.createElement('div');
     wrapper.style.all = 'unset';
     wrapper.style.display = 'none';
-    styleSheet.addEventListener('load', () => wrapper.style.display = 'block');
+    // A list opened under the banner is placed by the banner's height
+    kpxcBanner.displayed = new Promise(resolve => styleSheet.addEventListener('load', () => {
+        wrapper.style.display = 'block';
+        resolve();
+    }));
     this.shadowRoot = wrapper.attachShadow({ mode: 'closed' });
     this.shadowRoot.append(colorStyleSheet);
     this.shadowRoot.append(styleSheet);
@@ -208,9 +272,17 @@ kpxcBanner.create = async function(credentials = {}) {
         kpxcUI.observeWrapper(wrapper);
         kpxcBanner.created = true;
 
+        if (held) {
+            kpxcBanner.expireAfter(keptSince);
+            if (!locked) {
+                kpxc.checkSubmittedCredentials().catch(logError);
+            }
+        }
+
         // Its buttons do nothing once this frame is gone. The tab holds on to the login for the next page.
         if (window.self !== window.top) {
             window.addEventListener('pagehide', () => {
+                clearTimeout(kpxcBanner.expiry);
                 wrapper.remove();
                 kpxcBanner.created = false;
             }, { once: true });
@@ -218,17 +290,92 @@ kpxcBanner.create = async function(credentials = {}) {
     }
 };
 
+// Closes the banner when the login is no longer kept
+kpxcBanner.expireAfter = function(keptSince = Date.now()) {
+    const expire = () => {
+        // Not in the middle of a save, which finds out for itself
+        if (kpxcBanner.pressed) {
+            kpxcBanner.expiry = setTimeout(expire, 1000);
+        } else {
+            kpxcBanner.discard();
+        }
+    };
+
+    clearTimeout(kpxcBanner.expiry);
+    kpxcBanner.expiry = setTimeout(expire, keptSince + SUBMITTED_CREDENTIALS_LIFETIME - Date.now());
+};
+
+// The host a login was submitted on, if it is not the one of this page
+kpxcBanner.getOtherHost = function(url) {
+    const host = URL.canParse(url) ? new URL(url).host : '';
+    return host !== window.top.location.host ? host : '';
+};
+
+// The page the login was submitted on can be ignored while this one is not
+kpxcBanner.isIgnored = function(url) {
+    return Boolean(kpxc.settings.sitePreferences?.some(site => site.ignore === IGNORE_NORMAL && siteMatch(site.url, url)));
+};
+
+kpxcBanner.question = function() {
+    // Writing a safe can take a while, and the question has been answered
+    if (kpxcBanner.saving) {
+        return tr('rememberSavingNow');
+    }
+
+    return tr(kpxcBanner.credentials.held ? 'rememberInfoTextLocked' : 'rememberInfoText');
+};
+
+// The login is looked up once the safe is open, and then saved as New or Update would
+kpxcBanner.saveHeldCredentials = async function(credentials) {
+    kpxcBanner.pressed = true;
+    // The login is not to be forgotten during the wait
+    sendMessage('page_hold_submitted', [ credentials.username, credentials.password, credentials.url, true ]).then(kept => {
+        if (kept && kpxcBanner.created && kpxcBanner.credentials === credentials) {
+            kpxcBanner.expireAfter(kept.time);
+        }
+    }).catch(logError);
+
+    if (!await kpxcBanner.waitForUnlock(credentials)) {
+        return;
+    }
+
+    try {
+        await kpxc.checkSubmittedCredentials({ pressed: true });
+    } catch (err) {
+        logError(`saveHeldCredentials failed: ${err}`);
+        kpxcBanner.keepOpen(tr('rememberErrorCannotSaveCredentials'));
+    }
+};
+
+// Saves what has just been looked up: an update of a saved login with the same username, or else a new one
+kpxcBanner.save = async function() {
+    const credentials = kpxcBanner.credentials;
+    await kpxcBanner.displayed;
+    if (credentials.list.some(c => c.username === credentials.username)) {
+        await kpxcBanner.updateCredentials(credentials);
+    } else {
+        await kpxcBanner.saveNewCredentials(credentials);
+    }
+};
+
 // Takes the place of the question, or brings it back. The banner has no room for both.
 kpxcBanner.showStatus = function(message) {
     const infoText = kpxcBanner.shadowSelector('.banner-info-text');
     if (infoText) {
-        infoText.textContent = message || tr('rememberInfoText');
+        infoText.textContent = message || kpxcBanner.question();
     }
+};
+
+// The banner is back to its question, or to a list to choose from
+kpxcBanner.stopSaving = function() {
+    kpxcBanner.saving = false;
+    kpxcBanner.showStatus('');
 };
 
 // Says why nothing was saved, leaving the banner open for another try
 kpxcBanner.keepOpen = function(message) {
     kpxcBanner.saving = false;
+    kpxcBanner.pressed = false;
     if (kpxcBanner.created) {
         kpxcBanner.showStatus(message);
     } else {
@@ -245,7 +392,8 @@ kpxcBanner.waitForUnlock = async function(credentials) {
     }
 
     const attempt = ++kpxcBanner.saveAttempt;
-    if (kpxcBanner.created) {
+    // A held login is with the tab already, and stays as it is
+    if (kpxcBanner.created && !credentials.held) {
         // The tab holds on to the login, in case the page goes away before the safe is open
         await sendMessage('page_set_submitted', [ true, credentials.username, credentials.password,
             credentials.url, credentials.oldCredentials,
@@ -261,7 +409,15 @@ kpxcBanner.waitForUnlock = async function(credentials) {
     }
 
     if (!unlocked) {
-        kpxcBanner.keepOpen(tr('rememberStillLocked'));
+        // It is not waited for when Cipher cannot be reached
+        const connected = await sendMessage('is_connected').catch(() => true);
+        const { associated, databaseClosed } = await sendMessage('get_status', [ true ]).catch(() => ({})) ?? {};
+        if (attempt === kpxcBanner.saveAttempt) {
+            const isNotPaired = databaseClosed === false && !associated;
+            const reason = isNotPaired ? 'rememberSafeNotPaired' : 'rememberStillLocked';
+            kpxcBanner.keepOpen(tr(connected ? reason : 'errorNotConnected'));
+        }
+
         return false;
     }
 
@@ -275,8 +431,9 @@ kpxcBanner.waitForUnlock = async function(credentials) {
         return false;
     }
 
+    // Not yet for a held login: it is still to be looked up, and Cancel or another submit can come first
+    kpxcBanner.saving = !credentials.held;
     kpxcBanner.showStatus('');
-    kpxcBanner.saving = true;
     return true;
 };
 
@@ -301,6 +458,7 @@ kpxcBanner.askAgain = async function(credentials) {
 window.addEventListener('pagehide', () => {
     if (!kpxcBanner.saving) {
         kpxcBanner.saveAttempt++;
+        kpxcBanner.pressed = false;
         kpxcBanner.showStatus('');
     }
 });
@@ -320,7 +478,7 @@ kpxcBanner.saveNewCredentials = async function(credentials = {}) {
     const attempt = kpxcBanner.saveAttempt;
     const result = await sendMessage('get_database_groups');
     if (attempt !== kpxcBanner.saveAttempt) {
-        kpxcBanner.saving = false;
+        kpxcBanner.stopSaving();
         return;
     }
 
@@ -358,7 +516,7 @@ kpxcBanner.saveNewCredentials = async function(credentials = {}) {
                         ]);
                         kpxcBanner.verifyResult(res);
                     } else {
-                        kpxcBanner.saving = false;
+                        kpxcBanner.stopSaving();
                         kpxcUI.createNotification('error', tr('rememberErrorCreatingNewGroup'));
                     }
 
@@ -424,7 +582,7 @@ kpxcBanner.saveNewCredentials = async function(credentials = {}) {
         return a;
     };
 
-    kpxcBanner.saving = false;
+    kpxcBanner.stopSaving();
     kpxcBanner.createGroupDialog();
 
     // Create the link list for group selection
@@ -505,7 +663,7 @@ kpxcBanner.updateCredentials = async function(credentials = {}) {
                 }).then(async creds => {
                     // The user has gone back in the meantime
                     if (attempt !== kpxcBanner.saveAttempt) {
-                        kpxcBanner.saving = false;
+                        kpxcBanner.stopSaving();
                         return;
                     }
 

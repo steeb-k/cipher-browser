@@ -19,6 +19,9 @@ const ICON_COLORS = [
     'monochrome',
 ];
 
+// Submitted passwords, and those of the entries found for the page, are not kept any longer than this
+const SUBMITTED_CREDENTIALS_LIFETIME = 5 * 60 * 1000; // ms
+
 // Site Preferences ignore options
 const IGNORE_NOTHING = 'ignoreNothing';
 const IGNORE_NORMAL = 'ignoreNormal';

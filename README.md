@@ -73,6 +73,21 @@ or only by the page's own script without a button or a submit event, is not
 noticed; *Save credentials* in the context menu covers those. Frames of another
 site or subdomain are not offered for saving.
 
+With Cipher locked or not running, it cannot be told yet if the login is new,
+changed or saved, so the banner asks *Save this login to Cipher?* and has one
+*Save* button. Pressing it has Cipher unlocked and waits up to two minutes; then
+the login is saved as new, updated where one with that username is saved (with
+the usual choice when the site has several), or reported as saved already. If
+Cipher is not running, the banner says so and stays, to be pressed again once it
+is. Unlocking Cipher yourself turns the banner into the usual one, or removes it
+if the login is saved already. Without a username and with logins saved for the
+site, *Save* leads to the usual banner too, as it could be for any of them.
+
+The login is held for five minutes, and for another five from each press of
+*Save*. The banner follows the tab, and names the site the login was entered on
+where that is another one than the page shows. The login is saved for the site
+it was entered on, and only entries of that one can be updated with it.
+
 ## Generating passwords
 
 Cipher generates the password, with its own generator settings. Put the cursor

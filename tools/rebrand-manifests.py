@@ -99,6 +99,10 @@ REMOVED_COMMANDS = ["request_autotype"]
 REMOVED_PERMISSIONS = ["cookies", "https://api.github.com/"]
 DESCRIPTIONS = {"show_password_generator": "__MSG_contextMenuGeneratePassword__"}
 
+# Chromium's schema for managed settings. Firefox does not know the key and warns about it; it takes managed
+# settings from a native manifest instead.
+CHROMIUM_ONLY_KEYS = ["storage"]
+
 
 def renamed(value):
     if isinstance(value, str):
@@ -143,6 +147,11 @@ def restore(data: dict) -> list[str]:
             if permission in data.get(key, []):
                 data[key].remove(permission)
                 changes.append(f"without {permission}")
+
+    if "browser_specific_settings" in data or "applications" in data:
+        for key in CHROMIUM_ONLY_KEYS:
+            if data.pop(key, None) is not None:
+                changes.append(f"without {key}")
 
     for command, description in DESCRIPTIONS.items():
         entry = data.get("commands", {}).get(command)

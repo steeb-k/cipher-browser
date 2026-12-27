@@ -299,7 +299,7 @@ test('A page hidden while the safe opens looks again when it reappears', async (
 
 test('A content script can remove the submitted credentials of its tab', async () => {
     const stored = new Map<string, any>();
-    const { kpxcEvent } = load([ 'background/credentials.js', 'background/event.js' ], [ 'kpxcEvent' ], {
+    const { kpxcEvent } = load([ 'common/global.js', 'background/credentials.js', 'background/event.js' ], [ 'kpxcEvent' ], {
         browser: { storage: { session: {
             get: async (key: string) => ({ [key]: stored.get(key) }),
             set: async (items: object) => Object.entries(items).forEach(([ key, value ]) => stored.set(key, value)),
@@ -322,7 +322,7 @@ test('Submitted credentials are dropped after five minutes', async () => {
     const stored = new Map<string, any>();
     const timers: any[] = [];
     let now = 1000;
-    const { credentials } = load([ 'background/credentials.js' ], [ 'credentials' ], {
+    const { credentials } = load([ 'common/global.js', 'background/credentials.js' ], [ 'credentials' ], {
         browser: { storage: { session: {
             get: async (key: string) => stored.has(key) ? { [key]: stored.get(key) } : {},
             set: async (items: object) => Object.entries(items).forEach(([ key, value ]) => stored.set(key, value)),

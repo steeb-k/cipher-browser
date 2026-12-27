@@ -1,16 +1,22 @@
 'use strict';
 
 import { test, expect } from '@playwright/test';
-import { pathToFileURL } from 'node:url';
+import path from 'node:path';
 
-const DEST = 'cipher-bridge/tests';
+const ROOT = path.join(__dirname, '..');
 
 let page;
 
 test.describe('Content script tests', () => {
     test.beforeAll(async ({ browser }) => {
         page = await browser.newPage();
-        await page.goto(pathToFileURL(`${DEST}/tests.html`).toString());
+        // The page refers to the scripts of the extension as if it were in its directory
+        await page.route('http://extension.test/**', (route) => {
+            const { pathname } = new URL(route.request().url());
+            const dir = pathname.startsWith('/tests/') ? ROOT : path.join(ROOT, 'cipher-bridge');
+            return route.fulfill({ path: path.join(dir, pathname) });
+        });
+        await page.goto('http://extension.test/tests/tests.html');
     });
 
     test('Input field matching tests', async() => {

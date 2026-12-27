@@ -32,6 +32,8 @@ kpxcForm.readCredentials = function(usernameValue, passwordInputs, passwordField
         passwordFilled: Boolean(passwordField && kpxcFields.isVisible(passwordField)),
         // Without an open safe there is nothing to compare with. It is looked up after the unlock.
         unchecked: kpxc.databaseState !== DatabaseState.UNLOCKED,
+        // A frame that stays, or is loaded again, looks after its own login. See kpxc.isOwnSubmission.
+        fromFrameAt: window.self !== window.top ? Date.now() : undefined,
     } ];
 };
 
@@ -55,7 +57,8 @@ kpxcForm.activateCredentialBanner = async function(submission) {
 
         // Show the banner if the page does not reload. No username means that the login is saved already.
         if (typeof username === 'string') {
-            kpxc.rememberCredentials(username, passwordValue);
+            const isHeld = submission[4].unchecked;
+            kpxc.rememberCredentials(username, passwordValue, undefined, undefined, true, { isHeld });
         } else if (kpxcBanner.created && !kpxcBanner.saving && !kpxcBanner.closing
             && kpxc.credentials.some(c => c.login === kpxcBanner.credentials.username && c.password === passwordValue)) {
             // The banner is still there for a wrong password that was tried before

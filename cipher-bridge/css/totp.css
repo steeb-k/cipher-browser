@@ -1,4 +1,6 @@
 .kpxc-totp-icon {
+    /* The icon is a popover, which browsers paint white unless told otherwise */
+    background: none;
     border: 0;
     cursor: pointer;
     padding: 0 !important;
