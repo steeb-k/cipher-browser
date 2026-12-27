@@ -110,6 +110,20 @@ kpxcEvent.onReconnect = async function(tab) {
     return kpxcEvent.showStatus(tab, configured);
 };
 
+// A page has been loaded or is looked at again. Returns true if Cipher is there and the page has to look for itself.
+kpxcEvent.onPageShown = async function(tab) {
+    if (keepass.pendingReconnect || !keepass.isConnected) {
+        await (keepass.pendingReconnect ?? keepass.reconnectForPage(tab));
+
+        // A new connection is announced to the active tabs only, and a page can be in view beside the active one
+        if (tab?.active) {
+            return false;
+        }
+    }
+
+    return keepass.isConnected && keepass.isKeePassXCAvailable;
+};
+
 kpxcEvent.lockDatabase = async function(tab) {
     try {
         await keepass.lockDatabase(tab);
@@ -277,6 +291,7 @@ kpxcEvent.messageHandlers = {
     'page_set_login_id': page.setLoginId,
     'page_set_manual_fill': page.setManualFill,
     'page_set_submitted': credentials.setSubmittedCredentials,
+    'page_shown': kpxcEvent.onPageShown,
     'passkeys_get': keepass.passkeysGet,
     'passkeys_register': keepass.passkeysRegister,
     'password_get_filled': kpxcEvent.passwordGetFilled,

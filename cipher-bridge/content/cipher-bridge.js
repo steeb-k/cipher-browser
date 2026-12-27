@@ -872,6 +872,36 @@ kpxc.usePredefinedSites = function(currentLocation) {
     }
 };
 
+// Cipher may have been started since the extension last tried it. A page that is loaded or looked at is a reason to
+// try again; the background decides how often.
+kpxc.pageShown = async function(e) {
+    // The page can send these events too
+    if (e?.isTrusted === false || window.self !== window.top || document.visibilityState === 'hidden') {
+        return;
+    }
+
+    try {
+        // True if Cipher is there, and the extension is not about to tell the page
+        if (await sendMessage('page_shown') && kpxc.databaseState === DatabaseState.DISCONNECTED) {
+            await kpxc.triggerActivatedTab();
+        }
+    } catch (err) {
+        logDebug('pageShown failed: ' + err);
+    }
+};
+
+// Calls pageShown now and whenever the page comes back into view
+kpxc.watchForCipher = function() {
+    document.addEventListener('visibilitychange', kpxc.pageShown);
+    window.addEventListener('pageshow', (e) => {
+        // Brought back by the back or forward button
+        if (e.persisted) {
+            kpxc.pageShown(e);
+        }
+    });
+    kpxc.pageShown();
+};
+
 /**
  * Content script initialization.
  */
@@ -903,6 +933,8 @@ const initContentScript = async function() {
         if (kpxc.settings.useObserver) {
             await kpxcObserverHelper.initObserver();
         }
+
+        kpxc.watchForCipher();
 
         // Retrieve submitted credentials if available.
         const [ creds, redirectCount ] = await Promise.all([

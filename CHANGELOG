@@ -6,6 +6,15 @@ than the upstream releases they descend from. Upstream's own history is kept
 under the heading further down, unchanged.
 
 
+0.9.10 (2026-12-27)
+=========================
+- Connect to Cipher when a page is loaded or switched to, so that the icons in
+  the fields work without a click when Cipher was started after the browser.
+  Pages try at most once in 15 seconds, and report no error when Cipher is not
+  there. A page that comes sooner gets one more try when the 15 seconds are
+  over. A locked Cipher is not asked to unlock
+
+
 0.9.9 (2026-12-26)
 =========================
 - Rename the files that still carried KeePassXC's name: the source directory

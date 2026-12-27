@@ -18,9 +18,15 @@ keepass.isConnected = false;
 keepass.isDatabaseClosed = true;
 keepass.isEncryptionKeyUnrecognized = false;
 keepass.isKeePassXCAvailable = false;
+keepass.isQuietAttempt = false;
 keepass.keyPair = { publicKey: null, secretKey: null };
 keepass.previousDatabaseHash = '';
 keepass.pendingKeyExchange = null;
+keepass.pendingReconnect = null;
+keepass.lastConnectAttempt = 0;
+keepass.pageReconnectTimer = null;
+// Tabs beside the active one that a page attempt was put off for. The next connection is announced to them too.
+keepass.waitingTabs = new Set();
 keepass.reconnectDelay = 0;
 keepass.reconnectNotBefore = 0;
 keepass.requiredKeePassXC = '2.6.0';
@@ -29,6 +35,11 @@ keepass.unlockWaiters = new Set();
 
 const DEFAULT_FETCH_TIMEOUT = 5000; // ms
 const MAX_RELATED_ORIGIN_LABELS = 300;
+// Least time between an attempt and the next one that a page asks for. Long enough that browsing without Cipher starts
+// the proxy a few times a minute at most, short enough that a page loaded after starting Cipher finds it.
+const PAGE_RECONNECT_GAP = 15 * 1000; // ms
+// Nobody is waiting, and starting the proxy can take a while on a busy machine. A proxy that ends is noticed at once.
+const PAGE_CONNECT_TIMEOUT = 5000; // ms
 const RECONNECT_FIRST_DELAY = 1000; // ms
 const RECONNECT_MAX_DELAY = 30 * 1000; // ms
 const UNLOCK_WAIT_TIMEOUT = 2 * 60 * 1000; // ms
@@ -540,7 +551,10 @@ keepass.changePublicKeys = async function(tab, enableTimeout = false, connection
                 keepass.handleError(tab, notConnected ? kpErrors.TIMEOUT_OR_NOT_CONNECTED : kpErrors.KEY_CHANGE_FAILED);
             }
 
-            keepass.updateDatabaseHashToContent();
+            if (!keepass.isQuietAttempt) {
+                keepass.updateDatabaseHashToContent();
+            }
+
             return false;
         }
 
@@ -894,9 +908,20 @@ keepass.getCryptoKeys = function() {
 // Connection
 //--------------------------------------------------------------------------
 
-keepass.reconnect = async function(tab = null, connectionTimeout = 1500) {
+keepass.reconnect = function(tab = null, connectionTimeout = 1500, quiet = false) {
+    const reconnecting = connectAndAnnounce(tab, connectionTimeout, quiet).finally(() => {
+        if (keepass.pendingReconnect === reconnecting) {
+            keepass.pendingReconnect = null;
+        }
+    });
+
+    keepass.pendingReconnect = reconnecting;
+    return reconnecting;
+};
+
+const connectAndAnnounce = async function(tab, connectionTimeout, quiet) {
     // Change public keys timeout
-    if (!await keepass.connect(tab, connectionTimeout)) {
+    if (!await keepass.connect(tab, connectionTimeout, quiet)) {
         return false;
     }
 
@@ -912,8 +937,17 @@ keepass.reconnect = async function(tab = null, connectionTimeout = 1500) {
 };
 
 // Opens a new native messaging port and exchanges keys. Callers that arrive meanwhile share the attempt.
-keepass.connect = function(tab, connectionTimeout) {
+// A quiet attempt, one that nobody asked for, reports no failure: nothing was connected before it, and nothing is after.
+keepass.connect = async function(tab, connectionTimeout, quiet = false) {
+    // Someone who asks is not given the failure of a quiet attempt. Cipher may have been started during it.
+    while (!quiet && keepass.isQuietAttempt) {
+        if (await keepass.pendingKeyExchange) {
+            return true;
+        }
+    }
+
     keepass.pendingKeyExchange ??= (async () => {
+        keepass.isQuietAttempt = quiet;
         keepassClient.connectToNative();
         keepass.generateNewKeyPair();
         const connected = await keepass
@@ -929,24 +963,92 @@ keepass.connect = function(tab, connectionTimeout) {
         // Back off while Cipher does not answer
         keepass.reconnectDelay = connected ? 0
             : Math.min(keepass.reconnectDelay * 2 || RECONNECT_FIRST_DELAY, RECONNECT_MAX_DELAY);
-        keepass.reconnectNotBefore = Date.now() + keepass.reconnectDelay;
+        keepass.lastConnectAttempt = Date.now();
+        keepass.reconnectNotBefore = keepass.lastConnectAttempt + keepass.reconnectDelay;
+        if (connected) {
+            cancelDeferredPageAttempt();
+        }
+
         return connected;
     })().finally(() => {
+        keepass.isQuietAttempt = false;
         keepass.pendingKeyExchange = null;
     });
 
     return keepass.pendingKeyExchange;
 };
 
+// A connection that cannot be replaced: one is there or being made, or a request such as a pairing waits on its port
+keepass.isPortInUse = function() {
+    return !!keepass.pendingKeyExchange || keepass.isConnected || keepass.isAssociating
+        || messageBuffer.buffer.length > 0;
+};
+
+// How long pages still have to wait before the next attempt
+const pageReconnectWait = function() {
+    // The clock can have been set back since
+    const elapsed = Date.now() - keepass.lastConnectAttempt;
+    return elapsed >= 0 && elapsed < PAGE_RECONNECT_GAP ? PAGE_RECONNECT_GAP - elapsed : 0;
+};
+
+const connectForPage = async function() {
+    if (await keepass.reconnect(null, PAGE_CONNECT_TIMEOUT, true)) {
+        keepass.updatePopup();
+    }
+};
+
+const cancelDeferredPageAttempt = function() {
+    clearTimeout(keepass.pageReconnectTimer);
+    keepass.pageReconnectTimer = null;
+};
+
+// The one attempt owed to the pages that came too soon. Nothing follows it if it fails.
+const deferredPageAttempt = async function() {
+    keepass.pageReconnectTimer = null;
+    if (keepass.isPortInUse()) {
+        return;
+    }
+
+    // Someone else has tried meanwhile, so the gap ends later
+    const wait = pageReconnectWait();
+    if (wait > 0) {
+        keepass.pageReconnectTimer = setTimeout(deferredPageAttempt, wait);
+        return;
+    }
+
+    await connectForPage();
+};
+
+// Looks for Cipher because a page is being loaded or looked at. It may not have been running before.
+keepass.reconnectForPage = async function(tab) {
+    if (keepass.isPortInUse()) {
+        return;
+    }
+
+    // Too soon after the last attempt: try once when the gap ends, or Cipher started meanwhile would go unnoticed
+    const wait = pageReconnectWait();
+    if (wait > 0) {
+        if (tab?.id && !tab.active) {
+            keepass.waitingTabs.add(tab.id);
+        }
+
+        keepass.pageReconnectTimer ??= setTimeout(deferredPageAttempt, wait);
+        return;
+    }
+
+    // This is the attempt that one was waiting to make
+    cancelDeferredPageAttempt();
+    await connectForPage();
+};
+
 // Connects again when something needs Cipher and the connection is gone. Nothing polls. Attempts made on the
 // user's behalf are not held back by the delay. Returns true if a connection was made for this call.
 keepass.autoReconnect = async function(tab, userAction = false) {
     if (keepass.pendingKeyExchange) {
-        return keepass.pendingKeyExchange;
+        return userAction && keepass.isQuietAttempt ? keepass.reconnect(tab) : keepass.pendingKeyExchange;
     }
 
-    // Do not drop a port that still has a request waiting on it, such as a pairing
-    if (keepass.isConnected || keepass.isAssociating || messageBuffer.buffer.length > 0) {
+    if (keepass.isPortInUse()) {
         return false;
     }
 
@@ -1121,6 +1223,12 @@ keepass.updateDatabaseHashToContent = async function() {
         const currentWindowTabs = await browser.tabs.query({ active: true, currentWindow: true, discarded: false });
         const otherTabs = await browser.tabs.query({ active: true, currentWindow: false, discarded: false });
         const allTabs = [ ...currentWindowTabs, ...otherTabs ];
+
+        if (keepass.isConnected) {
+            const told = new Set(allTabs.map(tab => tab?.id));
+            allTabs.push(...[ ...keepass.waitingTabs ].filter(id => !told.has(id)).map(id => ({ id })));
+            keepass.waitingTabs.clear();
+        }
 
         for (const tab of allTabs) {
             if (tab?.id) {

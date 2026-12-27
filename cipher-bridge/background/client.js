@@ -201,7 +201,10 @@ keepassClient.sendNativeMessage = async function(request, enableTimeout = false,
 
         port.postMessage(request);
     } catch (err) {
-        logError(`Cannot send ${request.action}: ${err}`);
+        if (!keepass.isQuietAttempt) {
+            logError(`Cannot send ${request.action}: ${err}`);
+        }
+
         messageBuffer.fail(message, kpErrors.TIMEOUT_OR_NOT_CONNECTED);
     }
 
@@ -434,7 +437,10 @@ keepassClient.connectToNative = function() {
 };
 
 keepassClient.nativeConnect = function() {
-    console.log(`${EXTENSION_NAME}: Connecting to native messaging host ${keepassClient.nativeHostName}`);
+    if (!keepass.isQuietAttempt) {
+        console.log(`${EXTENSION_NAME}: Connecting to native messaging host ${keepassClient.nativeHostName}`);
+    }
+
     const port = browser.runtime.connectNative(keepassClient.nativeHostName);
     keepassClient.nativePort = port;
 
@@ -464,6 +470,13 @@ function onDisconnected() {
 
     messageBuffer.failAll(kpErrors.TIMEOUT_OR_NOT_CONNECTED);
     keepass.settleUnlockWaiters(false, true);
+
+    if (keepass.isQuietAttempt) {
+        // Chromium reports an error that is not read
+        void browser.runtime.lastError;
+        return;
+    }
+
     page.clearAllLogins();
     keepass.updatePopup('cross');
     keepass.updateDatabaseHashToContent();

@@ -23,10 +23,13 @@ const load = (files: string[], names: string[], globals: Record<string, any>) =>
 
 // The background scripts, talking to a stand-in for cipher-proxy and the application behind it
 const loadBackground = () => {
-    const app = { running: true, silent: false, ports: 0, requests: [] as string[], refused: 0 };
+    const app = { running: true, silent: false, locked: false, ports: 0, requests: [] as string[], refused: 0, delay: 0,
+        unlockRequests: 0, logged: [] as string[], told: [] as any[], cleared: 0 };
     const opened: string[] = [];
     const clock = { now: 1000 };
     const errors: Record<string, any> = {};
+    // The deferred attempt runs on the test's clock, everything else on the real one
+    const timers = new Set<{ run: () => Promise<void>, at: number }>();
     let server: any;
     let reply: (request: any) => object;
 
@@ -56,12 +59,13 @@ const loadBackground = () => {
                     }
 
                     app.requests.push(request.action);
+                    app.unlockRequests += request.triggerUnlock ? 1 : 0;
                     if (app.silent) {
                         return;
                     }
 
                     listeners.message(reply(request));
-                });
+                }, app.delay);
             },
         };
     };
@@ -72,8 +76,19 @@ const loadBackground = () => {
             'background/keepass.js', 'background/event.js' ],
         [ 'keepass', 'keepassClient', 'kpxcEvent', 'messageBuffer', 'nacl' ],
         {
+            console: { log: (line: string) => app.logged.push(line), debug: () => {} },
             crypto: webcrypto,
             Date: { now: () => clock.now },
+            setTimeout: (run: any, ms: number) => {
+                if (run.name !== 'deferredPageAttempt') {
+                    return setTimeout(run, ms);
+                }
+
+                const timer = { run, at: clock.now + ms };
+                timers.add(timer);
+                return timer;
+            },
+            clearTimeout: (timer: any) => timers.delete(timer) || clearTimeout(timer),
             setInterval: () => {
                 throw new Error('Nothing should poll');
             },
@@ -86,11 +101,14 @@ const loadBackground = () => {
                 i18n: { getMessage: (key: string) => key },
                 runtime: { connectNative, lastError: null },
                 storage: { local: { get: async () => ({ keyRing: { abc: { id: 'Browser', key: 'key' } } }), set: async () => {} } },
-                tabs: { query: async () => [], sendMessage: async () => {} },
+                tabs: {
+                    query: async (query: any) => query.currentWindow === false ? [] : [ { id: 1 } ],
+                    sendMessage: async (_id: number, message: any) => app.told.push(message),
+                },
             },
             browserAction: { showDefault: () => {} },
             navigator: { locks: { request: async (_name: string, callback: any) => callback() } },
-            page: { settings: {}, clearAllLogins: () => {} },
+            page: { settings: {}, clearAllLogins: () => app.cleared++ },
             // Only named in the table of message handlers
             credentials: {},
             httpAuth: {},
@@ -120,6 +138,10 @@ const loadBackground = () => {
             return { action: request.action, errorCode: 4, error: 'Cannot decrypt message' };
         }
 
+        if (app.locked) {
+            return { action: request.action, errorCode: 1, error: 'Database not opened' };
+        }
+
         const text = nacl.util.decodeUTF8(JSON.stringify({ success: 'true', version: '2.7.0', nonce, hash: 'abc' }));
         const message = nacl.box(text, nacl.util.decodeBase64(nonce), clientKey, server.secretKey);
         return { action: request.action, message: nacl.util.encodeBase64(message), nonce };
@@ -130,7 +152,21 @@ const loadBackground = () => {
         server = nacl.box.keyPair();
     };
 
-    return { ...context, app, opened, clock, errors, restart };
+    // Lets time pass, running the timers that come due, each of them to the end
+    const advance = async (ms: number) => {
+        const end = clock.now + ms;
+        for (const timer of timers) {
+            if (timer.at <= end) {
+                timers.delete(timer);
+                clock.now = Math.max(clock.now, timer.at);
+                await timer.run();
+            }
+        }
+
+        clock.now = end;
+    };
+
+    return { ...context, app, opened, clock, errors, restart, timers, advance };
 };
 
 const tab = { id: 1 };
@@ -369,6 +405,428 @@ test('A message sent while the extension is starting is answered', async () => {
     expect(listeners).toHaveLength(1);
     expect(await listeners[0]({ action: 'get_status' }, {})).toBe('answer');
     expect(order.slice(-2)).toEqual([ 'connecting', 'get_status' ]);
+});
+
+//--------------------------------------------------------------------------
+// Connecting because a page is shown
+//--------------------------------------------------------------------------
+
+const GAP = 15 * 1000;
+const shown = { id: 1, active: true };
+const settle = () => new Promise(resolve => setTimeout(resolve, 20));
+
+// The extension after the browser has started without Cipher
+const startedWithoutCipher = async () => {
+    const background = loadBackground();
+    background.app.running = false;
+    await background.keepass.reconnect(null, 5000);
+    await settle();
+    background.app.logged.length = 0;
+    background.app.told.length = 0;
+    background.app.cleared = 0;
+    delete background.errors.errorMessage;
+    return background;
+};
+
+test('A page shown after Cipher was started connects, and the pages are told', async () => {
+    const { keepass, kpxcEvent, app, clock } = await startedWithoutCipher();
+    app.running = true;
+    clock.now += GAP;
+
+    // False: the page is told on the way, and has nothing to do itself
+    expect(await kpxcEvent.onPageShown(shown)).toBe(false);
+    await settle();
+    expect(keepass.isConnected).toBe(true);
+    expect(keepass.isAssociated()).toBe(true);
+    expect(app.ports).toBe(2);
+    expect(app.told.at(-1)).toMatchObject({ action: 'check_database_hash', connected: true, hash: { new: 'abc' } });
+
+    // On a connection made earlier the page is told to look for itself, and nothing is replaced
+    expect(await kpxcEvent.onPageShown(shown)).toBe(true);
+    expect(app.ports).toBe(2);
+});
+
+test('A page in view beside the active tab is told to look for itself', async () => {
+    const { kpxcEvent, app, clock } = await startedWithoutCipher();
+    app.running = true;
+    clock.now += GAP;
+    expect(await kpxcEvent.onPageShown({ id: 2, active: false })).toBe(true);
+    expect(app.ports).toBe(2);
+});
+
+test('Browsing without Cipher starts the proxy rarely, and says nothing', async () => {
+    const { kpxcEvent, app, clock, errors } = await startedWithoutCipher();
+
+    // 50 pages, one a second
+    for (let i = 0; i < 50; i++) {
+        clock.now += 1000;
+        expect(await kpxcEvent.onPageShown(shown)).toBe(false);
+    }
+
+    await settle();
+    expect(app.ports - 1).toBe(Math.floor(50000 / GAP));
+    expect(app.logged).toEqual([]);
+    expect(app.told).toEqual([]);
+    expect(app.cleared).toBe(0);
+    expect(errors.errorMessage).toBeUndefined();
+});
+
+test('A page that came too soon goes live when the gap ends', async () => {
+    const { keepass, kpxcEvent, app, clock, timers, advance } = await startedWithoutCipher();
+    clock.now += 1000;
+    expect(await kpxcEvent.onPageShown(shown)).toBe(false);
+    expect(await kpxcEvent.onPageShown({ id: 2, active: false })).toBe(false);
+    expect(await kpxcEvent.onPageShown(shown)).toBe(false);
+    expect(app.ports).toBe(1);
+    expect(timers.size).toBe(1);
+
+    // Cipher is started, and nothing more happens in the browser
+    app.running = true;
+    const toldTabs: number[] = [];
+    keepass.updatePopup = () => toldTabs.push(0);
+    await advance(GAP - 1001);
+    expect(app.ports).toBe(1);
+    await advance(1);
+    await settle();
+    expect(app.ports).toBe(2);
+    expect(keepass.isConnected).toBe(true);
+    expect(toldTabs.length).toBeGreaterThan(0);
+    // The active tab, and the one in view beside it
+    expect(app.told.filter((message: any) => message.connected)).toHaveLength(2);
+    expect(keepass.waitingTabs.size).toBe(0);
+    expect(timers.size).toBe(0);
+});
+
+test('Without Cipher pages start the proxy at most 4 times a minute, and the attempts stop with them', async () => {
+    const { kpxcEvent, app, clock, errors, timers, advance } = await startedWithoutCipher();
+    const launches: number[] = [];
+    const count = () => {
+        while (launches.length < app.ports - 1) {
+            launches.push(clock.now);
+        }
+    };
+
+    for (let i = 0; i < 120; i++) {
+        await advance(1000);
+        count();
+        await kpxcEvent.onPageShown(shown);
+        count();
+        expect(timers.size).toBeLessThanOrEqual(1);
+    }
+
+    for (const start of launches) {
+        expect(launches.filter(at => at >= start && at < start + 60000).length).toBeLessThanOrEqual(4);
+    }
+
+    expect(launches.length).toBeGreaterThanOrEqual(7);
+
+    // No more pages: at most the one deferred attempt, then nothing
+    const after = app.ports;
+    await advance(GAP);
+    expect(app.ports - after).toBeLessThanOrEqual(1);
+    expect(timers.size).toBe(0);
+    const last = app.ports;
+    await advance(3600 * 1000);
+    expect(app.ports).toBe(last);
+    expect(app.logged).toEqual([]);
+    expect(app.told).toEqual([]);
+    expect(errors.errorMessage).toBeUndefined();
+});
+
+test('A deferred attempt that fails is not followed by another', async () => {
+    const { kpxcEvent, app, clock, timers, advance } = await startedWithoutCipher();
+    clock.now += 1000;
+    await kpxcEvent.onPageShown(shown);
+    await advance(GAP);
+    expect(app.ports).toBe(2);
+    expect(timers.size).toBe(0);
+});
+
+test('Connecting from the popup cancels the deferred attempt', async () => {
+    const { kpxcEvent, app, clock, timers, advance } = await startedWithoutCipher();
+    clock.now += 1000;
+    await kpxcEvent.onPageShown(shown);
+    expect(timers.size).toBe(1);
+
+    app.running = true;
+    await kpxcEvent.onGetStatus(tab, []);
+    expect(app.ports).toBe(2);
+    expect(timers.size).toBe(0);
+    await advance(GAP);
+    expect(app.ports).toBe(2);
+});
+
+test('A failed attempt made for someone else puts the deferred one off', async () => {
+    const { keepass, kpxcEvent, app, clock, timers, advance } = await startedWithoutCipher();
+    clock.now += 1000;
+    await kpxcEvent.onPageShown(shown);
+    clock.now += 9000;
+    await keepass.reconnect(tab);
+    expect(app.ports).toBe(2);
+
+    await advance(GAP - 1);
+    expect(app.ports).toBe(2);
+    expect(timers.size).toBe(1);
+    await advance(1);
+    expect(app.ports).toBe(3);
+    expect(timers.size).toBe(0);
+});
+
+test('The deferred attempt is left out during a pairing, a waiting request or another attempt', async () => {
+    for (const busy of [ 'pairing', 'request', 'attempt' ]) {
+        const { keepass, kpxcEvent, messageBuffer, app, clock, timers, advance } = await startedWithoutCipher();
+        app.running = true;
+        clock.now += 1000;
+        await kpxcEvent.onPageShown(shown);
+        if (busy === 'pairing') {
+            keepass.isAssociating = true;
+        } else if (busy === 'request') {
+            messageBuffer.buffer.push({});
+        } else {
+            keepass.pendingKeyExchange = new Promise(() => {});
+        }
+
+        await advance(GAP);
+        expect(app.ports).toBe(1);
+        expect(timers.size).toBe(0);
+    }
+});
+
+test('Pages shown together make one attempt', async () => {
+    const { kpxcEvent, app, clock } = await startedWithoutCipher();
+    clock.now += GAP;
+    await Promise.all(Array.from({ length: 50 }, () => kpxcEvent.onPageShown(shown)));
+    expect(app.ports).toBe(2);
+
+    // The gap is counted from the end of the last attempt, whoever asked for it
+    clock.now += GAP - 1;
+    await kpxcEvent.onPageShown(shown);
+    expect(app.ports).toBe(2);
+    clock.now += 1;
+    await kpxcEvent.onPageShown(shown);
+    expect(app.ports).toBe(3);
+});
+
+test('A page waits for a slow proxy as long as the start does', async () => {
+    const { keepass, kpxcEvent, app, clock } = await startedWithoutCipher();
+    app.running = true;
+    app.delay = 2000;
+    clock.now += GAP;
+    await kpxcEvent.onPageShown(shown);
+    expect(keepass.isConnected).toBe(true);
+});
+
+test('A proxy that does not answer is given up without a word', async () => {
+    const { keepass, keepassClient, app, clock } = await startedWithoutCipher();
+    app.running = true;
+    app.silent = true;
+    clock.now += GAP;
+
+    expect(await keepass.reconnect(null, 20, true)).toBe(false);
+    expect(keepassClient.nativePort).toBeNull();
+    expect(app.logged).toEqual([]);
+    expect(app.told).toEqual([]);
+});
+
+test('Requests arriving while a page is connecting share the connection and its keys', async () => {
+    const { keepass, kpxcEvent, app, clock } = await startedWithoutCipher();
+    app.running = true;
+    clock.now += GAP;
+
+    const results = await Promise.all([
+        kpxcEvent.onPageShown(shown),
+        kpxcEvent.onPageShown(shown),
+        keepass.testAssociation(tab),
+        keepass.reconnect(tab),
+        keepass.getDatabaseHash(tab),
+    ]);
+    expect(results.slice(2)).toEqual([ true, true, 'abc' ]);
+    expect(app.ports).toBe(2);
+    expect(app.refused).toBe(0);
+    expect(keepass.isQuietAttempt).toBe(false);
+});
+
+test('A failure is reported to someone who asks while a page is connecting', async () => {
+    const { kpxcEvent, app, clock } = await startedWithoutCipher();
+    clock.now += GAP;
+
+    const [ , status ] = await Promise.all([ kpxcEvent.onPageShown(shown), kpxcEvent.onGetStatus(tab, []) ]);
+    expect(status).toMatchObject({ keePassXCAvailable: false, error: 'errorMessageTimeout' });
+    expect(app.logged.join()).toContain('errorMessageTimeout');
+});
+
+test('Losing a connection that a page made is reported as before', async () => {
+    const { keepass, kpxcEvent, app, clock, restart } = await startedWithoutCipher();
+    app.running = true;
+    clock.now += GAP;
+    await kpxcEvent.onPageShown(shown);
+    await settle();
+    app.told.length = 0;
+
+    restart();
+    app.running = false;
+    await keepass.getDatabaseHash(tab);
+    await settle();
+    expect(app.cleared).toBe(1);
+    expect(app.told.at(-1)).toMatchObject({ action: 'check_database_hash', connected: false });
+});
+
+test('A locked Cipher is connected, and is not asked to unlock', async () => {
+    const { keepass, kpxcEvent, app, clock } = await startedWithoutCipher();
+    app.running = true;
+    app.locked = true;
+    clock.now += GAP;
+
+    await kpxcEvent.onPageShown(shown);
+    await settle();
+    expect(keepass.isConnected).toBe(true);
+    expect(keepass.isDatabaseClosed).toBe(true);
+    expect(app.told.at(-1)).toMatchObject({ connected: true, hash: { new: '' } });
+
+    clock.now += GAP;
+    expect(await kpxcEvent.onPageShown(shown)).toBe(true);
+    expect(app.ports).toBe(2);
+    expect(app.unlockRequests).toBe(0);
+});
+
+test('A pairing in progress is not disturbed by a page', async () => {
+    const { keepass, kpxcEvent, app, clock } = await startedWithoutCipher();
+    app.running = true;
+    clock.now += GAP;
+    keepass.isAssociating = true;
+    await kpxcEvent.onPageShown(shown);
+    expect(app.ports).toBe(1);
+});
+
+test('A page beside the active one waits for the connection that another page is making', async () => {
+    const { keepass, kpxcEvent, app, clock } = await startedWithoutCipher();
+    app.running = true;
+    app.delay = 20;
+    clock.now += GAP;
+
+    // Both halves of a split view are loaded at once
+    const beside = { id: 2, active: false };
+    const results = await Promise.all([ shown, beside ].map(async (tab) => {
+        const answer = await kpxcEvent.onPageShown(tab);
+        return [ answer, keepass.isDatabaseClosed ];
+    }));
+    // The safe is known to be open by the time the page looks
+    expect(results).toEqual([ [ false, false ], [ true, false ] ]);
+    expect(app.ports).toBe(2);
+});
+
+test('Someone who asks is not given the failure of an attempt made for a page', async () => {
+    for (const ask of [ 'popup', 'reload', 'fill' ]) {
+        const { keepass, keepassClient, kpxcEvent, app, clock } = await startedWithoutCipher();
+        clock.now += GAP;
+        // This proxy never answers, and Cipher is started meanwhile
+        app.running = true;
+        app.silent = true;
+        const forPage = keepass.reconnect(null, 50, true);
+        await new Promise(resolve => setTimeout(resolve, 20));
+        const abandoned = keepassClient.nativePort;
+        const asked = {
+            popup: () => kpxcEvent.onGetStatus(tab, []).then((s: any) => s.associated),
+            reload: () => keepass.reconnect(tab),
+            fill: () => keepass.checkConnection(tab),
+        }[ask]!();
+        // More than one at a time
+        const again = keepass.autoReconnect(tab, true);
+        app.silent = false;
+
+        expect(await forPage).toBe(false);
+        expect(await asked).toBe(true);
+        expect(await again).toBe(true);
+        expect(keepassClient.nativePort).not.toBe(abandoned);
+        expect(app.ports).toBe(3);
+        expect(app.refused).toBe(0);
+    }
+});
+
+test('Reloading the status during an attempt made for a page tells what is wrong', async () => {
+    const { keepass, kpxcEvent, clock } = await startedWithoutCipher();
+    clock.now += GAP;
+    const forPage = kpxcEvent.onPageShown(shown);
+    expect(keepass.isQuietAttempt).toBe(true);
+    expect(await kpxcEvent.onReconnect(tab)).toMatchObject({ keePassXCAvailable: false, error: 'errorMessageTimeout' });
+    await forPage;
+});
+
+test('A clock that was set back does not keep pages from connecting', async () => {
+    const { keepass, kpxcEvent, app, clock } = await startedWithoutCipher();
+    app.running = true;
+    clock.now -= 3600 * 1000;
+    await kpxcEvent.onPageShown(shown);
+    expect(keepass.isConnected).toBe(true);
+});
+
+test('Only the browser can tell that a page is shown', async () => {
+    const script = source('content/cipher-bridge.js');
+    const start = script.indexOf('kpxc.pageShown = async function');
+    const end = script.indexOf('\n};\n', script.indexOf('kpxc.watchForCipher = function')) + 4;
+    const listeners: Record<string, any> = {};
+    const target = { addEventListener: (type: string, listener: any) => listeners[type] = listener };
+    const sent: string[] = [];
+    const window: any = { ...target };
+    window.self = window.top = window;
+    const context: any = vm.createContext({
+        window,
+        document: { ...target, visibilityState: 'visible' },
+        kpxc: {},
+        sendMessage: async (action: string) => {
+            sent.push(action);
+        },
+    });
+    vm.runInContext(script.slice(start, end), context);
+    context.kpxc.watchForCipher();
+    expect(sent).toHaveLength(1);
+
+    listeners.visibilitychange({ isTrusted: false });
+    listeners.pageshow({ isTrusted: false, persisted: true });
+    expect(sent).toHaveLength(1);
+    listeners.visibilitychange({ isTrusted: true });
+    listeners.pageshow({ isTrusted: true, persisted: true });
+    listeners.pageshow({ isTrusted: true, persisted: false });
+    expect(sent).toHaveLength(3);
+
+    // Not in a frame
+    window.top = {};
+    listeners.visibilitychange({ isTrusted: true });
+    expect(sent).toHaveLength(3);
+});
+
+test('A page that wakes the service worker shares the attempt made at startup', async () => {
+    for (const running of [ true, false ]) {
+        // A new worker: nothing is remembered from before
+        const { keepass, kpxcEvent, app } = loadBackground();
+        app.running = running;
+        const listeners: any[] = [];
+        const event = { addListener: () => {} };
+        const step = async () => {};
+        keepass.migrateKeyRing = step;
+        keepass.updateDatabase = step;
+        load([ 'background/init.js' ], [], {
+            tr: (key: string) => key,
+            logError: () => {},
+            browser: {
+                runtime: { onMessage: { addListener: (listener: any) => listeners.push(listener) }, onInstalled: event },
+                webNavigation: { onCommitted: event },
+                commands: { onCommand: event },
+                contextMenus: { onClicked: event, removeAll: step, create: step },
+            },
+            kpxcEvent: { onMessage: () => kpxcEvent.onPageShown(shown) },
+            keepass,
+            page: { initBrowser: step, initSettings: step, removeStaleStorage: step, initSitePreferences: step },
+            tabs: { initOpenedTabs: step, initListeners: step },
+            credentials: { restoreTimers: step },
+            httpAuth: { init: step },
+        });
+
+        await listeners[0]({ action: 'page_shown' }, {});
+        await settle();
+        expect(app.ports).toBe(1);
+        expect(keepass.isConnected).toBe(running);
+    }
 });
 
 //--------------------------------------------------------------------------
