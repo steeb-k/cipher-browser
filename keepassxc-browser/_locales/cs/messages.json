@@ -1,6 +1,6 @@
 {
     "extensionDescription": {
-        "message": "Napojení KeePassXC na moderní webové prohlížeče",
+        "message": "Napojení Cipher na moderní webové prohlížeče",
         "description": "Name of the extension."
     },
     "addSitePreferenceButtonTitle": {
@@ -16,7 +16,7 @@
         "description": "Allow Cross-Origin iframes button title text."
     },
     "connectButtonTitle": {
-        "message": "Connect current active database to KeePassXC-Browser.",
+        "message": "Connect current active database to Cipher Bridge.",
         "description": "Connect button title text."
     },
     "copyDebugInfoButtonTitle": {
@@ -28,7 +28,7 @@
         "description": "Dismiss HTTP Auth button title text."
     },
     "reconnectButtonTitle": {
-        "message": "Reconnect current active database to KeePassXC-Browser.",
+        "message": "Reconnect current active database to Cipher Bridge.",
         "description": "Reconnect button title text."
     },
     "redetectButtonTitle": {
@@ -36,11 +36,11 @@
         "description": "Redetect login fields button title text."
     },
     "reloadButtonTitle": {
-        "message": "Reloads the extension and reconnects to KeePassXC.",
+        "message": "Reloads the extension and reconnects to Cipher.",
         "description": "Reload button title text."
     },
     "removeConnectedDatabaseButtonTitle": {
-        "message": "Remove connected database from KeePassXC-Browser.",
+        "message": "Remove connected database from Cipher Bridge.",
         "description": "Remove button title on Connected Databases tab."
     },
     "removeCustomLoginFieldsButtonTitle": {
@@ -112,7 +112,7 @@
         "description": "Cannot decrypt message."
     },
     "errorMessageTimeout": {
-        "message": "Cannot connect to KeePassXC. Check that browser integration is enabled in KeePassXC settings.",
+        "message": "Cannot connect to Cipher. Check that browser integration is enabled in Cipher settings.",
         "description": "Cannot connect to KeePassXC. Check that browser integration is enabled in KeePassXC settings."
     },
     "errorMessageCanceled": {
@@ -120,11 +120,11 @@
         "description": "Action canceled or denied."
     },
     "errorMessageEncrypt": {
-        "message": "Message encryption failed. Is KeePassXC running?",
+        "message": "Message encryption failed. Is Cipher running?",
         "description": "Message encryption failed. Is KeePassXC running?"
     },
     "errorMessageAssociate": {
-        "message": "Přiřazení KeePassXC se nezdařilo, zkuste to znovu.",
+        "message": "Přiřazení Cipher se nezdařilo, zkuste to znovu.",
         "description": "KeePassXC association failed, try again."
     },
     "errorMessageKeyExchange": {
@@ -236,7 +236,7 @@
         "description": "Context is not secure."
     },
     "errorNotConnected": {
-        "message": "Nepřipojeno ke KeePassXC.",
+        "message": "Nepřipojeno ke Cipher.",
         "description": "Error notification shown when not connected to KeePassXC."
     },
     "errorCurrentDatabaseNotConnected": {
@@ -260,10 +260,10 @@
         "description": "Password icon title text."
     },
     "passwordGeneratorNotSupported": {
-        "message": "Launching the password generator is not supported in this KeePassXC version. Please update KeePassXC to a newer version."
+        "message": "Launching the password generator is not supported in this Cipher version. Please update Cipher to a newer version."
     },
     "usernameFieldText": {
-        "message": "Fill credentials from KeePassXC.",
+        "message": "Fill credentials from Cipher.",
         "description": "Username field icon hover text."
     },
     "usernameFieldTextNoCredentials": {
@@ -275,7 +275,7 @@
         "description": "Username field icon hover text when database is locked."
     },
     "usernameDisconnectedFieldText": {
-        "message": "KeePassXC is disconnected.",
+        "message": "Cipher is disconnected.",
         "description": "Username field icon hover text when KeePassXC is disconnected."
     },
     "totp": {
@@ -283,7 +283,7 @@
         "description": "TOTP text."
     },
     "totpFieldText": {
-        "message": "Vyplnit TOTP z KeePassXC",
+        "message": "Vyplnit TOTP z Cipher",
         "description": "OTP field icon hover text."
     },
     "defineClose": {
@@ -371,11 +371,11 @@
         "description": "Alert message when filling credentials is blocked due to iframe restrictions."
     },
     "credentialsMultipleFound": {
-        "message": "Chyba:\nV KeePassXC nalezeno více než jedno uživateské jméno!\nKliknutím na ikonu KeePassXC-Browser zobrazíte další možnosti.",
+        "message": "Chyba:\nV Cipher nalezeno více než jedno uživateské jméno!\nKliknutím na ikonu Cipher Bridge zobrazíte další možnosti.",
         "description": "Alert message when trying to fill username and/or password when multiple credentials are found."
     },
     "credentialsMultipleFoundSecondLine": {
-        "message": "Click the KeePassXC-Browser icon for more options.",
+        "message": "Click the Cipher Bridge icon for more options.",
         "description": "Alert message when trying to fill username and/or password when multiple credentials are found."
     },
     "credentialsNoUsernameFound": {
@@ -407,7 +407,7 @@
         "description": "Message shown when trying to save credentials that haven't changed."
     },
     "popupTitle": {
-        "message": "KeePassXC – vyskakovací okno",
+        "message": "Cipher – vyskakovací okno",
         "description": "Popup window title."
     },
     "popupSettingsText": {
@@ -447,7 +447,7 @@
         "description": "Button text for allowing Cross-Origin iframes option."
     },
     "popupErrorEncountered": {
-        "message": "KeePassXC-Browser se setkalo s chybou:",
+        "message": "Cipher Bridge se setkalo s chybou:",
         "description": "A text shown above error message in the popup."
     },
     "popupGettingStartedText": {
@@ -463,7 +463,7 @@
         "description": "Hide alert close button title."
     },
     "popupTroubleshootingText": {
-        "message": "Cannot connect to KeePassXC? Maybe our wiki page could help.",
+        "message": "Cannot connect to Cipher? Maybe our wiki page could help.",
         "description": "Popup information message about Troubleshooting Guide."
     },
     "popupTroubleshootingLinkText": {
@@ -475,11 +475,11 @@
         "description": "Checking status message in popup."
     },
     "popupNotConfigured": {
-        "message": "KeePassXC-Browser has not been configured. Click the connect button to pair with KeePassXC.",
+        "message": "Cipher Bridge has not been configured. Click the connect button to pair with Cipher.",
         "description": "A popup message shown when the extension has not been connected to KeePassXC."
     },
     "popupNeedReconfigure": {
-        "message": "KeePassXC-Browser byl odpojen od KeePassXC.",
+        "message": "Cipher Bridge byl odpojen od Cipher.",
         "description": "A popup message shown when the extension has been disconnected from KeePassXC."
     },
     "popupNeedReconfigureMessage": {
@@ -487,11 +487,11 @@
         "description": "A popup message shown when reconnect is needed."
     },
     "popupConfiguredNotAssociated": {
-        "message": "KeePassXC-Browser ještě nebyl připojen ke KeePassXC, ale byl nastaven s použitím identifikátoru: $1",
+        "message": "Cipher Bridge ještě nebyl připojen ke Cipher, ale byl nastaven s použitím identifikátoru: $1",
         "description": "A popup message shown when KeePassXC is not connected but configured."
     },
     "popupConfiguredAndAssociated": {
-        "message": "KeePassXC-Browser je připojený ke KeePassXC a byl nastaven s použitím následujícího identifikátoru: $1",
+        "message": "Cipher Bridge je připojený ke Cipher a byl nastaven s použitím následujícího identifikátoru: $1",
         "description": "A popup message when a connection to KeePassXC is successful."
     },
     "popupUsernameFieldDetected": {
@@ -623,11 +623,11 @@
         "description": "Default settings title for Getting Started page."
     },
     "optionsWelcomeTitle": {
-        "message": "KeePassXC-Browser",
+        "message": "Cipher Bridge",
         "description": "Main card title for Getting Started page."
     },
     "optionsTitle": {
-        "message": "Nastavení | KeePassXC-Browser",
+        "message": "Nastavení | Cipher Bridge",
         "description": "Options page title."
     },
     "optionsGeneralSettingsTab": {
@@ -807,7 +807,7 @@
         "description": "Default password manager checkbox text."
     },
     "optionsDefaultPasswordManagerHelpText": {
-        "message": "Sets KeePassXC-Browser as the default password manager for the browser.",
+        "message": "Sets Cipher Bridge as the default password manager for the browser.",
         "description": "Default password manager help text."
     },
     "optionsRedirectAllowance": {
@@ -863,7 +863,7 @@
         "description": "Password Generator option help text."
     },
     "optionsUsePasswordGeneratorHelpTextSecond": {
-        "message": "Hesla jsou vytvářena KeePassXC s použitím vašeho profilu vytváření hesel.",
+        "message": "Hesla jsou vytvářena Cipher s použitím vašeho profilu vytváření hesel.",
         "description": "Password Generator option help text, second part."
     },
     "optionsPredefinedSiteList": {
@@ -891,11 +891,11 @@
         "description": "Hide icons alert text text."
     },
     "optionsAutoRetrieveCredentialsHelpText": {
-        "message": "Při aktivaci panelu KeePassXC-Browser obdrží přihlašovací údaje bezprostředně.",
+        "message": "Při aktivaci panelu Cipher Bridge obdrží přihlašovací údaje bezprostředně.",
         "description": "Auto-Retrive Credentials option help text."
     },
     "optionsAutoFillSingleEntryHelpText": {
-        "message": "Pokud obdrží pouze jedinou položku, nechat KeePassXC-Browser automaticky vyplnit přihlašovací údaje.",
+        "message": "Pokud obdrží pouze jedinou položku, nechat Cipher Bridge automaticky vyplnit přihlašovací údaje.",
         "description": "Auto-Fill Single Entry option help text."
     },
     "optionsAutoFillRelevantCredentialHelpText": {
@@ -903,11 +903,11 @@
         "description": "Auto-Fill Relevant Credential option help text."
     },
     "optionsAutoFillSingleEntryWarning": {
-        "message": "Warning! Using auto-fill is not safe. Use at your own risk. KeePassXC-Browser automatically tries to detect login fields. However, they may be detected incorrectly, possibly filling sensitive data to unsafe input fields.",
+        "message": "Warning! Using auto-fill is not safe. Use at your own risk. Cipher Bridge automatically tries to detect login fields. However, they may be detected incorrectly, possibly filling sensitive data to unsafe input fields.",
         "description": "Auto-Fill Single Entry warning text."
     },
     "optionsAutoFillSingleTotpHelpText": {
-        "message": "Let KeePassXC-Browser automatically fill in TOTP fields if it receives only a single entry.",
+        "message": "Let Cipher Bridge automatically fill in TOTP fields if it receives only a single entry.",
         "description": "Auto-Fill Single TOTP field option help text."
     },
     "optionsAutocompleteUsernamesHelpText": {
@@ -943,7 +943,7 @@
         "description": "Download favicon after save help text."
     },
     "optionsAutoFillAndSendHelpText": {
-        "message": "Pokud jsou nalezeny přihlašovací údaje pro stránku a typ přihlášení je HTTP Basic Auth, KeePassXC-Browser se pokusí přihlásit pomocí prvního ze zadaných přihlašovacích údajů.",
+        "message": "Pokud jsou nalezeny přihlašovací údaje pro stránku a typ přihlášení je HTTP Basic Auth, Cipher Bridge se pokusí přihlásit pomocí prvního ze zadaných přihlašovacích údajů.",
         "description": "Auto-Fill And Send option help text."
     },
     "optionsAutoFillAndSendHelpTextSecond": {
@@ -959,7 +959,7 @@
         "description": "Clear credentials timeout help text."
     },
     "optionsVersionInfoText": {
-        "message": "Pro získávání přihlašovacích údajů KeePassXC-Browser potřebuje KeePassXC.",
+        "message": "Pro získávání přihlašovacích údajů Cipher Bridge potřebuje Cipher.",
         "description": "Settings page version info text."
     },
     "optionsVersionDownload": {
@@ -967,7 +967,7 @@
         "description": "Settings page download link."
     },
     "optionsKeePassXCVersionRequired": {
-        "message": "Vyžaduje KeePassXC verze:  $1",
+        "message": "Vyžaduje Cipher verze:  $1",
         "description": "KeePassXC version requirement text."
     },
     "optionsDefault": {
@@ -1007,7 +1007,7 @@
         "description": "Import settings confirmation dialog help text."
     },
     "optionsConnectedDatabasesText": {
-        "message": "Ke KeePassXC-Browser jsou připojeny následující KeePassXC databáze.",
+        "message": "Ke Cipher Bridge jsou připojeny následující Cipher databáze.",
         "description": "Info text about connected databases."
     },
     "optionsConnectedDatabasesNotFound": {
@@ -1135,11 +1135,11 @@
         "description": "Table caption of Custom Login Fields page."
     },
     "optionsCustomFieldsTabHelpTextFirst": {
-        "message": "Pokud KeePassXC-Browser zjistí chybné přihlašovací kolonky, můžete ty správné určit sami.",
+        "message": "Pokud Cipher Bridge zjistí chybné přihlašovací kolonky, můžete ty správné určit sami.",
         "description": "Saved Custom Login Fields info text, first part."
     },
     "optionsCustomFieldsTabHelpTextSecond": {
-        "message": "Přejděte na stránku a klikněte na ikonu KeePassXC-Browser, pak vyberte",
+        "message": "Přejděte na stránku a klikněte na ikonu Cipher Bridge, pak vyberte",
         "description": "Saved Custom Login Fields info text, second part."
     },
     "optionsCustomFieldsTabHelpTextThird": {
@@ -1155,7 +1155,7 @@
         "description": "Confirmation text when removing saved Custom Login Fields."
     },
     "optionsCustomFieldsConfirmationHelpText": {
-        "message": "Až tuto stránku navštívíte příště, KeePassXC-Browser automaticky zjistí přihlašovací kolonky.",
+        "message": "Až tuto stránku navštívíte příště, Cipher Bridge automaticky zjistí přihlašovací kolonky.",
         "description": "Part of confirmation text when removing saved Custom Login Fields."
     },
     "optionsSitePreferencesNotFound": {
@@ -1171,7 +1171,7 @@
         "description": "Site Preferences info text, first part."
     },
     "optionsSitePreferencesTabHelpTextSecond": {
-        "message": "Pro ignorování nových/upravených přihlašovacích údajů na konkrétních stránkách, přidejte je níže nebo klikněte na blikající ikonu KeePassXC-Browser a vyberte",
+        "message": "Pro ignorování nových/upravených přihlašovacích údajů na konkrétních stránkách, přidejte je níže nebo klikněte na blikající ikonu Cipher Bridge a vyberte",
         "description": "Site Preferences info text, second part."
     },
     "optionsSitePreferencesTabHelpTextThird": {
@@ -1179,7 +1179,7 @@
         "description": "Site Preferences info text, third part."
     },
     "optionsSitePreferencesTabHelpTextFourth": {
-        "message": "Zjišťování pouze uživatelského jména umožňuje KeePassXC-Browser vyplnit podrobnosti přihlášení na webech, které mají oddělené stránky pro uživatelské jméno a heslo.",
+        "message": "Zjišťování pouze uživatelského jména umožňuje Cipher Bridge vyplnit podrobnosti přihlášení na webech, které mají oddělené stránky pro uživatelské jméno a heslo.",
         "description": "Site Preferences info text, fourth part."
     },
     "optionsSitePreferencesImprovedInputFieldDetectionHelpText": {
@@ -1203,7 +1203,7 @@
         "description": "Confirmation text when removing site from Site Preferences."
     },
     "optionsSitePreferencesConfirmationHelpText": {
-        "message": "KeePassXC-Browser zapne pro tyto stránky všechny funkce a odebere zjišťování pouze uživatelského jména.",
+        "message": "Cipher Bridge zapne pro tyto stránky všechny funkce a odebere zjišťování pouze uživatelského jména.",
         "description": "Part of confirmation text when removing Site Preferences."
     },
     "optionsSitePreferencesTableCaption": {
@@ -1215,27 +1215,27 @@
         "description": "Title text of select element in Site Preferences."
     },
     "optionsAboutChrome": {
-        "message": "Navštívit KeePassXC-Browser v katalogu doplňků pro prohlížeč Chrome.",
+        "message": "Navštívit Cipher Bridge v katalogu doplňků pro prohlížeč Chrome.",
         "description": "About page link to Chrome Web Store."
     },
     "optionsAboutMozilla": {
-        "message": "Navštívit KeePassXC-Browser v katalogu doplňků pro prohlížeč Mozilla.",
+        "message": "Navštívit Cipher Bridge v katalogu doplňků pro prohlížeč Mozilla.",
         "description": "About page link to AMO."
     },
     "optionsAboutEdge": {
-        "message": "Visit KeePassXC-Browser in the Edge Add-ons page.",
+        "message": "Visit Cipher Bridge in the Edge Add-ons page.",
         "description": "About page link to Edge Add-ons page."
     },
     "optionsAboutGitHub": {
-        "message": "Navštívit KeePassXC-Browser na portálu GitHub.",
+        "message": "Navštívit Cipher Bridge na portálu GitHub.",
         "description": "About page link to GitHub."
     },
     "optionsAboutExtensionVersion": {
-        "message": "Verze KeePassXC-Browser: $1",
+        "message": "Verze Cipher Bridge: $1",
         "description": "About page text of extension version."
     },
     "optionsAboutKeePassXCVersion": {
-        "message": "Verze KeePassXC: $1",
+        "message": "Verze Cipher: $1",
         "description": "About page text of KeePassXC version."
     },
     "optionsAboutContributors": {
@@ -1311,7 +1311,7 @@
         "description": "Enabled passkeys fallback option text."
     },
     "optionsPasskeysEnableFallbackHelpText": {
-        "message": "When enabled, a failed or canceled request to KeePassXC will trigger the browser's own internal passkeys request. If disabled, connection to KeePassXC is required and canceled request will fail. Default: enabled.",
+        "message": "When enabled, a failed or canceled request to Cipher will trigger the browser's own internal passkeys request. If disabled, connection to Cipher is required and canceled request will fail. Default: enabled.",
         "description": "Passkeys fallback option help text."
     },
     "openNewTab": {
@@ -1331,7 +1331,7 @@
         "description": "Lock database button title text."
     },
     "welcomeText": {
-        "message": "Welcome to KeePassXC-Browser!",
+        "message": "Welcome to Cipher Bridge!",
         "description": "Main title of Getting Started page."
     },
     "documentationGettingStarted": {
@@ -1347,7 +1347,7 @@
         "description": "Troubleshooting Guide text."
     },
     "gettingStartedWelcomeText": {
-        "message": "Welcome to KeePassXC-Browser, the official browser extension for KeePassXC.",
+        "message": "Welcome to Cipher Bridge, the official browser extension for Cipher.",
         "description": "Welcome to KeePassXC-Browser, the official browser extension for KeePassXC."
     },
     "gettingStartedSecondWelcomeText": {

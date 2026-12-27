@@ -1,6 +1,6 @@
 {
     "extensionDescription": {
-        "message": "Ενσωμάτωση του KeePassXC σε σύγχρονους φυλλομετρητές",
+        "message": "Ενσωμάτωση του Cipher σε σύγχρονους φυλλομετρητές",
         "description": "Name of the extension."
     },
     "addSitePreferenceButtonTitle": {
@@ -16,7 +16,7 @@
         "description": "Allow Cross-Origin iframes button title text."
     },
     "connectButtonTitle": {
-        "message": "Σύνδεση της τρέχουσας ενεργής βάσης δεδομένων στο KeePassXC-Browser.",
+        "message": "Σύνδεση της τρέχουσας ενεργής βάσης δεδομένων στο Cipher Bridge.",
         "description": "Connect button title text."
     },
     "copyDebugInfoButtonTitle": {
@@ -28,7 +28,7 @@
         "description": "Dismiss HTTP Auth button title text."
     },
     "reconnectButtonTitle": {
-        "message": "Επανασύνδεση της τρέχουσας ενεργής βάσης δεδομένων στο KeePassXC-Browser.",
+        "message": "Επανασύνδεση της τρέχουσας ενεργής βάσης δεδομένων στο Cipher Bridge.",
         "description": "Reconnect button title text."
     },
     "redetectButtonTitle": {
@@ -36,11 +36,11 @@
         "description": "Redetect login fields button title text."
     },
     "reloadButtonTitle": {
-        "message": "Επαναφορτώνει την επέκταση και επανασυνδέεται στο KeePassXC.",
+        "message": "Επαναφορτώνει την επέκταση και επανασυνδέεται στο Cipher.",
         "description": "Reload button title text."
     },
     "removeConnectedDatabaseButtonTitle": {
-        "message": "Αφαίρεση της συνδεδεμένης βάσης δεδομένων από το KeePassXC-Browser.",
+        "message": "Αφαίρεση της συνδεδεμένης βάσης δεδομένων από το Cipher Bridge.",
         "description": "Remove button title on Connected Databases tab."
     },
     "removeCustomLoginFieldsButtonTitle": {
@@ -112,7 +112,7 @@
         "description": "Cannot decrypt message."
     },
     "errorMessageTimeout": {
-        "message": "Δεν είναι δυνατή η σύνδεση στο KeePassXC. Βεβαιωθείτε ότι η ενσωμάτωση με τον φυλλομετρητή είναι ενεργοποιημένη στις ρυθμίσεις του KeePassXC.",
+        "message": "Δεν είναι δυνατή η σύνδεση στο Cipher. Βεβαιωθείτε ότι η ενσωμάτωση με τον φυλλομετρητή είναι ενεργοποιημένη στις ρυθμίσεις του Cipher.",
         "description": "Cannot connect to KeePassXC. Check that browser integration is enabled in KeePassXC settings."
     },
     "errorMessageCanceled": {
@@ -120,11 +120,11 @@
         "description": "Action canceled or denied."
     },
     "errorMessageEncrypt": {
-        "message": "Η κρυπτογράφηση του μηνύματος απέτυχε. Εκτελείται το KeePassXC;",
+        "message": "Η κρυπτογράφηση του μηνύματος απέτυχε. Εκτελείται το Cipher;",
         "description": "Message encryption failed. Is KeePassXC running?"
     },
     "errorMessageAssociate": {
-        "message": "Η συσχέτιση με το KeePassXC απέτυχε. Προσπαθήστε ξανά.",
+        "message": "Η συσχέτιση με το Cipher απέτυχε. Προσπαθήστε ξανά.",
         "description": "KeePassXC association failed, try again."
     },
     "errorMessageKeyExchange": {
@@ -252,7 +252,7 @@
         "description": "Username, password or URL cannot contain references."
     },
     "errorNotConnected": {
-        "message": "Δεν υπάρχει σύνδεση με το KeePassXC.",
+        "message": "Δεν υπάρχει σύνδεση με το Cipher.",
         "description": "Error notification shown when not connected to KeePassXC."
     },
     "errorCurrentDatabaseNotConnected": {
@@ -276,10 +276,10 @@
         "description": "Password icon title text."
     },
     "passwordGeneratorNotSupported": {
-        "message": "Η εκκίνηση της γεννήτριας κωδικών πρόσβασης δεν υποστηρίζεται σε αυτήν την έκδοση του KeePassXC. Παρακαλούμε ενημερώστε το KeePassXC σε μια νεότερη έκδοση."
+        "message": "Η εκκίνηση της γεννήτριας κωδικών πρόσβασης δεν υποστηρίζεται σε αυτήν την έκδοση του Cipher. Παρακαλούμε ενημερώστε το Cipher σε μια νεότερη έκδοση."
     },
     "usernameFieldText": {
-        "message": "Συμπλήρωση διαπιστευτηρίων από το KeePassXC.",
+        "message": "Συμπλήρωση διαπιστευτηρίων από το Cipher.",
         "description": "Username field icon hover text."
     },
     "usernameFieldTextNoCredentials": {
@@ -291,7 +291,7 @@
         "description": "Username field icon hover text when database is locked."
     },
     "usernameDisconnectedFieldText": {
-        "message": "Το KeePassXC είναι αποσυνδεδεμένο.",
+        "message": "Το Cipher είναι αποσυνδεδεμένο.",
         "description": "Username field icon hover text when KeePassXC is disconnected."
     },
     "totp": {
@@ -299,7 +299,7 @@
         "description": "TOTP text."
     },
     "totpFieldText": {
-        "message": "Συμπλήρωση TOTP από το KeePassXC",
+        "message": "Συμπλήρωση TOTP από το Cipher",
         "description": "OTP field icon hover text."
     },
     "defineClose": {
@@ -399,11 +399,11 @@
         "description": "Alert message when filling credentials is blocked due to iframe restrictions."
     },
     "credentialsMultipleFound": {
-        "message": "Βρέθηκαν περισσότερες από μία καταχωρήσεις σύνδεσης στο KeePassXC!",
+        "message": "Βρέθηκαν περισσότερες από μία καταχωρήσεις σύνδεσης στο Cipher!",
         "description": "Alert message when trying to fill username and/or password when multiple credentials are found."
     },
     "credentialsMultipleFoundSecondLine": {
-        "message": "Κάντε κλικ στο εικονίδιο του KeePassXC-Browser για περισσότερες επιλογές.",
+        "message": "Κάντε κλικ στο εικονίδιο του Cipher Bridge για περισσότερες επιλογές.",
         "description": "Alert message when trying to fill username and/or password when multiple credentials are found."
     },
     "credentialsNoUsernameFound": {
@@ -439,7 +439,7 @@
         "description": "Message shown when trying to save credentials that haven't changed."
     },
     "popupTitle": {
-        "message": "KeePassXC - Αναδυόμενο παράθυρο",
+        "message": "Cipher - Αναδυόμενο παράθυρο",
         "description": "Popup window title."
     },
     "popupSettingsText": {
@@ -479,7 +479,7 @@
         "description": "Button text for allowing Cross-Origin iframes option."
     },
     "popupErrorEncountered": {
-        "message": "Το KeePassXC-Browser αντιμετώπισε σφάλμα:",
+        "message": "Το Cipher Bridge αντιμετώπισε σφάλμα:",
         "description": "A text shown above error message in the popup."
     },
     "popupGettingStartedText": {
@@ -495,7 +495,7 @@
         "description": "Hide alert close button title."
     },
     "popupTroubleshootingText": {
-        "message": "Δεν μπορείτε να συνδεθείτε στο KeePassXC; Ίσως η σελίδα μας στο wiki θα μπορούσε να βοηθήσει.",
+        "message": "Δεν μπορείτε να συνδεθείτε στο Cipher; Ίσως η σελίδα μας στο wiki θα μπορούσε να βοηθήσει.",
         "description": "Popup information message about Troubleshooting Guide."
     },
     "popupTroubleshootingLinkText": {
@@ -507,11 +507,11 @@
         "description": "Checking status message in popup."
     },
     "popupNotConfigured": {
-        "message": "Το KeePassXC-Browser δεν έχει διαμορφωθεί. Κάντε κλικ στο κουμπί σύνδεσης για σύζευξη με το KeePassXC.",
+        "message": "Το Cipher Bridge δεν έχει διαμορφωθεί. Κάντε κλικ στο κουμπί σύνδεσης για σύζευξη με το Cipher.",
         "description": "A popup message shown when the extension has not been connected to KeePassXC."
     },
     "popupNeedReconfigure": {
-        "message": "Το KeePassXC-Browser έχει αποσυνδεθεί από το KeePassXC.",
+        "message": "Το Cipher Bridge έχει αποσυνδεθεί από το Cipher.",
         "description": "A popup message shown when the extension has been disconnected from KeePassXC."
     },
     "popupNeedReconfigureMessage": {
@@ -519,11 +519,11 @@
         "description": "A popup message shown when reconnect is needed."
     },
     "popupConfiguredNotAssociated": {
-        "message": "Το KeePassXC-Browser δεν έχει συνδεθεί ακόμα με KeePassXC, αλλά έχει ρυθμιστεί χρησιμοποιώντας το αναγνωριστικό: $1",
+        "message": "Το Cipher Bridge δεν έχει συνδεθεί ακόμα με Cipher, αλλά έχει ρυθμιστεί χρησιμοποιώντας το αναγνωριστικό: $1",
         "description": "A popup message shown when KeePassXC is not connected but configured."
     },
     "popupConfiguredAndAssociated": {
-        "message": "Το KeePassXC-Browser είναι συνδεδεμένο με KeePassXC και έχει ρυθμιστεί χρησιμοποιώντας το ακόλουθο αναγνωριστικό: $1",
+        "message": "Το Cipher Bridge είναι συνδεδεμένο με Cipher και έχει ρυθμιστεί χρησιμοποιώντας το ακόλουθο αναγνωριστικό: $1",
         "description": "A popup message when a connection to KeePassXC is successful."
     },
     "popupUsernameFieldDetected": {
@@ -655,11 +655,11 @@
         "description": "Default settings title for Getting Started page."
     },
     "optionsWelcomeTitle": {
-        "message": "KeePassXC-Browser",
+        "message": "Cipher Bridge",
         "description": "Main card title for Getting Started page."
     },
     "optionsTitle": {
-        "message": "Ρυθμίσεις | KeePassXC-Browser",
+        "message": "Ρυθμίσεις | Cipher Bridge",
         "description": "Options page title."
     },
     "optionsGeneralSettingsTab": {
@@ -719,7 +719,7 @@
         "description": "Reconnect button text."
     },
     "optionsNativeMessagingError": {
-        "message": "Δεν είναι δυνατή η σύνδεση στο keepassxc-proxy μέσω εγγενούς ανταλλαγής μηνυμάτων.",
+        "message": "Δεν είναι δυνατή η σύνδεση στο cipher-proxy μέσω εγγενούς ανταλλαγής μηνυμάτων.",
         "description": "Cannot connect to keepassxc-proxy using native messaging text."
     },
     "optionsButtonConnect": {
@@ -855,7 +855,7 @@
         "description": "Default password manager checkbox text."
     },
     "optionsDefaultPasswordManagerHelpText": {
-        "message": "Ορίζει το KeePassXC-Browser ως εξ ορισμού διαχειριστή κωδικών πρόσβασης για τον φυλλομετρητή.",
+        "message": "Ορίζει το Cipher Bridge ως εξ ορισμού διαχειριστή κωδικών πρόσβασης για τον φυλλομετρητή.",
         "description": "Default password manager help text."
     },
     "optionsRedirectAllowance": {
@@ -911,7 +911,7 @@
         "description": "Password Generator option help text."
     },
     "optionsUsePasswordGeneratorHelpTextSecond": {
-        "message": "Οι κωδικοί πρόσβασης δημιουργούνται από το KeePassXC με το προφίλ δημιουργίας κωδικών πρόσβασής σας.",
+        "message": "Οι κωδικοί πρόσβασης δημιουργούνται από το Cipher με το προφίλ δημιουργίας κωδικών πρόσβασής σας.",
         "description": "Password Generator option help text, second part."
     },
     "optionsPredefinedSiteList": {
@@ -947,11 +947,11 @@
         "description": "Hide icons alert text text."
     },
     "optionsAutoRetrieveCredentialsHelpText": {
-        "message": "Το KeePassXC-Browser θα ανακτήσει αμέσως τα διαπιστευτήρια όταν ενεργοποιηθεί μια καρτέλα.",
+        "message": "Το Cipher Bridge θα ανακτήσει αμέσως τα διαπιστευτήρια όταν ενεργοποιηθεί μια καρτέλα.",
         "description": "Auto-Retrive Credentials option help text."
     },
     "optionsAutoFillSingleEntryHelpText": {
-        "message": "Αφήστε το KeePassXC-Browser να συμπληρώνει αυτόματα τα διαπιστευτήρια εάν λάβει μόνο μία καταχώρηση.",
+        "message": "Αφήστε το Cipher Bridge να συμπληρώνει αυτόματα τα διαπιστευτήρια εάν λάβει μόνο μία καταχώρηση.",
         "description": "Auto-Fill Single Entry option help text."
     },
     "optionsAutoFillRelevantCredentialHelpText": {
@@ -959,11 +959,11 @@
         "description": "Auto-Fill Relevant Credential option help text."
     },
     "optionsAutoFillSingleEntryWarning": {
-        "message": "Προειδοποίηση! Η χρήση αυτόματης συμπλήρωσης δεν είναι ασφαλής. Χρησιμοποιήστε τη με δική σας ευθύνη. Το KeePassXC-Browser προσπαθεί να εντοπίσει αυτόματα τα πεδία σύνδεσης. Ωστόσο, μπορεί να τα εντοπίσει λανθασμένα και ενδεχομένως να συμπληρώσει ευαίσθητα δεδομένα σε μη ασφαλή πεδία εισαγωγής.",
+        "message": "Προειδοποίηση! Η χρήση αυτόματης συμπλήρωσης δεν είναι ασφαλής. Χρησιμοποιήστε τη με δική σας ευθύνη. Το Cipher Bridge προσπαθεί να εντοπίσει αυτόματα τα πεδία σύνδεσης. Ωστόσο, μπορεί να τα εντοπίσει λανθασμένα και ενδεχομένως να συμπληρώσει ευαίσθητα δεδομένα σε μη ασφαλή πεδία εισαγωγής.",
         "description": "Auto-Fill Single Entry warning text."
     },
     "optionsAutoFillSingleTotpHelpText": {
-        "message": "Αφήστε το KeePassXC-Browser να συμπληρώνει αυτόματα τα πεδία TOTP εάν λάβει μόνο μία καταχώρηση.",
+        "message": "Αφήστε το Cipher Bridge να συμπληρώνει αυτόματα τα πεδία TOTP εάν λάβει μόνο μία καταχώρηση.",
         "description": "Auto-Fill Single TOTP field option help text."
     },
     "optionsAutocompleteUsernamesHelpText": {
@@ -999,7 +999,7 @@
         "description": "Download favicon after save help text."
     },
     "optionsAutoFillAndSendHelpText": {
-        "message": "Αν βρεθούν διαπιστευτήρια για μια σελίδα και ο τύπος σύνδεσης είναι αίτημα βασικής ταυτοποίησης HTTP, το KeePassXC-Browser προσπαθεί να συνδεθεί αυτόματα με τα πρώτα διαπιστευτήρια που δόθηκαν. Όταν υπάρχουν πολλαπλά διαπιστευτήρια, μπορείτε να χρησιμοποιήσετε το αναδυόμενο παράθυρο της επέκτασης για να επιλέξετε τα σωστά. Ακόμη και όταν αυτή η λειτουργία είναι ενεργοποιημένη, μπορείτε να εισαγάγετε χειροκίνητα τα στοιχεία σύνδεσης βασικής ταυτοποίησης HTTP.",
+        "message": "Αν βρεθούν διαπιστευτήρια για μια σελίδα και ο τύπος σύνδεσης είναι αίτημα βασικής ταυτοποίησης HTTP, το Cipher Bridge προσπαθεί να συνδεθεί αυτόματα με τα πρώτα διαπιστευτήρια που δόθηκαν. Όταν υπάρχουν πολλαπλά διαπιστευτήρια, μπορείτε να χρησιμοποιήσετε το αναδυόμενο παράθυρο της επέκτασης για να επιλέξετε τα σωστά. Ακόμη και όταν αυτή η λειτουργία είναι ενεργοποιημένη, μπορείτε να εισαγάγετε χειροκίνητα τα στοιχεία σύνδεσης βασικής ταυτοποίησης HTTP.",
         "description": "Auto-Fill And Send option help text."
     },
     "optionsAutoFillAndSendHelpTextSecond": {
@@ -1015,7 +1015,7 @@
         "description": "Clear credentials timeout help text."
     },
     "optionsVersionInfoText": {
-        "message": "Το KeePassXC-Browser χρειάζεται το KeePassXC για να ανακτήσει διαπιστευτήρια.",
+        "message": "Το Cipher Bridge χρειάζεται το Cipher για να ανακτήσει διαπιστευτήρια.",
         "description": "Settings page version info text."
     },
     "optionsVersionDownload": {
@@ -1023,11 +1023,11 @@
         "description": "Settings page download link."
     },
     "optionsKeePassXCVersionRequired": {
-        "message": "Απαιτείται το KeePassXC έκδοση: $1",
+        "message": "Απαιτείται το Cipher έκδοση: $1",
         "description": "KeePassXC version requirement text."
     },
     "optionsMinimumKeePassXCVersionRequired": {
-        "message": "Η επέκταση απαιτεί το KeePassXC έκδοση: $1. Παλαιότερες εκδόσεις μπορεί να προκαλέσουν ανεπιθύμητη συμπεριφορά.",
+        "message": "Η επέκταση απαιτεί το Cipher έκδοση: $1. Παλαιότερες εκδόσεις μπορεί να προκαλέσουν ανεπιθύμητη συμπεριφορά.",
         "description": "KeePassXC minimum version requirement text."
     },
     "optionsDefault": {
@@ -1071,7 +1071,7 @@
         "description": "Reset all settings dialog text."
     },
     "optionsConnectedDatabasesText": {
-        "message": "Συνδεδεμένες βάσεις δεδομένων με το KeePassXC-Browser.",
+        "message": "Συνδεδεμένες βάσεις δεδομένων με το Cipher Bridge.",
         "description": "Info text about connected databases."
     },
     "optionsConnectedDatabasesNotFound": {
@@ -1203,11 +1203,11 @@
         "description": "Table caption of Custom Login Fields page."
     },
     "optionsCustomFieldsTabHelpTextFirst": {
-        "message": "Εάν το KeePassXC-Browser εντοπίσει λάθος πεδία σύνδεσης, μπορείτε να καθορίσετε μόνοι σας τα σωστά πεδία.",
+        "message": "Εάν το Cipher Bridge εντοπίσει λάθος πεδία σύνδεσης, μπορείτε να καθορίσετε μόνοι σας τα σωστά πεδία.",
         "description": "Saved Custom Login Fields info text, first part."
     },
     "optionsCustomFieldsTabHelpTextSecond": {
-        "message": "Μεταβείτε στη σελίδα και κάντε κλικ στο εικονίδιο KeePassXC-Browser, στη συνέχεια επιλέξτε ",
+        "message": "Μεταβείτε στη σελίδα και κάντε κλικ στο εικονίδιο Cipher Bridge, στη συνέχεια επιλέξτε ",
         "description": "Saved Custom Login Fields info text, second part."
     },
     "optionsCustomFieldsTabHelpTextThird": {
@@ -1223,7 +1223,7 @@
         "description": "Confirmation text when removing saved Custom Login Fields."
     },
     "optionsCustomFieldsConfirmationHelpText": {
-        "message": "Το KeePassXC-Browser θα εντοπίσει αυτόματα τα πεδία σύνδεσης την επόμενη φορά που θα επισκεφθείτε αυτήν τη σελίδα.",
+        "message": "Το Cipher Bridge θα εντοπίσει αυτόματα τα πεδία σύνδεσης την επόμενη φορά που θα επισκεφθείτε αυτήν τη σελίδα.",
         "description": "Part of confirmation text when removing saved Custom Login Fields."
     },
     "optionsSitePreferencesNotFound": {
@@ -1247,7 +1247,7 @@
         "description": "Site Preferences info text, third part."
     },
     "optionsSitePreferencesTabHelpTextFourth": {
-        "message": "Ο εντοπισμός μόνο ονόματος χρήστη επιτρέπει στο KeePassXC-Browser να συμπληρώνει στοιχεία σύνδεσης σε ιστοτόπους με ξεχωριστές σελίδες για το όνομα χρήστη και τον κωδικό πρόσβασης.",
+        "message": "Ο εντοπισμός μόνο ονόματος χρήστη επιτρέπει στο Cipher Bridge να συμπληρώνει στοιχεία σύνδεσης σε ιστοτόπους με ξεχωριστές σελίδες για το όνομα χρήστη και τον κωδικό πρόσβασης.",
         "description": "Site Preferences info text, fourth part."
     },
     "optionsSitePreferencesImprovedInputFieldDetectionHelpText": {
@@ -1271,7 +1271,7 @@
         "description": "Confirmation text when removing site from Site Preferences."
     },
     "optionsSitePreferencesConfirmationHelpText": {
-        "message": "Το KeePassXC-Browser θα ενεργοποιήσει όλες τις λειτουργίες για αυτόν τον ιστότοπο και θα αφαιρέσει τον εντοπισμό μόνο ονόματος χρήστη.",
+        "message": "Το Cipher Bridge θα ενεργοποιήσει όλες τις λειτουργίες για αυτόν τον ιστότοπο και θα αφαιρέσει τον εντοπισμό μόνο ονόματος χρήστη.",
         "description": "Part of confirmation text when removing Site Preferences."
     },
     "optionsSitePreferencesTableCaption": {
@@ -1283,27 +1283,27 @@
         "description": "Title text of select element in Site Preferences."
     },
     "optionsAboutChrome": {
-        "message": "Επισκεφτείτε το KeePassXC-Browser στο Chrome Web Store.",
+        "message": "Επισκεφτείτε το Cipher Bridge στο Chrome Web Store.",
         "description": "About page link to Chrome Web Store."
     },
     "optionsAboutMozilla": {
-        "message": "Επισκεφθείτε το KeePassXC-Browser στον κατάλογο Πρόσθετων Mozilla.",
+        "message": "Επισκεφθείτε το Cipher Bridge στον κατάλογο Πρόσθετων Mozilla.",
         "description": "About page link to AMO."
     },
     "optionsAboutEdge": {
-        "message": "Επισκεφτείτε το KeePassXC-Browser στη σελίδα πρόσθετων Edge.",
+        "message": "Επισκεφτείτε το Cipher Bridge στη σελίδα πρόσθετων Edge.",
         "description": "About page link to Edge Add-ons page."
     },
     "optionsAboutGitHub": {
-        "message": "Επισκεφτείτε το KeePassXC-Browser στο GitHub.",
+        "message": "Επισκεφτείτε το Cipher Bridge στο GitHub.",
         "description": "About page link to GitHub."
     },
     "optionsAboutExtensionVersion": {
-        "message": "Έκδοση KeePassXC-Browser: $1",
+        "message": "Έκδοση Cipher Bridge: $1",
         "description": "About page text of extension version."
     },
     "optionsAboutKeePassXCVersion": {
-        "message": "Έκδοση KeePassXC: $1",
+        "message": "Έκδοση Cipher: $1",
         "description": "About page text of KeePassXC version."
     },
     "optionsAboutContributors": {
@@ -1387,7 +1387,7 @@
         "description": "Enabled passkeys fallback option text."
     },
     "optionsPasskeysEnableFallbackHelpText": {
-        "message": "Όταν είναι ενεργοποιημένο, ένα αποτυχημένο ή ακυρωμένο αίτημα προς το KeePassXC ενεργοποιεί τον ενσωματωμένο μηχανισμό κλειδιών πρόσβασης του φυλλομετρητή. Αν είναι απενεργοποιημένο, απαιτείται σύνδεση στο KeePassXC και ένα ακυρωμένο αίτημα θα αποτύχει. Εξ ορισμού: ενεργοποιημένο.",
+        "message": "Όταν είναι ενεργοποιημένο, ένα αποτυχημένο ή ακυρωμένο αίτημα προς το Cipher ενεργοποιεί τον ενσωματωμένο μηχανισμό κλειδιών πρόσβασης του φυλλομετρητή. Αν είναι απενεργοποιημένο, απαιτείται σύνδεση στο Cipher και ένα ακυρωμένο αίτημα θα αποτύχει. Εξ ορισμού: ενεργοποιημένο.",
         "description": "Passkeys fallback option help text."
     },
     "openNewTab": {
@@ -1407,7 +1407,7 @@
         "description": "Lock database button title text."
     },
     "welcomeText": {
-        "message": "Καλώς ορίσατε στο KeePassXC-Browser!",
+        "message": "Καλώς ορίσατε στο Cipher Bridge!",
         "description": "Main title of Getting Started page."
     },
     "documentationGettingStarted": {
@@ -1423,7 +1423,7 @@
         "description": "Troubleshooting Guide text."
     },
     "gettingStartedWelcomeText": {
-        "message": "Καλώς ορίσατε στο KeePassXC-Browser, την επίσημη επέκταση φυλλομετρητή για το KeePassXC.",
+        "message": "Καλώς ορίσατε στο Cipher Bridge, την επίσημη επέκταση φυλλομετρητή για το Cipher.",
         "description": "Welcome to KeePassXC-Browser, the official browser extension for KeePassXC."
     },
     "gettingStartedSecondWelcomeText": {

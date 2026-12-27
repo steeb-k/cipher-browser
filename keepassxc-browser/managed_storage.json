@@ -107,7 +107,7 @@
           }
         },
         "downloadFaviconAfterSave": {
-          "title": "Downloads favicon in KeePassXC after credential is created. Default: false",
+          "title": "Downloads favicon in Cipher after credential is created. Default: false",
           "type": "boolean"
         },
         "passkeys": {

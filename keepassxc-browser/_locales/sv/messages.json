@@ -1,6 +1,6 @@
 {
     "extensionDescription": {
-        "message": "KeePassXC-integration för moderna webbläsare",
+        "message": "Cipher-integration för moderna webbläsare",
         "description": "Name of the extension."
     },
     "addSitePreferenceButtonTitle": {
@@ -16,7 +16,7 @@
         "description": "Allow Cross-Origin iframes button title text."
     },
     "connectButtonTitle": {
-        "message": "Anslut den aktiva databasen till KeePassXC-Browser.",
+        "message": "Anslut den aktiva databasen till Cipher Bridge.",
         "description": "Connect button title text."
     },
     "copyDebugInfoButtonTitle": {
@@ -28,7 +28,7 @@
         "description": "Dismiss HTTP Auth button title text."
     },
     "reconnectButtonTitle": {
-        "message": "Återanslut den aktiva databasen till KeePassXC-Browser.",
+        "message": "Återanslut den aktiva databasen till Cipher Bridge.",
         "description": "Reconnect button title text."
     },
     "redetectButtonTitle": {
@@ -36,11 +36,11 @@
         "description": "Redetect login fields button title text."
     },
     "reloadButtonTitle": {
-        "message": "Ladda om tillägget och återanslut till KeePassXC.",
+        "message": "Ladda om tillägget och återanslut till Cipher.",
         "description": "Reload button title text."
     },
     "removeConnectedDatabaseButtonTitle": {
-        "message": "Ta bort den anslutna databasen från KeePassXC-Browser.",
+        "message": "Ta bort den anslutna databasen från Cipher Bridge.",
         "description": "Remove button title on Connected Databases tab."
     },
     "removeCustomLoginFieldsButtonTitle": {
@@ -112,7 +112,7 @@
         "description": "Cannot decrypt message."
     },
     "errorMessageTimeout": {
-        "message": "Det går inte att ansluta till KeePassXC. Kontrollera att webbläsarintegrationen är aktiverad i KeePassXC:s inställningar.",
+        "message": "Det går inte att ansluta till Cipher. Kontrollera att webbläsarintegrationen är aktiverad i Ciphers inställningar.",
         "description": "Cannot connect to KeePassXC. Check that browser integration is enabled in KeePassXC settings."
     },
     "errorMessageCanceled": {
@@ -120,11 +120,11 @@
         "description": "Action canceled or denied."
     },
     "errorMessageEncrypt": {
-        "message": "Det gick inte att kryptera meddelandet. Körs KeePassXC?",
+        "message": "Det gick inte att kryptera meddelandet. Körs Cipher?",
         "description": "Message encryption failed. Is KeePassXC running?"
     },
     "errorMessageAssociate": {
-        "message": "Det gick inte att koppla KeePassXC-Browser till KeePassXC. Försök igen.",
+        "message": "Det gick inte att koppla Cipher Bridge till Cipher. Försök igen.",
         "description": "KeePassXC association failed, try again."
     },
     "errorMessageKeyExchange": {
@@ -252,7 +252,7 @@
         "description": "Username, password or URL cannot contain references."
     },
     "errorNotConnected": {
-        "message": "Inte ansluten till KeePassXC.",
+        "message": "Inte ansluten till Cipher.",
         "description": "Error notification shown when not connected to KeePassXC."
     },
     "errorCurrentDatabaseNotConnected": {
@@ -276,10 +276,10 @@
         "description": "Password icon title text."
     },
     "passwordGeneratorNotSupported": {
-        "message": "Det går inte att starta lösenordsgeneratorn i den här versionen av KeePassXC. Uppdatera KeePassXC till en nyare version."
+        "message": "Det går inte att starta lösenordsgeneratorn i den här versionen av Cipher. Uppdatera Cipher till en nyare version."
     },
     "usernameFieldText": {
-        "message": "Fyll i inloggningsuppgifter från KeePassXC.",
+        "message": "Fyll i inloggningsuppgifter från Cipher.",
         "description": "Username field icon hover text."
     },
     "usernameFieldTextNoCredentials": {
@@ -291,7 +291,7 @@
         "description": "Username field icon hover text when database is locked."
     },
     "usernameDisconnectedFieldText": {
-        "message": "Anslutningen till KeePassXC har brutits.",
+        "message": "Anslutningen till Cipher har brutits.",
         "description": "Username field icon hover text when KeePassXC is disconnected."
     },
     "totp": {
@@ -299,7 +299,7 @@
         "description": "TOTP text."
     },
     "totpFieldText": {
-        "message": "Fyll i TOTP-koden från KeePassXC",
+        "message": "Fyll i TOTP-koden från Cipher",
         "description": "OTP field icon hover text."
     },
     "defineClose": {
@@ -399,11 +399,11 @@
         "description": "Alert message when filling credentials is blocked due to iframe restrictions."
     },
     "credentialsMultipleFound": {
-        "message": "Flera inloggningar hittades i KeePassXC!",
+        "message": "Flera inloggningar hittades i Cipher!",
         "description": "Alert message when trying to fill username and/or password when multiple credentials are found."
     },
     "credentialsMultipleFoundSecondLine": {
-        "message": "Klicka på ikonen för KeePassXC-Browser för fler alternativ.",
+        "message": "Klicka på ikonen för Cipher Bridge för fler alternativ.",
         "description": "Alert message when trying to fill username and/or password when multiple credentials are found."
     },
     "credentialsNoUsernameFound": {
@@ -439,7 +439,7 @@
         "description": "Message shown when trying to save credentials that haven't changed."
     },
     "popupTitle": {
-        "message": "KeePassXC – popupfönster",
+        "message": "Cipher – popupfönster",
         "description": "Popup window title."
     },
     "popupSettingsText": {
@@ -479,7 +479,7 @@
         "description": "Button text for allowing Cross-Origin iframes option."
     },
     "popupErrorEncountered": {
-        "message": "Ett fel har inträffat i KeePassXC-Browser:",
+        "message": "Ett fel har inträffat i Cipher Bridge:",
         "description": "A text shown above error message in the popup."
     },
     "popupGettingStartedText": {
@@ -495,7 +495,7 @@
         "description": "Hide alert close button title."
     },
     "popupTroubleshootingText": {
-        "message": "Går det inte att ansluta till KeePassXC? På vår wiki finns tips om felsökning.",
+        "message": "Går det inte att ansluta till Cipher? På vår wiki finns tips om felsökning.",
         "description": "Popup information message about Troubleshooting Guide."
     },
     "popupTroubleshootingLinkText": {
@@ -507,11 +507,11 @@
         "description": "Checking status message in popup."
     },
     "popupNotConfigured": {
-        "message": "KeePassXC-Browser har inte konfigurerats. Klicka på Anslut för att parkoppla tillägget med KeePassXC.",
+        "message": "Cipher Bridge har inte konfigurerats. Klicka på Anslut för att parkoppla tillägget med Cipher.",
         "description": "A popup message shown when the extension has not been connected to KeePassXC."
     },
     "popupNeedReconfigure": {
-        "message": "KeePassXC-Browser har kopplats från KeePassXC.",
+        "message": "Cipher Bridge har kopplats från Cipher.",
         "description": "A popup message shown when the extension has been disconnected from KeePassXC."
     },
     "popupNeedReconfigureMessage": {
@@ -519,11 +519,11 @@
         "description": "A popup message shown when reconnect is needed."
     },
     "popupConfiguredNotAssociated": {
-        "message": "KeePassXC-Browser har konfigurerats med identifieraren $1 men har ännu inte anslutit till KeePassXC.",
+        "message": "Cipher Bridge har konfigurerats med identifieraren $1 men har ännu inte anslutit till Cipher.",
         "description": "A popup message shown when KeePassXC is not connected but configured."
     },
     "popupConfiguredAndAssociated": {
-        "message": "KeePassXC-Browser har anslutit till KeePassXC och konfigurerats med följande identifierare: $1",
+        "message": "Cipher Bridge har anslutit till Cipher och konfigurerats med följande identifierare: $1",
         "description": "A popup message when a connection to KeePassXC is successful."
     },
     "popupUsernameFieldDetected": {
@@ -655,11 +655,11 @@
         "description": "Default settings title for Getting Started page."
     },
     "optionsWelcomeTitle": {
-        "message": "KeePassXC-Browser",
+        "message": "Cipher Bridge",
         "description": "Main card title for Getting Started page."
     },
     "optionsTitle": {
-        "message": "Inställningar | KeePassXC-Browser",
+        "message": "Inställningar | Cipher Bridge",
         "description": "Options page title."
     },
     "optionsGeneralSettingsTab": {
@@ -719,7 +719,7 @@
         "description": "Reconnect button text."
     },
     "optionsNativeMessagingError": {
-        "message": "Det går inte att ansluta till keepassxc-proxy via den inbyggda meddelandefunktionen.",
+        "message": "Det går inte att ansluta till cipher-proxy via den inbyggda meddelandefunktionen.",
         "description": "Cannot connect to keepassxc-proxy using native messaging text."
     },
     "optionsButtonConnect": {
@@ -855,7 +855,7 @@
         "description": "Default password manager checkbox text."
     },
     "optionsDefaultPasswordManagerHelpText": {
-        "message": "Anger KeePassXC-Browser som webbläsarens standardlösenordshanterare.",
+        "message": "Anger Cipher Bridge som webbläsarens standardlösenordshanterare.",
         "description": "Default password manager help text."
     },
     "optionsRedirectAllowance": {
@@ -911,7 +911,7 @@
         "description": "Password Generator option help text."
     },
     "optionsUsePasswordGeneratorHelpTextSecond": {
-        "message": "Lösenorden genereras av KeePassXC enligt din profil för lösenordsgenerering.",
+        "message": "Lösenorden genereras av Cipher enligt din profil för lösenordsgenerering.",
         "description": "Password Generator option help text, second part."
     },
     "optionsPredefinedSiteList": {
@@ -947,11 +947,11 @@
         "description": "Hide icons alert text text."
     },
     "optionsAutoRetrieveCredentialsHelpText": {
-        "message": "KeePassXC-Browser hämtar omedelbart inloggningsuppgifter när en flik aktiveras.",
+        "message": "Cipher Bridge hämtar omedelbart inloggningsuppgifter när en flik aktiveras.",
         "description": "Auto-Retrive Credentials option help text."
     },
     "optionsAutoFillSingleEntryHelpText": {
-        "message": "Låt KeePassXC-Browser fylla i inloggningsuppgifter automatiskt när endast en post matchar.",
+        "message": "Låt Cipher Bridge fylla i inloggningsuppgifter automatiskt när endast en post matchar.",
         "description": "Auto-Fill Single Entry option help text."
     },
     "optionsAutoFillRelevantCredentialHelpText": {
@@ -959,11 +959,11 @@
         "description": "Auto-Fill Relevant Credential option help text."
     },
     "optionsAutoFillSingleEntryWarning": {
-        "message": "Varning! Automatisk ifyllning är inte säker. Använd funktionen på egen risk. KeePassXC-Browser försöker automatiskt identifiera inloggningsfält. Fälten kan dock identifieras felaktigt, vilket kan leda till att känsliga uppgifter anges i osäkra inmatningsfält.",
+        "message": "Varning! Automatisk ifyllning är inte säker. Använd funktionen på egen risk. Cipher Bridge försöker automatiskt identifiera inloggningsfält. Fälten kan dock identifieras felaktigt, vilket kan leda till att känsliga uppgifter anges i osäkra inmatningsfält.",
         "description": "Auto-Fill Single Entry warning text."
     },
     "optionsAutoFillSingleTotpHelpText": {
-        "message": "Låt KeePassXC-Browser fylla i TOTP-fält automatiskt när endast en post matchar.",
+        "message": "Låt Cipher Bridge fylla i TOTP-fält automatiskt när endast en post matchar.",
         "description": "Auto-Fill Single TOTP field option help text."
     },
     "optionsAutocompleteUsernamesHelpText": {
@@ -999,7 +999,7 @@
         "description": "Download favicon after save help text."
     },
     "optionsAutoFillAndSendHelpText": {
-        "message": "Vid grundläggande HTTP-autentisering försöker KeePassXC-Browser logga in automatiskt med den första matchande posten. Om flera poster matchar kan du välja rätt inloggningsuppgifter i tilläggets popupfönster. Du kan fortfarande ange uppgifterna manuellt när funktionen är aktiverad.",
+        "message": "Vid grundläggande HTTP-autentisering försöker Cipher Bridge logga in automatiskt med den första matchande posten. Om flera poster matchar kan du välja rätt inloggningsuppgifter i tilläggets popupfönster. Du kan fortfarande ange uppgifterna manuellt när funktionen är aktiverad.",
         "description": "Auto-Fill And Send option help text."
     },
     "optionsAutoFillAndSendHelpTextSecond": {
@@ -1015,7 +1015,7 @@
         "description": "Clear credentials timeout help text."
     },
     "optionsVersionInfoText": {
-        "message": "KeePassXC-Browser behöver KeePassXC för att hämta inloggningsuppgifter.",
+        "message": "Cipher Bridge behöver Cipher för att hämta inloggningsuppgifter.",
         "description": "Settings page version info text."
     },
     "optionsVersionDownload": {
@@ -1023,11 +1023,11 @@
         "description": "Settings page download link."
     },
     "optionsKeePassXCVersionRequired": {
-        "message": "KeePassXC-version som krävs: $1",
+        "message": "Cipher-version som krävs: $1",
         "description": "KeePassXC version requirement text."
     },
     "optionsMinimumKeePassXCVersionRequired": {
-        "message": "Tillägget kräver KeePassXC version $1. Äldre versioner kan ge oväntade resultat.",
+        "message": "Tillägget kräver Cipher version $1. Äldre versioner kan ge oväntade resultat.",
         "description": "KeePassXC minimum version requirement text."
     },
     "optionsDefault": {
@@ -1071,7 +1071,7 @@
         "description": "Reset all settings dialog text."
     },
     "optionsConnectedDatabasesText": {
-        "message": "Följande KeePassXC-databaser är anslutna till KeePassXC-Browser.",
+        "message": "Följande Cipher-databaser är anslutna till Cipher Bridge.",
         "description": "Info text about connected databases."
     },
     "optionsConnectedDatabasesNotFound": {
@@ -1203,11 +1203,11 @@
         "description": "Table caption of Custom Login Fields page."
     },
     "optionsCustomFieldsTabHelpTextFirst": {
-        "message": "Om KeePassXC-Browser identifierar fel inloggningsfält kan du själv ange de rätta fälten.",
+        "message": "Om Cipher Bridge identifierar fel inloggningsfält kan du själv ange de rätta fälten.",
         "description": "Saved Custom Login Fields info text, first part."
     },
     "optionsCustomFieldsTabHelpTextSecond": {
-        "message": "Gå till sidan, klicka på ikonen för KeePassXC-Browser och välj sedan ",
+        "message": "Gå till sidan, klicka på ikonen för Cipher Bridge och välj sedan ",
         "description": "Saved Custom Login Fields info text, second part."
     },
     "optionsCustomFieldsTabHelpTextThird": {
@@ -1223,7 +1223,7 @@
         "description": "Confirmation text when removing saved Custom Login Fields."
     },
     "optionsCustomFieldsConfirmationHelpText": {
-        "message": "KeePassXC-Browser identifierar automatiskt inloggningsfälten nästa gång du besöker den här sidan.",
+        "message": "Cipher Bridge identifierar automatiskt inloggningsfälten nästa gång du besöker den här sidan.",
         "description": "Part of confirmation text when removing saved Custom Login Fields."
     },
     "optionsSitePreferencesNotFound": {
@@ -1247,7 +1247,7 @@
         "description": "Site Preferences info text, third part."
     },
     "optionsSitePreferencesTabHelpTextFourth": {
-        "message": "Med alternativet ”Endast användarnamn” kan KeePassXC-Browser fylla i inloggningsuppgifter på webbplatser där användarnamn och lösenord anges på olika sidor.",
+        "message": "Med alternativet ”Endast användarnamn” kan Cipher Bridge fylla i inloggningsuppgifter på webbplatser där användarnamn och lösenord anges på olika sidor.",
         "description": "Site Preferences info text, fourth part."
     },
     "optionsSitePreferencesImprovedInputFieldDetectionHelpText": {
@@ -1271,7 +1271,7 @@
         "description": "Confirmation text when removing site from Site Preferences."
     },
     "optionsSitePreferencesConfirmationHelpText": {
-        "message": "KeePassXC-Browser aktiverar alla funktioner för webbplatsen och tar bort inställningen ”Endast användarnamn”.",
+        "message": "Cipher Bridge aktiverar alla funktioner för webbplatsen och tar bort inställningen ”Endast användarnamn”.",
         "description": "Part of confirmation text when removing Site Preferences."
     },
     "optionsSitePreferencesTableCaption": {
@@ -1283,27 +1283,27 @@
         "description": "Title text of select element in Site Preferences."
     },
     "optionsAboutChrome": {
-        "message": "Gå till KeePassXC-Browser i Chrome Web Store.",
+        "message": "Gå till Cipher Bridge i Chrome Web Store.",
         "description": "About page link to Chrome Web Store."
     },
     "optionsAboutMozilla": {
-        "message": "Gå till KeePassXC-Browser i katalogen Mozilla Add-ons.",
+        "message": "Gå till Cipher Bridge i katalogen Mozilla Add-ons.",
         "description": "About page link to AMO."
     },
     "optionsAboutEdge": {
-        "message": "Gå till KeePassXC-Browser i Edge Add-ons.",
+        "message": "Gå till Cipher Bridge i Edge Add-ons.",
         "description": "About page link to Edge Add-ons page."
     },
     "optionsAboutGitHub": {
-        "message": "Gå till KeePassXC-Browser på GitHub.",
+        "message": "Gå till Cipher Bridge på GitHub.",
         "description": "About page link to GitHub."
     },
     "optionsAboutExtensionVersion": {
-        "message": "KeePassXC-Browser-version: $1",
+        "message": "Cipher Bridge-version: $1",
         "description": "About page text of extension version."
     },
     "optionsAboutKeePassXCVersion": {
-        "message": "KeePassXC-version: $1",
+        "message": "Cipher-version: $1",
         "description": "About page text of KeePassXC version."
     },
     "optionsAboutContributors": {
@@ -1387,7 +1387,7 @@
         "description": "Enabled passkeys fallback option text."
     },
     "optionsPasskeysEnableFallbackHelpText": {
-        "message": "Om en begäran om en passnyckel i KeePassXC misslyckas eller avbryts tar webbläsarens egen funktion för passnycklar över. Om du stänger av alternativet krävs en anslutning till KeePassXC och en avbruten begäran misslyckas. Alternativet är aktiverat som standard.",
+        "message": "Om en begäran om en passnyckel i Cipher misslyckas eller avbryts tar webbläsarens egen funktion för passnycklar över. Om du stänger av alternativet krävs en anslutning till Cipher och en avbruten begäran misslyckas. Alternativet är aktiverat som standard.",
         "description": "Passkeys fallback option help text."
     },
     "openNewTab": {
@@ -1407,7 +1407,7 @@
         "description": "Lock database button title text."
     },
     "welcomeText": {
-        "message": "Välkommen till KeePassXC-Browser!",
+        "message": "Välkommen till Cipher Bridge!",
         "description": "Main title of Getting Started page."
     },
     "documentationGettingStarted": {
@@ -1423,7 +1423,7 @@
         "description": "Troubleshooting Guide text."
     },
     "gettingStartedWelcomeText": {
-        "message": "Välkommen till KeePassXC-Browser, det officiella webbläsartillägget för KeePassXC.",
+        "message": "Välkommen till Cipher Bridge, det officiella webbläsartillägget för Cipher.",
         "description": "Welcome to KeePassXC-Browser, the official browser extension for KeePassXC."
     },
     "gettingStartedSecondWelcomeText": {

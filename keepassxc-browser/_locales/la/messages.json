@@ -1,6 +1,6 @@
 {
     "extensionDescription": {
-        "message": "KeePassXC integratio pro interretialibus navigatoribus modernis",
+        "message": "Cipher integratio pro interretialibus navigatoribus modernis",
         "description": "Name of the extension."
     },
     "contextMenuFillUsernameAndPassword": {
@@ -56,7 +56,7 @@
         "description": "Cannot decrypt message."
     },
     "errorMessageTimeout": {
-        "message": "Non potest connexi ad KeePassXC. Comproba in KeePassXC optionibus navigatoris integrationem habilitatam esse",
+        "message": "Non potest connexi ad Cipher. Comproba in Cipher optionibus navigatoris integrationem habilitatam esse",
         "description": "Cannot connect to KeePassXC. Check that browser integration is enabled in KeePassXC settings."
     },
     "errorMessageCanceled": {
@@ -64,11 +64,11 @@
         "description": "Action canceled or denied."
     },
     "errorMessageEncrypt": {
-        "message": "Nuntii cifrandi defecerunt. Curritne KeePassXC?",
+        "message": "Nuntii cifrandi defecerunt. Curritne Cipher?",
         "description": "Message encryption failed. Is KeePassXC running?"
     },
     "errorMessageAssociate": {
-        "message": "KeePassXC associatio fefellit. Conare iterum.",
+        "message": "Cipher associatio fefellit. Conare iterum.",
         "description": "KeePassXC association failed, try again."
     },
     "errorMessageKeyExchange": {
@@ -104,7 +104,7 @@
         "description": "Error notification text shown when filled password is longer than defined maxLength of the input field."
     },
     "errorNotConnected": {
-        "message": "Not connected to KeePassXC.",
+        "message": "Not connected to Cipher.",
         "description": "Error notification shown when not connected to KeePassXC"
     },
     "passwordGeneratorIcon": {
@@ -156,15 +156,15 @@
         "description": "Password icon title text."
     },
     "passwordGeneratorError": {
-        "message": "Tessera generata recepi non potest.<br />Curritne KeePassXC?",
+        "message": "Tessera generata recepi non potest.<br />Curritne Cipher?",
         "description": "Password generator error text when KeePassXC is closed."
     },
     "passwordGeneratorErrorIsRunning": {
-        "message": "Is KeePassXC running and connected?",
+        "message": "Is Cipher running and connected?",
         "description": "Password generator error text when KeePassXC is closed."
     },
     "usernameFieldText": {
-        "message": "Fill credentials from KeePassXC",
+        "message": "Fill credentials from Cipher",
         "description": "Username field icon hover text."
     },
     "usernameLockedFieldText": {
@@ -172,7 +172,7 @@
         "description": "Username field icon hover text when database is locked."
     },
     "usernameDisconnectedFieldText": {
-        "message": "KeePassXC is disconnected",
+        "message": "Cipher is disconnected",
         "description": "Username field icon hover text when KeePassXC is disconnected."
     },
     "usernameFieldIcon": {
@@ -184,7 +184,7 @@
         "description": "TOTP text."
     },
     "totpFieldText": {
-        "message": "Fill TOTP from KeePassXC",
+        "message": "Fill TOTP from Cipher",
         "description": "OTP field icon hover text."
     },
     "totpFieldIcon": {
@@ -272,11 +272,11 @@
         "description": "Shown when no credentials are found for the current page."
     },
     "credentialsMultipleFound": {
-        "message": "Error:\nPlus uno credentiali in KeePassXC inventum est!\nDeprime KeePassXC-Navigatoris inconem ut plus optionum videas.",
+        "message": "Error:\nPlus uno credentiali in Cipher inventum est!\nDeprime Cipher Bridge inconem ut plus optionum videas.",
         "description": "Alert message when trying to fill username and/or password when multiple credentials are found."
     },
     "credentialsMultipleFoundSecondLine": {
-        "message": "Press the KeePassXC-Browser icon for more options.",
+        "message": "Press the Cipher Bridge icon for more options.",
         "description": "Alert message when trying to fill username and/or password when multiple credentials are found."
     },
     "credentialsNoUsernameFound": {
@@ -304,7 +304,7 @@
         "description": "Message shown when trying to save credentials that haven't changed."
     },
     "popupTitle": {
-        "message": "KeePassXC - Emergens",
+        "message": "Cipher - Emergens",
         "description": "Popup window title."
     },
     "popupSettingsText": {
@@ -340,7 +340,7 @@
         "description": "Button text for adding Username-only option."
     },
     "popupErrorEncountered": {
-        "message": "KeepassXC-Navigator errori occurrit.",
+        "message": "Cipher Bridge errori occurrit.",
         "description": "A text shown above error message in the popup."
     },
     "popupGettingStartedText": {
@@ -356,7 +356,7 @@
         "description": "Hide alert close button title."
     },
     "popupTroubleshootingText": {
-        "message": "Cannot connect to KeePassXC? Maybe our wiki page could help.",
+        "message": "Cannot connect to Cipher? Maybe our wiki page could help.",
         "description": "Popup information message about Troubleshooting Guide."
     },
     "popupTroubleshootingLinkText": {
@@ -368,11 +368,11 @@
         "description": "Checking status message in popup."
     },
     "popupNotConfigured": {
-        "message": "KeePassXC-Navigator non configuratus est. Deprime malleolum connexionis ut Navigatorem cum KeePassXC copules.",
+        "message": "Cipher Bridge non configuratus est. Deprime malleolum connexionis ut Navigatorem cum Cipher copules.",
         "description": "A popup message shown when the extension has not been connected to KeePassXC."
     },
     "popupNeedReconfigure": {
-        "message": "KeePassXC-Naviagator disconnexus est de KeePassXC.",
+        "message": "Cipher Bridge disconnexus est de Cipher.",
         "description": "A popup message shown when the extension has been disconnected from KeePassXC."
     },
     "popupNeedReconfigureMessage": {
@@ -380,11 +380,11 @@
         "description": "A popup message shown when reconnect is needed."
     },
     "popupConfiguredNotAssociated": {
-        "message": "KeePassXC-Navigator non iam connexit cum KeePassXC sed configuratus est signo: $1",
+        "message": "Cipher Bridge non iam connexit cum Cipher sed configuratus est signo: $1",
         "description": "A popup message shown when KeePassXC is not connected but configured."
     },
     "popupConfiguredAndAssociated": {
-        "message": "KeePassXC-Navigator connexus cum KeePassXC et configuratus est cum sequenti signo: $1",
+        "message": "Cipher Bridge connexus cum Cipher et configuratus est cum sequenti signo: $1",
         "description": "A popup message when a connection to KeePassXC is successful."
     },
     "popupUsernameFieldDetected": {
@@ -508,7 +508,7 @@
         "description": "Dismiss button text when in HTTP Authentication popup."
     },
     "optionsTitle": {
-        "message": "Configuratio | KeePassXC-Browser",
+        "message": "Configuratio | Cipher Bridge",
         "description": "Options page title."
     },
     "optionsGeneralSettingsTab": {
@@ -716,7 +716,7 @@
         "description": "Password Generator option help text."
     },
     "optionsUsePasswordGeneratorHelpTextSecond": {
-        "message": "KeePassXC tesseras generat profilo tesserarum generandarum.",
+        "message": "Cipher tesseras generat profilo tesserarum generandarum.",
         "description": "Password Generator option help text, second part."
     },
     "optionsPredefinedSiteList": {
@@ -740,15 +740,15 @@
         "description": "OTP field icon option help text."
     },
     "optionsAutoRetrieveCredentialsHelpText": {
-        "message": "KeePassXC-Navigator, cum tabella activatur, litteras credentiales statim referret.  ",
+        "message": "Cipher Bridge, cum tabella activatur, litteras credentiales statim referret.  ",
         "description": "Auto-Retrive Credentials option help text."
     },
     "optionsAutoFillSingleEntryHelpText": {
-        "message": "Permitte ipsum KeePassXC-Navigatorem implere litteras credentiales si solum unum nomen recipiat.",
+        "message": "Permitte ipsum Cipher Bridge implere litteras credentiales si solum unum nomen recipiat.",
         "description": "Auto-Fill Single Entry option help text."
     },
     "optionsAutoFillSingleEntryWarning": {
-        "message": "Warning! Using auto-fill is not safe. Use at your own risk. KeePassXC-Browser automatically tries to detect login fields. However, they may be detected incorrectly, possibly filling sensitive data to unsafe input fields.",
+        "message": "Warning! Using auto-fill is not safe. Use at your own risk. Cipher Bridge automatically tries to detect login fields. However, they may be detected incorrectly, possibly filling sensitive data to unsafe input fields.",
         "description": "Auto-Fill Single Entry warning text."
     },
     "optionsAutocompleteUsernamesHelpText": {
@@ -780,7 +780,7 @@
         "description": "Download favicon after save help text."
     },
     "optionsAutoFillAndSendHelpText": {
-        "message": "Si litterae credentiales pro pagina inveniatur et login-typus est HTTP Basic Auth request, KeePassXC-Navigator intrare conabitur primis datis litteris credentialibus.",
+        "message": "Si litterae credentiales pro pagina inveniatur et login-typus est HTTP Basic Auth request, Cipher Bridge intrare conabitur primis datis litteris credentialibus.",
         "description": "Auto-Fill And Send option help text."
     },
     "optionsAutoFillAndSendHelpTextSecond": {
@@ -796,7 +796,7 @@
         "description": "Clear credentials timeout help text."
     },
     "optionsVersionInfoText": {
-        "message": "KeePassXC-Navigator requirit KeePassXC litteras credentiales arcessere.",
+        "message": "Cipher Bridge requirit Cipher litteras credentiales arcessere.",
         "description": "Settings page version info text."
     },
     "optionsVersionDownload": {
@@ -804,7 +804,7 @@
         "description": "Settings page download link."
     },
     "optionsKeePassXCVersionRequired": {
-        "message": "Requires KeePassXC version: $1",
+        "message": "Requires Cipher version: $1",
         "description": "KeePassXC version requirement text."
     },
     "optionsDefault": {
@@ -844,7 +844,7 @@
         "description": "Import settings confirmation dialog help text."
     },
     "optionsConnectedDatabasesText": {
-        "message": "Sequentes KeePassXC datorum bases ad KeePassXC-Navigatorem connectae sunt.",
+        "message": "Sequentes Cipher datorum bases ad Cipher Bridge connectae sunt.",
         "description": "Info text about connected databases."
     },
     "optionsConnectedDatabasesNotFound": {
@@ -968,11 +968,11 @@
         "description": "Table caption of Custom login fields page."
     },
     "optionsCustomFieldsTabHelpTextFirst": {
-        "message": "Si KeePassXC-Navigator inveniat falsos initializandi campos, potes ipse rectos campos indicare.",
+        "message": "Si Cipher Bridge inveniat falsos initializandi campos, potes ipse rectos campos indicare.",
         "description": "Saved custom login fields info text, first part."
     },
     "optionsCustomFieldsTabHelpTextSecond": {
-        "message": "Adi ad paginam et deprime KeePassXC-Navigatoris iconem, deinde elige",
+        "message": "Adi ad paginam et deprime Cipher Bridge iconem, deinde elige",
         "description": "Saved custom login fields info text, second part."
     },
     "optionsCustomFieldsTabHelpTextThird": {
@@ -988,7 +988,7 @@
         "description": "Confirmation text when removing saved custom login fields."
     },
     "optionsCustomFieldsConfirmationHelpText": {
-        "message": "KeePassXC-Navigator initializandi campos automatice inveniet in tuo visitatione huius paginae sequenti. ",
+        "message": "Cipher Bridge initializandi campos automatice inveniet in tuo visitatione huius paginae sequenti. ",
         "description": "Part of confirmation text when removing saved custom login fields."
     },
     "optionsSitePreferencesNotFound": {
@@ -1004,7 +1004,7 @@
         "description": "Site preferences info text, first part."
     },
     "optionsSitePreferencesTabHelpTextSecond": {
-        "message": "Ut praetereas litteras cuiusdam situs interretialis credentiales, vel ea adde infra vel deprime iconem KeePassXC-Navigator eligeque.",
+        "message": "Ut praetereas litteras cuiusdam situs interretialis credentiales, vel ea adde infra vel deprime iconem Cipher Bridge eligeque.",
         "description": "Site preferences info text, second part."
     },
     "optionsSitePreferencesTabHelpTextThird": {
@@ -1012,7 +1012,7 @@
         "description": "Site preferences info text, third part."
     },
     "optionsSitePreferencesTabHelpTextFourth": {
-        "message": "Detectio pro nomini usorio tantum inveniendo efficit ut KeePassXC-Navigator singulas res de sessionis initio in interretilibus sitis separatas paginas pro nomine usorio et pro tessera habentis implere possit.",
+        "message": "Detectio pro nomini usorio tantum inveniendo efficit ut Cipher Bridge singulas res de sessionis initio in interretilibus sitis separatas paginas pro nomine usorio et pro tessera habentis implere possit.",
         "description": "Site preferences info text, fourth part."
     },
     "optionsSitePreferencesImprovedInputFieldDetectionHelpText": {
@@ -1032,7 +1032,7 @@
         "description": "Confirmation text when removing site from site preferences."
     },
     "optionsSitePreferencesConfirmationHelpText": {
-        "message": "KeePassXC-Navigator omnia pro hoc sito interretiali propria habilitabit et detectionem tantum pro nomini usorio excutiet.",
+        "message": "Cipher Bridge omnia pro hoc sito interretiali propria habilitabit et detectionem tantum pro nomini usorio excutiet.",
         "description": "Part of confirmation text when removing site preferences."
     },
     "optionsSitePreferencesTableCaption": {
@@ -1044,27 +1044,27 @@
         "description": "Title text of select element in Site Preferences."
     },
     "optionsAboutChrome": {
-        "message": "Visita KeePassXC-Navigator in Chrome Web Store.",
+        "message": "Visita Cipher Bridge in Chrome Web Store.",
         "description": "About page link to Chrome Web Store."
     },
     "optionsAboutMozilla": {
-        "message": "Visita KeePassXC-Navigator in Mozilla Add-ons indice.",
+        "message": "Visita Cipher Bridge in Mozilla Add-ons indice.",
         "description": "About page link to AMO."
     },
     "optionsAboutEdge": {
-        "message": "Visit KeePassXC-Browser in the Edge Add-ons page.",
+        "message": "Visit Cipher Bridge in the Edge Add-ons page.",
         "description": "About page link to Edge Add-ons page."
     },
     "optionsAboutGitHub": {
-        "message": "Vistita KeePassXC-Navigator in GitHub.",
+        "message": "Vistita Cipher Bridge in GitHub.",
         "description": "About page link to GitHub."
     },
     "optionsAboutExtensionVersion": {
-        "message": "KeePassXC-Navigatoris Versio: $1",
+        "message": "Cipher Bridge Versio: $1",
         "description": "About page text of extension version."
     },
     "optionsAboutKeePassXCVersion": {
-        "message": "KeePassXC Versio: $1",
+        "message": "Cipher Versio: $1",
         "description": "About page text of KeePassXC version."
     },
     "optionsAboutContributors": {

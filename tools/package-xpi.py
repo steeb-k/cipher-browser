@@ -1,27 +1,27 @@
 #!/usr/bin/python3
 # SPDX-License-Identifier: GPL-3.0-only
-"""Package Cipher Bridge as an XPI for Firefox.
+"""Package Cipher Bridge for Firefox and Chromium.
 
-An XPI is a plain zip with manifest.json at the archive root, so this stages
-the Firefox (Manifest V2) variant, zips the extension directory, and puts the
-working manifest back.
-
-Written rather than reusing build.js because that shells out to
-`tar -a -cf out.zip`, and GNU tar cannot create zip archives at all -- only
-bsdtar can. It also insists on pulling translations from Transifex first.
+Both packages are plain zips with manifest.json at the archive root: the
+extension directory, with the manifest of the browser it is for.
 
     tools/package-xpi.py             -> dist/cipher-bridge-<version>.xpi
+    tools/package-xpi.py chromium    -> dist/cipher-bridge-<version>-chromium.zip
+    tools/package-xpi.py firefox chromium   (what `npm run build` does)
     tools/package-xpi.py --out FILE  -> write somewhere else
 
-Installing the result permanently needs a Firefox that accepts unsigned
-add-ons; see the note printed at the end.
+This replaces upstream's build.js, which shells out to `tar -a -cf out.zip`.
+GNU tar cannot create zip archives at all; only bsdtar can. It also pulls
+upstream's translations from Transifex, and with them upstream's names.
+
+Installing the XPI permanently needs a Firefox that accepts unsigned
+add-ons; see the README.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
-import shutil
 import sys
 import zipfile
 from pathlib import Path
@@ -29,11 +29,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "keepassxc-browser"
 WORKING_MANIFEST = SOURCE / "manifest.json"
-BACKUP = ROOT / "manifest_default.json"
-FIREFOX_MANIFEST = ROOT / "dist" / "manifest_firefox.json"
+PACKAGES = {
+    "firefox": (ROOT / "dist" / "manifest_firefox.json", "cipher-bridge-{version}.xpi"),
+    "chromium": (ROOT / "dist" / "manifest_chromium.json", "cipher-bridge-{version}-chromium.zip"),
+}
 
 # Nothing here belongs in a shipped add-on.
-EXCLUDE_DIRS = {"__pycache__", ".git", "node_modules"}
+# The tests are copied there while they run.
+EXCLUDE_DIRS = {"__pycache__", ".git", "node_modules", "tests"}
 EXCLUDE_SUFFIXES = {".pyc", ".map"}
 
 
@@ -59,43 +62,25 @@ def iter_files(base: Path):
         yield path
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", type=Path, default=None)
-    args = parser.parse_args()
-
-    for required in (SOURCE, FIREFOX_MANIFEST):
-        if not required.exists():
-            print(f"missing {required}", file=sys.stderr)
-            return 1
-
-    manifest = json.loads(FIREFOX_MANIFEST.read_text())
+def package(browser: str, out: Path | None) -> None:
+    source_manifest, name = PACKAGES[browser]
+    manifest = json.loads(source_manifest.read_text())
     version = manifest.get("version", "0")
     gecko = manifest.get("browser_specific_settings", {}).get("gecko", {})
 
-    out = args.out or (ROOT / "dist" / f"cipher-bridge-{version}.xpi")
+    out = out or (ROOT / "dist" / name.format(version=version))
     out.parent.mkdir(parents=True, exist_ok=True)
 
-    # Stage the Firefox manifest, exactly as build.js does when packaging, and
-    # always put the original back -- otherwise a failure here would leave the
-    # checkout with the wrong manifest in place.
-    restore = False
-    if not BACKUP.exists():
-        shutil.copyfile(WORKING_MANIFEST, BACKUP)
-        restore = True
-    shutil.copyfile(FIREFOX_MANIFEST, WORKING_MANIFEST)
-
-    try:
-        count = 0
-        with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as archive:
-            for path in iter_files(SOURCE):
-                # Relative to SOURCE, so manifest.json lands at the archive
-                # root. Nested one level down and Firefox rejects the file.
-                archive.write(path, path.relative_to(SOURCE).as_posix())
-                count += 1
-    finally:
-        if restore:
-            shutil.move(BACKUP, WORKING_MANIFEST)
+    count = 0
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as archive:
+        for path in iter_files(SOURCE):
+            # The browser's own manifest in place of the working one, which
+            # stays untouched
+            source = source_manifest if path == WORKING_MANIFEST else path
+            # Relative to SOURCE, so manifest.json lands at the archive
+            # root. Nested one level down and Firefox rejects the file.
+            archive.write(source, path.relative_to(SOURCE).as_posix())
+            count += 1
 
     size = out.stat().st_size
     print(f"wrote {out}")
@@ -104,6 +89,29 @@ def main() -> int:
     print(f"  version {version}")
     print(f"  id      {gecko.get('id', '(none)')}")
     print(f"  manifest_version {manifest.get('manifest_version')}")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("browser", nargs="*", help="firefox (the default), chromium, or both")
+    parser.add_argument("--out", type=Path, default=None)
+    args = parser.parse_args()
+
+    browsers = args.browser or ["firefox"]
+    for browser in browsers:
+        if browser not in PACKAGES:
+            parser.error(f"unknown browser {browser}")
+    if args.out and len(browsers) > 1:
+        parser.error("--out takes a single browser")
+
+    for browser in browsers:
+        for required in (WORKING_MANIFEST, PACKAGES[browser][0]):
+            if not required.exists():
+                print(f"missing {required}", file=sys.stderr)
+                return 1
+
+        package(browser, args.out)
+
     return 0
 
 

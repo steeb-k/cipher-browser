@@ -18,6 +18,7 @@ checkout:
 
 ```
 tools/package-xpi.py            # -> dist/cipher-bridge-<version>.xpi
+tools/package-xpi.py chromium   # -> dist/cipher-bridge-<version>-chromium.zip
 ```
 
 Firefox ESR, Developer Edition and Nightly install an unsigned XPI once
@@ -82,7 +83,7 @@ included: Cipher supports neither.
 Check [keepassxc-protocol](keepassxc-protocol.md) for the details of the
 messaging protocol, which Cipher implements as KeePassXC does. Cipher adds
 one unsolicited signal, `icon-color`, so the toolbar icon can follow the
-colour chosen in the application.
+color chosen in the application.
 
 ## Development
 
@@ -90,6 +91,27 @@ colour chosen in the application.
 the tree unpacked; `--restore` puts the working one back. `npm run lint`
 runs ESLint. `tools/generate-icons.py` regenerates every icon from the
 artwork under `tools/artwork` and needs `rsvg-convert`.
+
+### After merging from upstream
+
+Upstream's manifests and translations name KeePassXC. Put Cipher Bridge's
+names back with:
+
+```
+tools/rebrand-manifests.py
+tools/rebrand-locales.py
+```
+
+Both can be run any number of times. `rebrand-locales.py` rewrites only the
+product names in translated messages, and reports any ending attached to a
+name that it does not know; add it to the tables in the script. Messages that
+give credit to KeePassXC are listed there and left alone. `npm run lint` and
+`npm test` fail if a translation names KeePassXC anywhere else.
+
+`tools/package-xpi.py`, which `npm run build` runs for both browsers, is the
+one way to package the extension. `build.js` is upstream's, unchanged to keep
+merges easy, and not used: it names the packages after KeePassXC-Browser, and
+pulls upstream's translations from Transifex, upstream's names included.
 
 ## Contributing
 

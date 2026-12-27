@@ -11,7 +11,8 @@ KeePassXC-Browser install running side by side in the same browser:
     it an unpacked extension gets an ID made from the directory it was loaded
     from, different on every machine, and Cipher could not allow it to start
     the native messaging host without being told the ID by hand;
-  * the name distinguishes the two in about:addons and the toolbar;
+  * the name distinguishes the two in about:addons and the toolbar, where it
+    is also the button's tooltip;
   * the keyboard shortcuts must differ because a browser silently drops a
     duplicate suggested_key, which would break shortcuts in whichever
     extension happened to load second.
@@ -81,6 +82,12 @@ def rebrand(path: Path) -> list[str]:
     if data.get("name") != NAME:
         data["name"] = NAME
         changes.append("name")
+
+    # The toolbar tooltip. Manifest V2 calls the button browser_action.
+    for button in ("action", "browser_action"):
+        if button in data and data[button].get("default_title") != NAME:
+            data[button]["default_title"] = NAME
+            changes.append(f"{button}.default_title")
 
     # Shown in about:addons and the store listing, so they must not say
     # KeePassXC Team and point at keepassxreboot: those are upstream's, and

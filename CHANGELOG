@@ -6,6 +6,32 @@ than the upstream releases they descend from. Upstream's own history is kept
 under the heading further down, unchanged.
 
 
+0.9.8 (2026-12-26)
+=========================
+- Fix a login being lost when it was saved or updated from the banner while
+  Cipher was locked. Cipher is now asked to unlock and the login is saved once
+  it has. If it stays locked, the banner stays open for another try
+- Ask Cipher to unlock in the same way when saving from the context menu
+- Fix a login being lost when its form was submitted while Cipher was locked.
+  It is kept in memory for up to five minutes, and compared with the safe if
+  that is unlocked while the tab is on the same site: the banner appears only
+  for a new or changed login, and never while Cipher is locked
+- Ask again if another safe was opened than the one the banner was made for
+- Fix a login being saved twice by quick clicks on the banner, or offered
+  again when the page changed while it was being saved
+- Name Cipher and Cipher Bridge in all translations, in the toolbar tooltip,
+  in notifications and in the name of the exported settings file, with a check
+  that keeps upstream's names from coming back
+- Add a statement to the About page that this is a modified fork of
+  KeePassXC-Browser, together with the credits
+- Remove the KeePassXC version numbers and the link to KeePassXC's wiki from
+  the settings page, which also no longer shows the protocol version as
+  Cipher's version
+- No longer suggest a default group that was never used
+- Make the note at the bottom of the settings sidebar readable
+- Include the license in the packages, and package for Chromium with
+  tools/package-xpi.py too, in place of upstream's build.js
+
 0.9.7 (2026-12-26)
 =========================
 - Remove Global Auto-Type: the menu item, the shortcut and the request. Cipher

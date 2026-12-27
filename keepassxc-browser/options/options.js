@@ -284,10 +284,10 @@ options.initGeneralSettings = async function() {
                 try {
                     const contents = JSON.parse(ev.target.result);
 
-                    // A quick check that this is the KeePassXC-Browser settings file
+                    // A quick check that this is a settings file of this extension, or of the one it was forked from
                     if (contents['autoCompleteUsernames'] === undefined
                         || contents['autoFillAndSend'] === undefined) {
-                        console.log('Error: Not a KeePassXC-Browser settings file.');
+                        console.log('Error: Not a Cipher Bridge settings file.');
                         return;
                     }
 
@@ -307,7 +307,7 @@ options.initGeneralSettings = async function() {
         const link = document.createElement('a');
         const file = new Blob([ JSON.stringify(options.settings) ], { type: 'application/json' });
         link.href = URL.createObjectURL(file);
-        link.download = 'keepassxc-browser_settings.json';
+        link.download = 'cipher-bridge_settings.json';
         link.click();
     });
 
@@ -359,23 +359,15 @@ options.initGeneralSettings = async function() {
     }
 };
 
-// Also hides/disables any options with KeePassXC versions that are too old
+// Also hides the options that the connected application does not support
 options.showKeePassXCVersions = async function(response) {
     if (response.current === '') {
         response.current = 'unknown';
     }
 
-    $('#tab-about span.versionKPH').textContent = response.current;
     $('#tab-about span.kpxcVersion').textContent = response.current;
 
     const featureList = await browser.runtime.sendMessage({ action: 'get_features_list' });
-    if (featureList?.requiredKeePassXCVersionFound) {
-        $('#tab-general-settings #versionRequiredAlert').hide();
-    } else {
-        $('#tab-general-settings #showGroupNameInAutocomplete').disabled = true;
-        $('#tab-general-settings #minimumVersionAlert').show();
-    }
-
     if (!featureList?.downloadFaviconAfterSave) {
         $('#tab-general-settings #downloadFaviconAfterSaveFormGroup').hide();
     }

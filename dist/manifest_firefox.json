@@ -1,7 +1,7 @@
 {
     "manifest_version": 2,
     "name": "Cipher Bridge",
-    "version": "0.9.7",
+    "version": "0.9.8",
     "description": "__MSG_extensionDescription__",
     "browser_specific_settings": {
         "gecko": {
@@ -33,7 +33,7 @@
             "38": "icons/keepassxc.svg",
             "64": "icons/keepassxc.svg"
         },
-        "default_title": "KeePassXC-Browser",
+        "default_title": "Cipher Bridge",
         "default_popup": "popups/popup.html"
     },
     "options_ui": {
