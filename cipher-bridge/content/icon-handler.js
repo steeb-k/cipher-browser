@@ -59,6 +59,9 @@ kpxcIcons.addIconsFromForm = async function(form) {
 
             if (c.username && !c.username.readOnly && usernameFieldVisible) {
                 kpxcIcons.addIcon(c.username, kpxcIcons.iconTypes.DEFAULT);
+            } else if (kpxc.settings.usePasswordGeneratorIcons && c.password && !kpxcFields.isAutocompleteAppropriate(c.password)) {
+                // A field for a new password has room for one icon only: the one of the password generator
+                return;
             } else if (c.password && (!c.username || (c.username && (c.username.readOnly || !usernameFieldVisible)))) {
                 // Single password field, or username field is hidden (e.g. two-step login)
                 kpxcIcons.addIcon(c.password, kpxcIcons.iconTypes.DEFAULT);

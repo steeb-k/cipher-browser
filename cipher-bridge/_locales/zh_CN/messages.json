@@ -260,7 +260,7 @@
         "description": "Error notification shown when current database is not connected during action."
     },
     "passwordGeneratorErrorTooLong": {
-        "message": "错误：生成的密码超过了允许的长度！",
+        "message": "生成的密码超过了允许的长度！",
         "description": "A warning text shown in the password generator."
     },
     "passwordGeneratorErrorTooLongCut": {

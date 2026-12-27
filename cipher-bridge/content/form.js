@@ -10,8 +10,11 @@ kpxcForm.savedCustomInputs = [];
 kpxcForm.savedForms = [];
 kpxcForm.submitTriggered = false;
 
-// Activate the Credential Banner if credentials are found from form submit
-kpxcForm.activateCredentialBanner = async function(usernameValue, passwordInputs, passwordField) {
+// What was read from the fields when an event began, until our listener after the page's own is reached
+kpxcForm.submissions = new WeakMap();
+
+// Reads a submitted login. The fields are read before the page's own handlers can change them.
+kpxcForm.readCredentials = function(usernameValue, passwordInputs, passwordField, usernameField) {
     let passwordValue = '';
     // Check if the form has three password fields -> a possible password change form
     if (passwordInputs && passwordInputs.length >= 2) {
@@ -21,24 +24,63 @@ kpxcForm.activateCredentialBanner = async function(usernameValue, passwordInputs
         passwordValue = passwordField.value;
     }
 
-    // Return if credentials are already found
-    if (kpxc.credentials.some(c => c.login === usernameValue && c.password === passwordValue)) {
-        kpxcForm.submitTriggered = false;
-        return;
-    }
-
-    if (passwordField && kpxcFields.isVisible(passwordField)) {
-        await kpxc.setPasswordFilled(true);
-    }
-
+    // Throws in a frame of another origin, where nothing is offered for saving
     const url = trimURL(kpxc.settings.saveDomainOnlyNewCreds ? window.top.location.origin : window.top.location.href);
-    // Without an open safe there is nothing to compare with. The login is kept, and looked up after the unlock.
-    await sendMessage('page_set_submitted', [ true, usernameValue, passwordValue, url, kpxc.credentials,
-        { unchecked: kpxc.databaseState !== DatabaseState.UNLOCKED } ]);
+    return [ usernameValue, passwordValue, url, kpxc.credentials, {
+        hasUsername: Boolean(usernameField?.value),
+        isTypedUsername: Boolean(usernameField?.value && !usernameField.readOnly && !usernameField.disabled),
+        passwordFilled: Boolean(passwordField && kpxcFields.isVisible(passwordField)),
+        // Without an open safe there is nothing to compare with. It is looked up after the unlock.
+        unchecked: kpxc.databaseState !== DatabaseState.UNLOCKED,
+    } ];
+};
 
-    // Show the banner if the page does not reload
-    kpxc.rememberCredentials(usernameValue, passwordValue);
-    kpxcForm.submitTriggered = false;
+// Keeps what was read until the event has got to onSubmitted
+kpxcForm.keepSubmission = function(e, ...fields) {
+    try {
+        kpxcForm.submissions.set(e, kpxcForm.readCredentials(...fields));
+    } catch (err) {
+        logDebug('Submitted login is not used: ' + err);
+    }
+};
+
+// Hands a submitted login to the background script and shows the Credential Banner if it is new.
+// The page can be gone right after a submit, and this script with it: there is nothing to wait for before the
+// message is on its way. What takes time is done in the background.
+kpxcForm.activateCredentialBanner = async function(submission) {
+    kpxcForm.submitTriggered = true;
+    try {
+        const passwordValue = submission[1];
+        const username = await sendMessage('page_submit', submission);
+
+        // Show the banner if the page does not reload. No username means that the login is saved already.
+        if (typeof username === 'string') {
+            kpxc.rememberCredentials(username, passwordValue);
+        } else if (kpxcBanner.created && !kpxcBanner.saving && !kpxcBanner.closing
+            && kpxc.credentials.some(c => c.login === kpxcBanner.credentials.username && c.password === passwordValue)) {
+            // The banner is still there for a wrong password that was tried before
+            kpxcBanner.discard();
+        }
+    } finally {
+        kpxcForm.submitTriggered = false;
+    }
+};
+
+// Calls read as the event begins, and sends off what it returns after the page's own handlers. Nothing is sent if one
+// of them stops the event.
+kpxcForm.addSubmitListener = function(elem, type, read) {
+    elem.addEventListener(type, read, true);
+    elem.addEventListener(type, kpxcForm.onSubmitted);
+};
+
+kpxcForm.onSubmitted = async function(e) {
+    const submission = kpxcForm.submissions.get(e);
+    kpxcForm.submissions.delete(e);
+
+    // Prevent multiple simultaneous submits
+    if (submission && !kpxcForm.submitTriggered) {
+        await kpxcForm.activateCredentialBanner(submission);
+    }
 };
 
 // Returns true if form has been already saved
@@ -140,25 +182,17 @@ kpxcForm.getNewPassword = function(passwordInputs = []) {
     return '';
 };
 
-// Returns the username value from an input field or selected login
-kpxcForm.getUsernameValue = async function(usernameField) {
+// Returns the username value from an input field or selected login.
+// Null if there are several logins, and the background script knows which one of them was used.
+kpxcForm.getUsernameValue = function(usernameField) {
     if (usernameField) {
         return usernameField.value || usernameField.placeholder;
     } else if (kpxc.credentials.length === 1) {
         // Single entry found for the page, use the username of it instead of an empty one
         return kpxc.credentials[0].login;
-    } else {
-        // Multiple entries found for the page, try to find out which one might have been used
-        const pageUuid = await sendMessage('page_get_login_id');
-        if (pageUuid) {
-            const credential = kpxc.credentials.find(c => c.uuid === pageUuid);
-            if (credential) {
-                return credential.login;
-            }
-        }
     }
 
-    return '';
+    return null;
 };
 
 // Initializes form and attaches the submit button to our own callback
@@ -171,11 +205,11 @@ kpxcForm.initForm = function(form, credentialFields) {
     if (!kpxcForm.formIdentified(form) && (credentialFields.password || credentialFields.username)
         || form.action.startsWith(kpxcSites.googlePasswordFormUrl)) {
         kpxcForm.saveForm(form, credentialFields);
-        form.addEventListener('submit', kpxcForm.onSubmit);
+        kpxcForm.addSubmitListener(form, 'submit', kpxcForm.onSubmit);
 
         const submitButton = kpxcForm.getFormSubmitButton(form);
         if (submitButton) {
-            submitButton.addEventListener('click', kpxcForm.onSubmit);
+            kpxcForm.addSubmitListener(submitButton, 'click', kpxcForm.onSubmit);
         }
 
         kpxcUI.pageObserver.observe(form, OBSERVER_OPTIONS);
@@ -189,7 +223,7 @@ kpxcForm.initCustomForm = function(combinations) {
         const submitButton = kpxcSites.formSubmitButtonExceptionFound();
         if (submitButton) {
             kpxcForm.savedCustomInputs = combinations?.map(c => c.password);
-            submitButton.addEventListener('click', kpxcForm.onCustomFormSubmit);
+            kpxcForm.addSubmitListener(submitButton, 'click', kpxcForm.onCustomFormSubmit);
         }
     }
 };
@@ -199,24 +233,21 @@ kpxcForm.initSubmitButtonFromPage = function() {
     let submitButton = kpxcSites.formSubmitButtonExceptionFound();    
     submitButton ??= $('button[type=submit], button.login');
     if (submitButton) {
-        submitButton.addEventListener('click', kpxcForm.onSubmit);
+        kpxcForm.addSubmitListener(submitButton, 'click', kpxcForm.onSubmit);
     }
 };
 
 // Triggers when a custom form has been identified with a specific form submit button
-kpxcForm.onCustomFormSubmit = async function(e) {
+kpxcForm.onCustomFormSubmit = function(e) {
     if (!e.isTrusted || kpxcForm.savedCustomInputs?.length === 0) {
         return;
     }
 
-    kpxcForm.submitTriggered = true;
-
-    const usernameValue = await kpxcForm.getUsernameValue();
-    await kpxcForm.activateCredentialBanner(usernameValue, kpxcForm.savedCustomInputs);
+    kpxcForm.keepSubmission(e, kpxcForm.getUsernameValue(), kpxcForm.savedCustomInputs);
 };
 
-// Triggers when form is submitted. Shows the credential banner
-kpxcForm.onSubmit = async function(e) {
+// Triggers when form is submitted. @see kpxcForm.addSubmitListener
+kpxcForm.onSubmit = function(e) {
     if (!e.isTrusted) {
         return;
     }
@@ -225,8 +256,6 @@ kpxcForm.onSubmit = async function(e) {
     if (kpxcForm.submitTriggered) {
         return;
     }
-
-    kpxcForm.submitTriggered = true;
 
     const searchForm = f => {
         if (matchesWithNodeName(f, 'FORM')) {
@@ -264,24 +293,15 @@ kpxcForm.onSubmit = async function(e) {
 
     if (!form && !usernameField && !passwordField) {
         logDebug('Error: No form found for submit detection.');
-        kpxcForm.submitTriggered = false;
         return;
     }
 
     // Use the first text field in the form if only username input is missing
-    let usernameValue = await kpxcForm.getUsernameValue(!usernameField && passwordField
+    const usernameValue = kpxcForm.getUsernameValue(!usernameField && passwordField
         ? form?.querySelector('input[type=text]')
         : usernameField);
 
-    // If the form username differs (input has removed etc.) use the username stored in the submitted object
-    const creds = await sendMessage('page_get_submitted');
-    // One still waiting for the safe to be opened is kept for longer, and may be of another user
-    const isOtherUser = (creds?.unchecked || creds?.awaitingUnlock) && usernameField?.value;
-    if (creds?.username && creds.username !== usernameValue && !isOtherUser) {
-        usernameValue = creds.username;
-    }
-
-    await kpxcForm.activateCredentialBanner(usernameValue, passwordInputs, passwordField);
+    kpxcForm.keepSubmission(e, usernameValue, passwordInputs, passwordField, usernameField);
 };
 
 // Save form to Object array

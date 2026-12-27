@@ -260,7 +260,7 @@
         "description": "Error notification shown when current database is not connected during action."
     },
     "passwordGeneratorErrorTooLong": {
-        "message": "Fejl: den generet adgangskode er længere end den tilladte længde!",
+        "message": "Den generet adgangskode er længere end den tilladte længde!",
         "description": "A warning text shown in the password generator."
     },
     "passwordGeneratorErrorTooLongCut": {

@@ -278,7 +278,8 @@ keepassClient.buildRequest = function(action, encrypted, nonce, clientID, trigge
     return request;
 };
 
-keepassClient.sendMessage = async function(kpAction, tab, messageData, nonce, enableTimeout = false, triggerUnlock = false) {
+keepassClient.sendMessage = async function(kpAction, tab, messageData, nonce, enableTimeout = false, triggerUnlock = false,
+    timeoutValue) {
     // Wait while the keys are being replaced. No await without need: an exchange could begin during it.
     while (keepass.pendingKeyExchange) {
         await keepass.pendingKeyExchange;
@@ -289,7 +290,7 @@ keepassClient.sendMessage = async function(kpAction, tab, messageData, nonce, en
         request['requestID'] = messageData.requestID;
     }
 
-    const response = await keepassClient.sendNativeMessage(request, enableTimeout);
+    const response = await keepassClient.sendNativeMessage(request, enableTimeout, timeoutValue);
     const incrementedNonce = keepassClient.incrementedNonce(nonce);
 
     return keepassClient.handleResponse(response, incrementedNonce, tab);

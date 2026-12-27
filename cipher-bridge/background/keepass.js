@@ -43,6 +43,7 @@ const PAGE_CONNECT_TIMEOUT = 5000; // ms
 const RECONNECT_FIRST_DELAY = 1000; // ms
 const RECONNECT_MAX_DELAY = 30 * 1000; // ms
 const UNLOCK_WAIT_TIMEOUT = 2 * 60 * 1000; // ms
+const GENERATE_PASSWORD_TIMEOUT = 5000; // ms
 
 const kpActions = {
     SET_LOGIN: 'set-login',
@@ -268,12 +269,18 @@ keepass.generatePassword = async function(tab) {
             requestID: keepassClient.getRequestId()
         };
 
-        const response = await keepassClient.sendMessage(kpAction, tab, messageData, nonce);
+        // The proxy does not notice that Cipher has quit before it is sent something, so no answer may ever come
+        const response = await keepassClient.sendMessage(kpAction, tab, messageData, nonce, true, false,
+            GENERATE_PASSWORD_TIMEOUT);
         if (response) {
             password = response.entries ?? response.password;
             keepass.updateLastUsed(keepass.databaseHash);
         } else {
             logError('generatePassword rejected');
+            // Tells a Cipher that has quit from one that did not answer
+            if (keepass.isConnected && !keepass.isKeePassXCAvailable) {
+                await keepass.reconnect(tab);
+            }
         }
 
         return password;

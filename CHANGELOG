@@ -6,6 +6,36 @@ than the upstream releases they descend from. Upstream's own history is kept
 under the heading further down, unchanged.
 
 
+0.9.11 (2026-12-27)
+=========================
+- Fix the offer to save or update a login being lost when the page left right
+  after the form was submitted, as when the server answers at once. The form is
+  now read and handed to the background script in one go, before the page can
+  go away
+- Fix the wrong login being saved when a login failed on a page that stays: the
+  banner kept the first password and username that were tried. It now shows the
+  last ones, and goes away when the login turns out to be saved already
+- Fix a login in two steps being offered with the username of a saved login
+  instead of the one typed in the first step
+- No longer offer to update a saved login of one site with a login that was
+  submitted on another
+- Leave the name of the group out of the username when it is taken from the only
+  saved login
+- Fix the password generator: it connects to Cipher and has a locked safe
+  unlocked first, fills the new password and its repetition but never the
+  current password, writes into password fields only, and says why when there
+  is no password, also when Cipher quits during the request
+- Refuse to generate a password in an embedded page of another site or
+  subdomain, where the login would not be offered for saving
+- A field for a new password shows the generator's icon only, which is no
+  longer gray without saved logins
+- A password that is too long for the field is not filled in, and the notice no
+  longer says "Error" twice
+- Show the offer to save on a page without any fields, when the login has no
+  username
+- Remove the banner of an embedded page when that page goes away
+
+
 0.9.10 (2026-12-27)
 =========================
 - Connect to Cipher when a page is loaded or switched to, so that the icons in

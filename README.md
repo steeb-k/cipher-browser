@@ -63,6 +63,34 @@ lost if the browser stops the extension's service worker first. The popup's
 Global Auto-Type and the WebSocket connection of KeePassXC-Browser are not
 included: Cipher supports neither.
 
+## Saving logins
+
+After a login form is submitted, a banner offers to save it, or to update the
+saved one, on the page or on the one that follows. The form is read at the
+moment it is submitted, so a server that answers at once does not lose it. A
+form that is submitted before the extension has finished setting up the page,
+or only by the page's own script without a button or a submit event, is not
+noticed; *Save credentials* in the context menu covers those. Frames of another
+site or subdomain are not offered for saving.
+
+## Generating passwords
+
+Cipher generates the password, with its own generator settings. Put the cursor
+in a password field and choose *Generate password* from the context menu, or
+press Alt+Shift+N (Control+Shift+N on macOS). The icon in
+the fields is off by default: *Activate password generator icons* in the
+settings adds a key to the password fields of forms.
+
+The password goes into the field and, where there is one, into the field that
+repeats it, not into the one for the current password. Other fields are left
+alone. It is not filled in if it is longer than a field allows.
+
+With Cipher locked, the extension asks it to unlock and fills the password once
+it has; if it stays locked, nothing is generated and you are told to try again.
+Without Cipher it says that it is not connected. A frame of another site or
+subdomain gets no password, as its login could not be saved; open that page in
+a tab of its own.
+
 ## Requested permissions
 
 | Name  | Reason |

@@ -291,6 +291,7 @@ kpxcEvent.messageHandlers = {
     'page_set_login_id': page.setLoginId,
     'page_set_manual_fill': page.setManualFill,
     'page_set_submitted': credentials.setSubmittedCredentials,
+    'page_submit': credentials.submitCredentials,
     'page_shown': kpxcEvent.onPageShown,
     'passkeys_get': keepass.passkeysGet,
     'passkeys_register': keepass.passkeysRegister,

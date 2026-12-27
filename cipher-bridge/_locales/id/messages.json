@@ -260,7 +260,7 @@
         "description": "Error notification shown when current database is not connected during action."
     },
     "passwordGeneratorErrorTooLong": {
-        "message": "Galat: Sandi yang dibuat melebihi panjang maksimum yang diizinkan!",
+        "message": "Sandi yang dibuat melebihi panjang maksimum yang diizinkan!",
         "description": "A warning text shown in the password generator."
     },
     "passwordGeneratorErrorTooLongCut": {

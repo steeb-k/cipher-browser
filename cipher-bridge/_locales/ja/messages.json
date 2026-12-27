@@ -260,7 +260,7 @@
         "description": "Error notification shown when current database is not connected during action."
     },
     "passwordGeneratorErrorTooLong": {
-        "message": "エラー: 許可された長さよりも長いパスワードが生成されました！",
+        "message": "許可された長さよりも長いパスワードが生成されました！",
         "description": "A warning text shown in the password generator."
     },
     "passwordGeneratorErrorTooLongCut": {

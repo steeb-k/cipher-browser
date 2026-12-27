@@ -260,7 +260,7 @@
         "description": "Error notification shown when current database is not connected during action."
     },
     "passwordGeneratorErrorTooLong": {
-        "message": "Error: The generated password is longer than the allowed length!",
+        "message": "The generated password is longer than the allowed length!",
         "description": "A warning text shown in the password generator."
     },
     "passwordGeneratorErrorTooLongCut": {
@@ -274,6 +274,22 @@
     "passwordGeneratorGenerateText": {
         "message": "Generate password.",
         "description": "Password icon title text."
+    },
+    "passwordGeneratorChooseField": {
+        "message": "Click a password field first, then generate a password.",
+        "description": "Shown when a password is to be generated while no password field has the focus."
+    },
+    "passwordGeneratorWaitingForUnlock": {
+        "message": "Unlock Cipher to generate a password.",
+        "description": "Shown while generating waits for the locked database to be unlocked."
+    },
+    "passwordGeneratorStillLocked": {
+        "message": "No password was generated. Unlock Cipher, then try again.",
+        "description": "Shown when the database was not unlocked, so that no password was generated."
+    },
+    "passwordGeneratorEmbeddedPage": {
+        "message": "Cipher Bridge cannot save a password created inside an embedded page. Open the page in its own tab to generate one.",
+        "description": "Shown when a password is to be generated in a frame of another site or subdomain."
     },
     "passwordGeneratorNotSupported": {
         "message": "Launching the password generator is not supported in this Cipher version. Please update Cipher to a newer version."

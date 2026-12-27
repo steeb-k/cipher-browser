@@ -47,7 +47,27 @@ kpxcBanner.destroy = async function() {
     kpxcBanner.closing = false;
 };
 
+// Takes the banner off the page without touching what the tab holds on to
+kpxcBanner.discard = function() {
+    kpxcBanner.credentials = {};
+    // A save still waiting for the unlock is given up
+    kpxcBanner.saveAttempt++;
+    kpxcBanner.wrapper?.remove();
+    kpxcBanner.created = false;
+};
+
 kpxcBanner.create = async function(credentials = {}) {
+    // The page may stay after a failed login. The next attempt takes the place of the wrong one.
+    if (kpxcBanner.created) {
+        const { username, password } = kpxcBanner.credentials;
+        if (kpxcBanner.saving || kpxcBanner.closing
+            || (username === credentials.username.trim() && password === credentials.password)) {
+            return;
+        }
+
+        kpxcBanner.discard();
+    }
+
     const connectedDatabase = await sendMessage('get_connected_database');
     // A login that is waiting to be saved is shown on a locked safe too
     const locked = connectedDatabase.identifier === null || kpxc.databaseState !== DatabaseState.UNLOCKED;
@@ -187,6 +207,14 @@ kpxcBanner.create = async function(credentials = {}) {
         window.top.document.body.appendChild(wrapper);
         kpxcUI.observeWrapper(wrapper);
         kpxcBanner.created = true;
+
+        // Its buttons do nothing once this frame is gone. The tab holds on to the login for the next page.
+        if (window.self !== window.top) {
+            window.addEventListener('pagehide', () => {
+                wrapper.remove();
+                kpxcBanner.created = false;
+            }, { once: true });
+        }
     }
 };
 

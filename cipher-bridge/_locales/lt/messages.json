@@ -260,7 +260,7 @@
         "description": "Error notification shown when current database is not connected during action."
     },
     "passwordGeneratorErrorTooLong": {
-        "message": "Klaida: sugeneruotas slaptažodis yra ilgesnis nei leistinas ilgis!",
+        "message": "Sugeneruotas slaptažodis yra ilgesnis nei leistinas ilgis!",
         "description": "A warning text shown in the password generator."
     },
     "passwordGeneratorErrorTooLongCut": {

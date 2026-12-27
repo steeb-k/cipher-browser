@@ -78,7 +78,9 @@ class Icon {
         }
 
         if (state === DatabaseState.UNLOCKED) {
-            this.icon.style.filter = kpxc.credentials.length === 0 && !uuid ? 'saturate(0%)' : 'saturate(100%)';
+            // A password can be generated without any saved login
+            const isUsable = this.iconType === kpxcIcons.iconTypes.PASSWORD || kpxc.credentials.length > 0 || uuid;
+            this.icon.style.filter = isUsable ? 'saturate(100%)' : 'saturate(0%)';
         } else {
             this.icon.style.filter = 'saturate(0%)';
         }

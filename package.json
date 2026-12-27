@@ -1,6 +1,6 @@
 {
   "name": "cipher-bridge",
-  "version": "0.9.10",
+  "version": "0.9.11",
   "description": "Cipher Bridge, a fork of KeePassXC-Browser that talks to Cipher",
   "devDependencies": {
     "@eslint/js": "^10.0.1",

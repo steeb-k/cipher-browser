@@ -260,7 +260,7 @@
         "description": "Error notification shown when current database is not connected during action."
     },
     "passwordGeneratorErrorTooLong": {
-        "message": "Eroare: parola generată este mai lungă decât lungimea permisă!",
+        "message": "Parola generată este mai lungă decât lungimea permisă!",
         "description": "A warning text shown in the password generator."
     },
     "passwordGeneratorErrorTooLongCut": {

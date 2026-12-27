@@ -260,7 +260,7 @@
         "description": "Error notification shown when current database is not connected during action."
     },
     "passwordGeneratorErrorTooLong": {
-        "message": "Erro: O contrasinal xerado é máis longo ca lonxitude permitida!",
+        "message": "O contrasinal xerado é máis longo ca lonxitude permitida!",
         "description": "A warning text shown in the password generator."
     },
     "passwordGeneratorErrorTooLongCut": {

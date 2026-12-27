@@ -260,7 +260,7 @@
         "description": "Error notification shown when current database is not connected during action."
     },
     "passwordGeneratorErrorTooLong": {
-        "message": "Hata: Oluşturulan parola izin verilen boyuttan daha uzun!",
+        "message": "Oluşturulan parola izin verilen boyuttan daha uzun!",
         "description": "A warning text shown in the password generator."
     },
     "passwordGeneratorErrorTooLongCut": {

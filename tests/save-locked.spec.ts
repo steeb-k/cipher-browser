@@ -13,7 +13,7 @@ const source = (file: string) => fs.readFileSync(path.join(ROOT, file), 'utf8');
 
 // The background scripts, talking to a stand-in for Cipher with a safe that can be locked
 const loadBackground = () => {
-    const app = { locked: true, running: true, run: 1, paired: true, unlockRequests: 0, saved: [] as string[],
+    const app = { locked: true, running: true, run: 1, paired: true, unlockRequests: 0, silent: false, saved: [] as string[],
         entries: [] as object[] };
     const stored: Record<string, any> = {};
     const timers: { callback: () => void, delay: number }[] = [];
@@ -83,6 +83,12 @@ const loadBackground = () => {
                     return;
                 }
 
+                // As when the proxy has not noticed that Cipher has quit
+                if (app.silent && request.action === 'generate-password') {
+                    app.running = false;
+                    return;
+                }
+
                 listeners.message(answer(request));
             }),
         };
@@ -105,7 +111,7 @@ const loadBackground = () => {
         },
         browserAction: { showDefault: () => {} },
         navigator: { locks: { request: async (_name: string, callback: any) => callback() } },
-        page: { settings: {}, clearAllLogins: () => {} },
+        page: { settings: {}, clearAllLogins: () => {}, getLoginId: async () => undefined },
         httpAuth: {},
         tabs: { tabList: new Map(), getTabFromId: () => ({}), updateTabValues: () => {} },
         logError: () => {},
@@ -209,6 +215,16 @@ test('Opening a safe that is not paired ends the wait without saving', async () 
     app.paired = false;
     unlock();
     expect(await unlocked).toBe(false);
+});
+
+test('A password request that Cipher never answers ends', async () => {
+    const { keepass, app } = loadBackground();
+    app.locked = false;
+    app.silent = true;
+    await keepass.reconnect();
+    keepass.featuresList = { passwordGenerator: true };
+    expect(await keepass.generatePassword(tab)).toBeUndefined();
+    expect(keepass.isKeePassXCAvailable).toBe(false);
 });
 
 test('A login waiting for the unlock is kept with its tab', async () => {
@@ -344,6 +360,18 @@ const openPage = async (page: Page, options: { submitted?: object, locked?: bool
     });
     await page.goto('http://site.test/');
 
+    // Submitted forms go to the background script itself
+    await page.exposeFunction('background', async (kept: any, args: any[]) => {
+        const { keepass, credentials, stored } = loadBackground();
+        keepass.associated = { value: true, hash: 'abc' };
+        if (kept) {
+            stored['1'] = { ...kept, time: Date.now() };
+        }
+
+        const username = await credentials.submitCredentials(tab, args);
+        return { username: username, kept: stored['1'] ?? null };
+    });
+
     const messages = JSON.parse(source('_locales/en/messages.json'));
     await page.addScriptTag({ content: `
         const messages = ${JSON.stringify(messages)};
@@ -381,6 +409,11 @@ const openPage = async (page: Page, options: { submitted?: object, locked?: bool
             page_get_submitted: () => app.submitted,
             page_set_submitted: ([ submitted, username, password, url, oldCredentials, state ]) =>
                 void (app.submitted = { submitted, username, password, url, oldCredentials, ...state }),
+            page_submit: async args => {
+                const result = await window.background(app.submitted, args);
+                app.submitted = result.kept;
+                return result.username;
+            },
             page_clear_submitted: () => void (app.submitted = null),
             remove_credentials_from_tab_information: () => void (app.submitted = null),
             wait_for_unlock: () => app.locked ? new Promise(resolve => app.waiters.push(resolve)) : true,
@@ -638,7 +671,9 @@ test('A login submitted while locked is offered after the unlock, and not before
 test('A form submitted while locked is kept to be looked up', async ({ page }) => {
     await openPage(page, { locked: true });
     await page.waitForFunction('kpxcForm.savedForms.length > 0');
-    await page.evaluate(`kpxcForm.activateCredentialBanner('carol', [], document.querySelector('#pass'))`);
+    await page.evaluate(`kpxcForm.activateCredentialBanner(
+        kpxcForm.readCredentials('carol', [], document.querySelector('#pass')))`);
+    // Stored, and so looked up only once the safe is open
     expect(await page.evaluate('app.submitted')).toMatchObject({ username: 'carol', password: 'secret', unchecked: true });
     expect(await banners(page)).toBe(0);
 });
@@ -661,4 +696,66 @@ test('A page brought back by the browser drops a login dealt with on another pag
 
     await page.evaluate(`app.submitted = null; ${restore}`);
     await expect.poll(() => page.evaluate('kpxcBanner.created')).toBe(false);
+});
+
+// Submits the form of the page, which stays as after a failed login
+const submitOnPage = async (page: Page, username: string, password: string) => {
+    await page.evaluate(`{
+        const form = document.forms[0];
+        form.onsubmit = () => false;
+        document.querySelector('#user').value = '${username}';
+        document.querySelector('#pass').value = '${password}';
+        const event = { isTrusted: true };
+        kpxcForm.onSubmit.call(form, event);
+        kpxcForm.onSubmitted(event);
+    }`);
+};
+const bannerUser = (page: Page) =>
+    page.evaluate(`kpxcBanner.created && kpxcBanner.shadowSelector('.information-username').textContent`);
+
+test('The banner is for the last attempt on a page that stays', async ({ page }) => {
+    await openPage(page);
+    await page.waitForFunction('kpxcForm.savedForms.length > 0 && kpxc.credentials.length > 0');
+    await submitOnPage(page, 'daev', 'typo');
+    await expect.poll(() => bannerUser(page)).toBe('daev');
+    await submitOnPage(page, 'dave', 'right');
+    await expect.poll(() => bannerUser(page)).toBe('dave');
+    expect(await banners(page)).toBe(1);
+
+    await click(page, '#kpxc-banner-btn-new');
+    await expect.poll(() => sent(page, 'add_credentials')).toEqual([ [ 'dave', 'right', 'http://site.test' ] ]);
+});
+
+test('The banner for a wrong password goes away with the saved one', async ({ page }) => {
+    await openPage(page);
+    await page.waitForFunction('kpxcForm.savedForms.length > 0 && kpxc.credentials.length > 0');
+    await submitOnPage(page, 'alice', 'typo');
+    await expect.poll(() => bannerUser(page)).toBe('alice');
+    await submitOnPage(page, 'alice', 'old');
+    await expect.poll(() => page.evaluate('kpxcBanner.created')).toBe(false);
+    expect(await banners(page)).toBe(0);
+    expect(await page.evaluate('app.submitted')).toBeNull();
+});
+
+test('The username of a first step outlives the saved logins of the next page', async ({ page }) => {
+    await openPage(page, { submitted: { ...held, unchecked: false, password: '', username: 'carol' } });
+    await expect.poll(() => sent(page, 'page_get_redirect_count')).toHaveLength(1);
+    await page.waitForFunction('kpxc.credentials.length > 0');
+    await page.waitForTimeout(200);
+    expect(await page.evaluate('app.submitted')).toMatchObject({ username: 'carol' });
+    expect(await banners(page)).toBe(0);
+});
+
+test('The username taken from the only saved login comes without its group', async ({ page }) => {
+    await openPage(page);
+    await page.evaluate(`kpxc.databaseState = DatabaseState.UNLOCKED;
+        kpxc.rememberCredentials('', 'secret', 'http://site.test', ${JSON.stringify([ entries[0] ])})`);
+    await expect.poll(() => bannerUser(page)).toBe('alice');
+});
+
+test('A login from another site is not offered as an update of the entries here', async ({ page }) => {
+    await openPage(page, { submitted: { ...held, url: 'http://other.test', unchecked: false, isOtherSite: true } });
+    await element(page, '#kpxc-banner-btn-new');
+    expect(await page.evaluate(`kpxcBanner.shadowSelector('#kpxc-banner-btn-update').disabled`)).toBe(true);
+    expect(await page.evaluate('kpxc.credentials.length')).toBe(2);
 });

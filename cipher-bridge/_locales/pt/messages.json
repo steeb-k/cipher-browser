@@ -236,7 +236,7 @@
         "description": "Error notification shown when not connected to KeePassXC"
     },
     "passwordGeneratorErrorTooLong": {
-        "message": "Erro:\nA palavra-passe gerada tem um tamanho superior ao permitido.\nO tamanho foi ajustado.\n\nPor favor memorize a nova palavra-passe!",
+        "message": "A palavra-passe gerada tem um tamanho superior ao permitido.",
         "description": "A warning text shown in the password generator."
     },
     "passwordGeneratorErrorTooLongCut": {

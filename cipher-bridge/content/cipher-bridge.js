@@ -546,7 +546,8 @@ kpxc.prepareCredentials = async function() {
  */
 kpxc.rememberCredentials = async function(usernameValue, passwordValue, urlValue, oldCredentials, useBanner = true,
     state = {}) {
-    const credentials = (oldCredentials !== undefined && oldCredentials.length > 0) ? oldCredentials : kpxc.credentials;
+    // The entries of this page are not to be updated with a login from another site
+    const credentials = oldCredentials?.length > 0 || state.isOtherSite ? oldCredentials : kpxc.credentials;
     if (passwordValue === '') {
         logDebug('Error: Empty password.');
         return undefined;
@@ -588,12 +589,13 @@ kpxc.rememberCredentials = async function(usernameValue, passwordValue, urlValue
 
     // Set usernameValue to the first one in the list, or the selected entry
     if (usernameValue === '') {
-        if (credentialsList.length === 1) {
-            usernameValue = credentialsList[0].login;
-        } else if (credentialsList.length > 1) {
+        // Not from credentialsList, where the group can be part of the name
+        if (credentials.length === 1) {
+            usernameValue = credentials[0].login;
+        } else if (credentials.length > 1) {
             const uuid = await sendMessage('page_get_login_id');
             if (uuid) {
-                const credsFromUuid = credentialsList.find(c => c.uuid === uuid);
+                const credsFromUuid = credentials.find(c => c.uuid === uuid);
                 if (credsFromUuid) {
                     usernameValue = credsFromUuid.login;
                 }
@@ -704,9 +706,10 @@ kpxc.retrieveCredentialsCallback = async function(credentials) {
     const creds = await sendMessage('page_get_submitted');
     // One that is waiting for the unlock is left to initContentScript, and stays until the banner is closed.
     // One that is still to be looked up is left to checkSubmittedCredentials.
-    if (creds?.submitted && !creds.awaitingUnlock && !creds.unchecked) {
+    // One without a password is the first step of a login, and the next one needs its username.
+    if (creds?.submitted && creds.password && !creds.awaitingUnlock && !creds.unchecked) {
         await sendMessage('page_clear_submitted');
-        kpxc.rememberCredentials(creds.username, creds.password, creds.url, creds.oldCredentials);
+        kpxc.rememberCredentials(creds.username, creds.password, creds.url, creds.oldCredentials, true, creds);
     }
 };
 
@@ -947,7 +950,8 @@ const initContentScript = async function() {
         } else if (creds?.submitted) {
             // If username field is not set, wait for credentials in kpxc.retrieveCredentialsCallback.
             // A locked safe gives none, so one waiting for the unlock is shown at once.
-            if (!creds.username && !creds.awaitingUnlock) {
+            // A page without any fields does not ask for them.
+            if (!creds.username && !creds.awaitingUnlock && kpxc.combinations.length > 0) {
                 return;
             }
 
