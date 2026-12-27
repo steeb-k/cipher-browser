@@ -73,20 +73,15 @@ options.initGeneralSettings = async function() {
             e.target.checked = isDefaultPasswordManagerSet;
         }
 
-        const updated = await options.saveSettings();
+        await options.saveSettings();
         if (name === 'autoFillAndSend') {
             browser.runtime.sendMessage({ action: 'init_http_auth' });
         } else if (name === 'defaultGroupAlwaysAsk') {
             $('#defaultGroup').disabled = isChecked;
             $('#defaultGroupButton').disabled = isChecked;
             $('#defaultGroupButtonReset').disabled = isChecked;
-        } else if (name === 'autoReconnect') {
-            const message = updated.autoReconnect ? 'enable_automatic_reconnect' : 'disable_automatic_reconnect';
-            browser.runtime.sendMessage({ action: message });
         } else if (name === 'passkeys') {
             $('#passkeysFallback').disabled = !isChecked;
-        } else if (name === 'useMonochromeToolbarIcon') {
-            browser.runtime.sendMessage({ action: 'update_popup' });
         }
     };
 
@@ -213,50 +208,18 @@ options.initGeneralSettings = async function() {
         });
     });
 
-    // Connection method
-    const connectionMethod = options.settings['connectionMethod'];
-    if (connectionMethod === 'nativemessaging') {
-        $('#tab-general-settings #webSocketPortOption').hide();
-    }
-    $('#tab-general-settings select#connectionMethod').value = connectionMethod;
-    $('#tab-general-settings select#connectionMethod').addEventListener('change', async function(e) {
-        $('#optionsConnectionError').hide();
-        options.settings['connectionMethod'] = e.currentTarget.value;
-        await options.saveSettings();
-
-        if (options.settings['connectionMethod'] === 'nativemessaging') {
-            $('#tab-general-settings #webSocketPortOption').hide();
-        } else {
-            $('#tab-general-settings #webSocketPortOption').show();
-        }
-    });
-    $('#tab-general-settings input#webSocketPort').value = options.settings['webSocketPort'];
-    $('#tab-general-settings input#webSocketPort').addEventListener('change', async function(e) {
-        $('#tab-general-settings #webSocketPortInvalidFeedback').hide();
-        const port = e.target.valueAsNumber;
-        if (!Number.isInteger(port) || port < 0 || port > 65535) {
-            $('#tab-general-settings #webSocketPortInvalidFeedback').show();
-            return;
-        }
-
-        options.settings['webSocketPort'] = port;
-        await options.saveSettings();
-    });
-
+    // Reconnect
     $('#webSocketReconnectButton').addEventListener('click', async function() {
         const result = await browser.runtime.sendMessage({ action: 'reconnect' }).catch(err => {
             console.log(err);
         });
 
-        const connectionMethod = options.settings['connectionMethod'];
         const connectionErrorElement = $('span#optionsConnectionError');
         connectionErrorElement.hide();
 
         if (!result) {
             // Cannot connect to proxy at all
-            connectionErrorElement.textContent = connectionMethod === 'nativemessaging'
-                ? tr('optionsNativeMessagingError')
-                : tr('optionsWebSocketError');
+            connectionErrorElement.textContent = tr('optionsNativeMessagingError');
             connectionErrorElement.show();
         } else if (result?.keePassXCAvailable === false) {
             // Connected to proxy, but KeePassXC is not found
@@ -327,9 +290,6 @@ options.initGeneralSettings = async function() {
                         console.log('Error: Not a KeePassXC-Browser settings file.');
                         return;
                     }
-
-                    // Older exports carry the removed update check option
-                    delete contents['checkUpdateKeePassXC'];
 
                     // Verify the import
                     temporarySettings = contents;
@@ -405,7 +365,6 @@ options.showKeePassXCVersions = async function(response) {
         response.current = 'unknown';
     }
 
-    $('#tab-general-settings .kphVersion span.yourVersion').textContent = response.current;
     $('#tab-about span.versionKPH').textContent = response.current;
     $('#tab-about span.kpxcVersion').textContent = response.current;
 
@@ -427,10 +386,6 @@ options.showKeePassXCVersions = async function(response) {
 
     if (!featureList?.passkeysDefaultGroup) {
         $('#tab-general-settings #passkeysDefaultGroup').hide();
-    }
-
-    if (!featureList?.webSocket) {
-        $('#tab-general-settings #connectionMethodOptions').hide();
     }
 };
 

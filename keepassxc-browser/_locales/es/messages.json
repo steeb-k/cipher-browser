@@ -87,10 +87,6 @@
         "message": "Rellenar atributo",
         "description": "Context menu parent item for filling a custom attribute."
     },
-    "contextMenuRequestGlobalAutoType": {
-        "message": "Solicitar autoescritura global",
-        "description": "Global Auto-Type shortcut text."
-    },
     "multipleCredentialsDetected": {
         "message": "Autenticación HTTP con múltiples credenciales detectadas. Pulse en el icono de la extensión de elegir la correcta.",
         "description": "Notification when HTTP Authentication has multiple credentials detected."
@@ -486,14 +482,6 @@
         "message": "KeePassXC-Browser ha encontrado un error:",
         "description": "A text shown above error message in the popup."
     },
-    "popupUpdateAvailable": {
-        "message": "Está utilizando una versión antigua de KeePassXC.",
-        "description": "Popup warning message about old version of KeePassXC."
-    },
-    "popupDownloadNewVersion": {
-        "message": "Descargue la última versión de keepassxc.org",
-        "description": "Popup warning message link when KeePassXC version is not up-to-date."
-    },
     "popupGettingStartedText": {
         "message": "¿Eres un usuario nuevo? Consulte nuestra guía de inicio.",
         "description": "Popup information message about Getting Started Guide."
@@ -730,10 +718,6 @@
         "message": "Volver a conectarse",
         "description": "Reconnect button text."
     },
-    "optionsWebSocketError": {
-        "message": "No se puede conectar al puerto WebSocket.",
-        "description": "Cannot connect to WebSocket port text."
-    },
     "optionsNativeMessagingError": {
         "message": "No se puede conectar a keepassxc-proxy mediante mensajería nativa.",
         "description": "Cannot connect to keepassxc-proxy using native messaging text."
@@ -753,10 +737,6 @@
     "optionsButtonEdit": {
         "message": "Editar",
         "description": "Edit button text."
-    },
-    "optionsButtonUpdate": {
-        "message": "Buscar actualizaciones",
-        "description": "Check for updates button text."
     },
     "optionsButtonRemoveNow": {
         "message": "Sí, eliminar ahora",
@@ -826,14 +806,6 @@
         "message": "Obtener credenciales automáticamente",
         "description": "Automatically retrieve credentials checkbox text."
     },
-    "optionsCheckboxAutomaticReconnect": {
-        "message": "Reconectar a KeePassXC automáticamente",
-        "description": "Auto-reconnect checkbox text."
-    },
-    "optionsAutomaticReconnectWarning": {
-        "message": "¡Advertencia! Esta característica es experimental. Utilícelo bajo su propio riesgo.",
-        "description": "Auto-reconnect warning message."
-    },
     "optionsCheckboxAutoFillSingleEntry": {
         "message": "Rellenar apuntes de credenciales únicas automáticamente",
         "description": "Automatically fill-in single credential entry checkbox text."
@@ -865,10 +837,6 @@
     "optionsCheckboxShowNotifications": {
         "message": "Mostrar notificaciones",
         "description": "Show notifications checkbox text."
-    },
-    "optionsCheckboxUseMonochromeToolbarIcon": {
-        "message": "Usar iconos monocromo en barra de herramientas",
-        "description": "Use monochrome toolbar icon checkbox text."
     },
     "optionsCheckboxUseCompactMode": {
         "message": "Usar modo compacto.",
@@ -902,22 +870,6 @@
         "message": "Permitir rellenar credenciales de autenticación básica HTTP",
         "description": "Allow filling HTTP Basic Auth credentials checkbox text."
     },
-    "optionsConnectionMethod": {
-        "message": "Método de conexión",
-        "description": "Connection method selection text."
-    },
-    "optionsConnectionMethodHelpText": {
-        "message": "Si la mensajería nativa está bloqueada en su navegador, puede cambiar a una conexión WebSocket directa. Para que funcione, debe habilitar esta función desde KeePassXC. Es necesario reiniciar el navegador.",
-        "description": "Connection method help text."
-    },
-    "optionsConnectionMethodNativeMessaging": {
-        "message": "Comunicación nativa",
-        "description": "Native messaging option for Connection method."
-    },
-    "optionsConnectionMethodWebSocket": {
-        "message": "WebSocket",
-        "description": "WebSocket option for Connection method."
-    },
     "optionsDebugLogging": {
         "message": "Trazas de depuración",
         "description": "Debug logging checkbox text."
@@ -925,26 +877,6 @@
     "optionsDebugLoggingHelpText": {
         "message": "Habilitar trazas de depuración. Serán visibles mensajes adicionales de consola en scripts de fondo y contenido.",
         "description": "Debug logging help text."
-    },
-    "optionsRadioText": {
-        "message": "Comprobar si hay actualizaciones de KeePassXC:",
-        "description": "Text above radio buttons in the settings page."
-    },
-    "optionsRadioThreeDays": {
-        "message": "cada tres días",
-        "description": "Radio button text."
-    },
-    "optionsRadioWeek": {
-        "message": "cada semana",
-        "description": "Radio button text."
-    },
-    "optionsRadioMonth": {
-        "message": "cada mes",
-        "description": "Radio button text."
-    },
-    "optionsRadioNever": {
-        "message": "nunca",
-        "description": "Radio button text."
     },
     "optionsThemeSelectionHeader": {
         "message": "Color del tema",
@@ -1018,10 +950,6 @@
         "message": "KeePassXC-Browser recuperará inmediatamente las credenciales cuando se active una pestaña.",
         "description": "Auto-Retrive Credentials option help text."
     },
-    "optionsAutomaticReconnectHelpText": {
-        "message": "Reconecta automáticamente a KeePassXC cuando es detectada",
-        "description": "Auto-reconnect option help text."
-    },
     "optionsAutoFillSingleEntryHelpText": {
         "message": "Permitir que KeePassXC-Browser complete las credenciales automáticamente si recibe solo una entrada.",
         "description": "Auto-Fill Single Entry option help text."
@@ -1049,10 +977,6 @@
     "optionsShowNotificationsHelpText": {
         "message": "Mostrar notificaciones de errores y cuándo es necesaria la interacción del usuario.",
         "description": "Show notifications option help text."
-    },
-    "optionsUseMonochromeToolbarIconHelpText": {
-        "message": "Usar iconos monocromo con insignias en color en la barra de herramientas que se adapte al tema claro/oscuro.",
-        "description": "Use monochrome toolbar icon option help text."
     },
     "optionsUseCompactModeHelpText": {
         "message": "Mostrar la lista de selección de credenciales de forma compacta.",
@@ -1090,14 +1014,6 @@
         "message": "Las credenciales son purgadas de las pestañas en segundo plano después del tiempo de espera y los permisos para esas páginas se solicitarán de nuevo.",
         "description": "Clear credentials timeout help text."
     },
-    "optionsWebSocketPort": {
-        "message": "Puerto WebSocket (por defecto: 7580)",
-        "description": "WebSocket port"
-    },
-    "optionsIncorrectWebSocketPort": {
-        "message": "Puerto de WebSocket incorrecto.",
-        "description": "Incorrect WebSocket port text."
-    },
     "optionsVersionInfoText": {
         "message": "KeePassXC-Browser necesita KeePassXC para recuperar credenciales.",
         "description": "Settings page version info text."
@@ -1105,14 +1021,6 @@
     "optionsVersionDownload": {
         "message": "Puede descargar la última versión estable desde $1",
         "description": "Settings page download link."
-    },
-    "optionsVersionRunning": {
-        "message": "Está ejecutando la versión KeePassXC: $1",
-        "description": "Settings page info text of user's KeePassXC version."
-    },
-    "optionsLatestVersion": {
-        "message": "Última versión disponible de KeePassXC: $1",
-        "description": "Settings page info text about the latest KeePassXC version."
     },
     "optionsKeePassXCVersionRequired": {
         "message": "Requiere la versión de KeePassXC:  $1",
@@ -1445,10 +1353,6 @@
     "optionsSavingCredentialsTitle": {
         "message": "Guardando credenciales",
         "description": "Saving credentials title in settings page"
-    },
-    "optionsUpdatesTitle": {
-        "message": "Actualizaciones",
-        "description": "Updates title in settings page"
     },
     "optionsAdvancedSettingsTitle": {
         "message": "Configuración avanzada",

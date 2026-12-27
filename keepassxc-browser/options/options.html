@@ -147,15 +147,6 @@
                     </div>
                   </div>
 
-                  <!-- Use monochrome toolbar icons -->
-                  <div class="form-group pb-1">
-                    <div class="form-check form-switch">
-                      <input class="form-check-input" type="checkbox" name="useMonochromeToolbarIcon" id="useMonochromeToolbarIconCheckBox" value="true">
-                      <label class="form-check-label" for="useMonochromeToolbarIconCheckBox" data-i18n="optionsCheckboxUseMonochromeToolbarIcon"></label>
-                      <div class="form-text" data-i18n="optionsUseMonochromeToolbarIconHelpText"></div>
-                    </div>
-                  </div>
-
                   <!-- Use compact mode -->
                   <div class="form-group pb-1">
                     <div class="form-check form-switch">
@@ -433,26 +424,6 @@
                 </div>
               </div>
 
-              <!-- Updates -->
-              <div class="card my-4 shadow">
-                <div class="card-header h6 rounded-0">
-                  <i class="fa fa-clock-o" aria-hidden="true"></i>
-                  <span data-i18n="optionsUpdatesTitle"></span>
-                </div>
-                <div class="card-body">
-                  <div class="help-block kphVersion">
-                    <p>
-                      <span data-i18n="optionsVersionInfoText"></span>
-                      <br>
-                      <span data-i18n="optionsVersionDownload" data-i18n-placeholder="<a target='_blank' href='https://github.com/steeb-k/cipher'>https://github.com/steeb-k/cipher</a>"></span>
-                    </p>
-                    <p>
-                      <span data-i18n="optionsVersionRunning" data-i18n-placeholder="<span class='yourVersion'></span>"></span>
-                    </p>
-                  </div>
-                </div>
-              </div>
-
               <!-- Advanced settings -->
               <div class="card my-4 shadow">
                 <div class="card-header h6 rounded-0">
@@ -479,19 +450,6 @@
                       <div class="alert alert-info mt-3 col-lg-9" role="alert" id="versionRequiredAlert">
                         <i class="fa fa-exclamation-circle" aria-hidden="true"></i>
                         <span data-i18n="optionsKeePassXCVersionRequired" data-i18n-placeholder="2.6.0"></span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Automatic reconnect -->
-                  <div class="form-group pb-1" hidden>
-                    <div class="form-check form-switch">
-                      <input class="form-check-input" type="checkbox" name="autoReconnect" id="autoReconnect" value="true">
-                      <label class="form-check-label" for="autoReconnect" data-i18n="optionsCheckboxAutomaticReconnect"></label>
-                      <div class="form-text" data-i18n="optionsAutomaticReconnectHelpText"></div>
-                      <div class="alert alert-warning mt-3 col-lg-9" role="alert">
-                        <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
-                        <span data-i18n="optionsAutomaticReconnectWarning"></span>
                       </div>
                     </div>
                   </div>
@@ -526,38 +484,13 @@
                     <div class="form-text" data-i18n="optionsClearCredentialsTimeoutHelpText"></div>
                   </div>
 
-                  <div id="connectionMethodOptions">
-                    <!-- Connection method -->
-                    <div class="form-group pb-1 py-2">
-                      <label for="connectionMethod" class="form-label" data-i18n="optionsConnectionMethod"></label>
-                      <div class="d-flex">
-                        <div class="w-25">
-                          <select class="form-select form-select-sm" id="connectionMethod" data-i18n="[title]optionsConnectionMethodSelection">
-                            <option value="nativemessaging" data-i18n="optionsConnectionMethodNativeMessaging"></option>
-                            <option value="websocket" data-i18n="optionsConnectionMethodWebSocket"></option>
-                          </select>
-                        </div>
-                        <div class="px-2">
-                          <button class="btn btn-sm btn-primary" type="button" id="webSocketReconnectButton" data-i18n="[title]optionsButtonReconnect">
-                            <i class="fa fa-repeat" aria-hidden="true"></i>
-                            <span data-i18n="optionsButtonReconnect"></span>
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="">
-                      <span id="optionsConnectionError" class="invalid-feedback"></span>
-                    </div>
-
-                     <!-- WebSocket port -->
-                    <div class="form-group mt-2 pb-1" id="webSocketPortOption">
-                      <label for="webSocketPort" data-i18n="optionsWebSocketPort"></label>
-                      <div class="input-group w-25 mt-2 pe-2">
-                        <input class="form-control form-control-sm" type="number" id="webSocketPort" min="1" max="65535" required>
-                      </div>
-                      <div id="webSocketPortInvalidFeedback" class="invalid-feedback" data-i18n="optionsIncorrectWebSocketPort"></div>
-                      <span class="form-text text-muted" data-i18n="optionsConnectionMethodHelpText"></span>
-                    </div>
+                  <!-- Reconnect -->
+                  <div class="form-group mt-2 pb-1">
+                    <button class="btn btn-sm btn-primary" type="button" id="webSocketReconnectButton" data-i18n="[title]optionsButtonReconnect">
+                      <i class="fa fa-repeat" aria-hidden="true"></i>
+                      <span data-i18n="optionsButtonReconnect"></span>
+                    </button>
+                    <span id="optionsConnectionError" class="invalid-feedback"></span>
                   </div>
 
                   <!-- Debug logging -->
@@ -938,6 +871,11 @@
                     <span data-i18n="optionsAboutExtensionVersion" data-i18n-placeholder="<span class='versionCIP'></span>"></span>
                     <br>
                     <span data-i18n="optionsAboutKeePassXCVersion" data-i18n-placeholder="<span class='versionKPH'></span>"></span>
+                  </p>
+                  <p>
+                    <span data-i18n="optionsVersionInfoText"></span>
+                    <br>
+                    <span data-i18n="optionsVersionDownload" data-i18n-placeholder="<a target='_blank' href='https://github.com/steeb-k/cipher'>https://github.com/steeb-k/cipher</a>"></span>
                   </p>
                   <hr class="mt-0">
                   <p>

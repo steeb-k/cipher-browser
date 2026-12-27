@@ -1,7 +1,7 @@
 {
     "manifest_version": 2,
     "name": "Cipher Bridge",
-    "version": "0.9.6",
+    "version": "0.9.7",
     "description": "__MSG_extensionDescription__",
     "browser_specific_settings": {
         "gecko": {
@@ -149,9 +149,6 @@
         "retrieve_credentials_forced": {
             "description": "__MSG_credentialsRetrieveButton__"
         },
-        "request_autotype": {
-            "description": "__MSG_contextMenuRequestGlobalAutoType__"
-        },
         "reopen_database": {
             "description": "__MSG_popupReopenButton__"
         },
@@ -186,7 +183,6 @@
         "activeTab",
         "clipboardWrite",
         "contextMenus",
-        "cookies",
         "nativeMessaging",
         "notifications",
         "storage",

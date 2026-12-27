@@ -8,8 +8,7 @@ keepass.featuresList = {
     passwordGenerator: false,
     passkeys: false,
     passkeysDefaultGroup: false,
-    requiredKeePassXCVersionFound: false,
-    webSocket: false
+    requiredKeePassXCVersionFound: false
 };
 keepass.cacheTimeout = 30 * 1000; // Milliseconds
 keepass.clientID = '';
@@ -22,12 +21,16 @@ keepass.isEncryptionKeyUnrecognized = false;
 keepass.isKeePassXCAvailable = false;
 keepass.keyPair = { publicKey: null, secretKey: null };
 keepass.previousDatabaseHash = '';
-keepass.reconnectLoop = null;
+keepass.pendingKeyExchange = null;
+keepass.reconnectDelay = 0;
+keepass.reconnectNotBefore = 0;
 keepass.requiredKeePassXC = '2.6.0';
 keepass.serverPublicKey = '';
 
 const DEFAULT_FETCH_TIMEOUT = 5000; // ms
 const MAX_RELATED_ORIGIN_LABELS = 300;
+const RECONNECT_FIRST_DELAY = 1000; // ms
+const RECONNECT_MAX_DELAY = 30 * 1000; // ms
 
 const kpActions = {
     SET_LOGIN: 'set-login',
@@ -43,7 +46,6 @@ const kpActions = {
     GET_DATABASE_GROUPS: 'get-database-groups',
     CREATE_NEW_GROUP: 'create-new-group',
     GET_TOTP: 'get-totp',
-    REQUEST_AUTOTYPE: 'request-autotype',
     PASSKEYS_REGISTER: 'passkeys-register',
     PASSKEYS_GET: 'passkeys-get',
     // Cipher's own, not part of the protocol upstream: an unsolicited signal
@@ -73,6 +75,7 @@ keepass.updateCredentials = async function(tab, args = []) {
             return CreationError.REFERENCES;
         }
 
+        await keepass.autoReconnect(tab, true);
         const taResponse = await keepass.testAssociation(tab);
         if (!taResponse) {
             browserAction.showDefault(tab);
@@ -181,7 +184,7 @@ keepass.retrieveCredentials = async function(tab, args = []) {
 };
 
 keepass.generatePassword = async function(tab) {
-    if (!keepass.isConnected) {
+    if (!keepass.isConnected && !await keepass.autoReconnect(tab, true)) {
         return undefined;
     }
 
@@ -279,6 +282,21 @@ keepass.associate = async function(tab) {
 };
 
 keepass.testAssociation = async function(tab, args = []) {
+    // Cipher may have been started or restarted since the last request
+    await keepass.autoReconnect(tab);
+    const port = keepassClient.nativePort;
+    if (await keepass.checkAssociation(tab, args)) {
+        return true;
+    }
+
+    // A connection that Cipher has closed is only noticed when something is sent down it. Another request
+    // may have replaced it already.
+    const reconnected = await keepass.autoReconnect(tab);
+    const replaced = port && keepassClient.nativePort && port !== keepassClient.nativePort;
+    return reconnected || replaced ? keepass.checkAssociation(tab, args) : false;
+};
+
+keepass.checkAssociation = async function(tab, args = []) {
     keepass.clearErrorMessage(tab);
 
     try {
@@ -339,6 +357,11 @@ keepass.testAssociation = async function(tab, args = []) {
 };
 
 keepass.getDatabaseHash = async function(tab, args = []) {
+    // Wait while the keys are being replaced. No await without need: an exchange could begin during it.
+    while (keepass.pendingKeyExchange) {
+        await keepass.pendingKeyExchange;
+    }
+
     if (!keepass.isConnected) {
         keepass.handleError(tab, kpErrors.TIMEOUT_OR_NOT_CONNECTED);
         return '';
@@ -372,7 +395,14 @@ keepass.getDatabaseHash = async function(tab, args = []) {
             keepass.clientID,
             triggerUnlock,
         );
+        const port = keepassClient.nativePort;
         const response = await keepassClient.sendNativeMessage(request, enableTimeout);
+
+        // A failure on a connection that has been replaced says nothing about the new one
+        if (port && keepassClient.nativePort && port !== keepassClient.nativePort) {
+            return '';
+        }
+
         if (response.message && response.nonce) {
             const res = keepassClient.decrypt(response.message, response.nonce);
             if (!res) {
@@ -459,7 +489,8 @@ keepass.changePublicKeys = async function(tab, enableTimeout = false, connection
 
         if (!keepassClient.verifyKeyResponse(response, key, incrementedNonce)) {
             if (tab && tabs.getTabFromId(tab.id)) {
-                keepass.handleError(tab, kpErrors.KEY_CHANGE_FAILED);
+                const notConnected = response.errorCode === kpErrors.TIMEOUT_OR_NOT_CONNECTED;
+                keepass.handleError(tab, notConnected ? kpErrors.TIMEOUT_OR_NOT_CONNECTED : kpErrors.KEY_CHANGE_FAILED);
             }
 
             keepass.updateDatabaseHashToContent();
@@ -517,6 +548,7 @@ keepass.lockDatabase = async function(tab) {
 
 keepass.getDatabaseGroups = async function(tab) {
     try {
+        await keepass.autoReconnect(tab, true);
         const taResponse = await keepass.testAssociation(tab, [ false ]);
         if (!taResponse) {
             browserAction.showDefault(tab);
@@ -557,6 +589,7 @@ keepass.getDatabaseGroups = async function(tab) {
 keepass.createNewGroup = async function(tab, args = []) {
     try {
         const [ groupName ] = args;
+        await keepass.autoReconnect(tab, true);
         const taResponse = await keepass.testAssociation(tab, [ false ]);
         if (!taResponse) {
             browserAction.showDefault(tab);
@@ -599,6 +632,7 @@ keepass.getTotp = async function(tab, args = []) {
         return oldTotp;
     }
 
+    await keepass.autoReconnect(tab, true);
     const taResponse = await keepass.testAssociation(tab, [ false ]);
     if (!taResponse || !keepass.isConnected) {
         return;
@@ -622,30 +656,6 @@ keepass.getTotp = async function(tab, args = []) {
         return;
     } catch (err) {
         logError(`getTotp failed: ${err}`);
-    }
-};
-
-keepass.requestAutotype = async function(tab, args = []) {
-    if (!keepass.isConnected) {
-        keepass.handleError(tab, kpErrors.TIMEOUT_OR_NOT_CONNECTED);
-        return false;
-    }
-
-    const kpAction = kpActions.REQUEST_AUTOTYPE;
-    const nonce = keepassClient.getNonce();
-    const search = await page.getBaseDomainFromUrl(args[0]);
-
-    const messageData = {
-        action: kpAction,
-        search: search
-    };
-
-    try {
-        const response = await keepassClient.sendMessage(kpAction, tab, messageData, nonce);
-        return response;
-    } catch (err) {
-        logError(`requestAutotype failed: ${err}`);
-        return false;
     }
 };
 
@@ -837,39 +847,9 @@ keepass.getCryptoKeys = function() {
 // Connection
 //--------------------------------------------------------------------------
 
-keepass.enableAutomaticReconnect = async function() {
-    // Disable for Windows if KeePassXC is older than 2.3.4
-    if (!page.settings.autoReconnect) {
-        return;
-    }
-    if (keepass.reconnectLoop === null) {
-        keepass.reconnectLoop = setInterval(async () => {
-            if (!keepass.isKeePassXCAvailable) {
-                keepass.reconnect();
-            }
-        }, 1000);
-    }
-};
-
-keepass.disableAutomaticReconnect = function() {
-    clearInterval(keepass.reconnectLoop);
-    keepass.reconnectLoop = null;
-};
-
 keepass.reconnect = async function(tab = null, connectionTimeout = 1500) {
-    if (page?.settings?.connectionMethod === ConnectionMethod.WEBSOCKET) {
-        await keepassClient.connectToWebSocket();
-    } else {
-        keepassClient.connectToNative();
-    }
-
-    keepass.generateNewKeyPair();
-    const keyChangeResult = await keepass
-        .changePublicKeys(tab, !!connectionTimeout, connectionTimeout)
-        .catch(() => false);
-
     // Change public keys timeout
-    if (!keyChangeResult) {
+    if (!await keepass.connect(tab, connectionTimeout)) {
         return false;
     }
 
@@ -878,10 +858,67 @@ keepass.reconnect = async function(tab = null, connectionTimeout = 1500) {
         keepass.clearErrorMessage(tab);
     }
 
-    await keepass.testAssociation();
+    await keepass.checkAssociation();
     await keepass.isConfigured();
     keepass.updateDatabaseHashToContent();
     return true;
+};
+
+// Opens a new native messaging port and exchanges keys. Callers that arrive meanwhile share the attempt.
+keepass.connect = function(tab, connectionTimeout) {
+    keepass.pendingKeyExchange ??= (async () => {
+        keepassClient.connectToNative();
+        keepass.generateNewKeyPair();
+        const connected = await keepass
+            .changePublicKeys(tab, !!connectionTimeout, connectionTimeout)
+            .catch(() => false);
+
+        // A port without a key exchange is of no use, and would keep the next attempt from being made
+        if (!connected && keepassClient.nativePort) {
+            keepassClient.nativePort.disconnect();
+            onDisconnected();
+        }
+
+        // Back off while Cipher does not answer
+        keepass.reconnectDelay = connected ? 0
+            : Math.min(keepass.reconnectDelay * 2 || RECONNECT_FIRST_DELAY, RECONNECT_MAX_DELAY);
+        keepass.reconnectNotBefore = Date.now() + keepass.reconnectDelay;
+        return connected;
+    })().finally(() => {
+        keepass.pendingKeyExchange = null;
+    });
+
+    return keepass.pendingKeyExchange;
+};
+
+// Connects again when something needs Cipher and the connection is gone. Nothing polls. Attempts made on the
+// user's behalf are not held back by the delay. Returns true if a connection was made for this call.
+keepass.autoReconnect = async function(tab, userAction = false) {
+    if (keepass.pendingKeyExchange) {
+        return keepass.pendingKeyExchange;
+    }
+
+    // Do not drop a port that still has a request waiting on it, such as a pairing
+    if (keepass.isConnected || keepass.isAssociating || messageBuffer.buffer.length > 0) {
+        return false;
+    }
+
+    if (!userAction && Date.now() < keepass.reconnectNotBefore) {
+        return false;
+    }
+
+    return keepass.reconnect(tab);
+};
+
+// Tells if Cipher is there. A connection that it has closed is only noticed when something is sent down it.
+keepass.checkConnection = async function(tab) {
+    // Nothing is answered while the user is being asked about a pairing
+    if (keepass.isConnected && !keepass.isAssociating) {
+        await keepass.getDatabaseHash(tab);
+    }
+
+    await keepass.autoReconnect(tab, true);
+    return keepass.isKeePassXCAvailable;
 };
 
 //--------------------------------------------------------------------------
@@ -1066,8 +1103,7 @@ keepass.updateFeaturesList = function (currentVersion) {
         passwordGenerator: versionResults['2.7.0'],
         passkeys: versionResults['2.7.7'],
         passkeysDefaultGroup: versionResults['2.7.10'],
-        requiredKeePassXCVersionFound: versionResults[keepass.requiredKeePassXC],
-        webSocket: false // TODO: Enable when released in KeePassXC
+        requiredKeePassXCVersionFound: versionResults[keepass.requiredKeePassXC]
     };
 };
 

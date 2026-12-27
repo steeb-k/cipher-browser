@@ -87,10 +87,6 @@
         "message": "מילוי תכונה…",
         "description": "Context menu parent item for filling a custom attribute."
     },
-    "contextMenuRequestGlobalAutoType": {
-        "message": "בקשת הקלדה־אוטומטית כללית",
-        "description": "Global Auto-Type shortcut text."
-    },
     "multipleCredentialsDetected": {
         "message": "זוהה אימות HTTP עם נתוני־אמנה מרובים. נא להקיש על סמל ההרחבה כדי לבחור את הסמל הנכון.",
         "description": "Notification when HTTP Authentication has multiple credentials detected."
@@ -486,14 +482,6 @@
         "message": "דפדפן־KeePassXC נתקל בשגיאה:",
         "description": "A text shown above error message in the popup."
     },
-    "popupUpdateAvailable": {
-        "message": "זוהי גרסה ישנה של KeePassXC.",
-        "description": "Popup warning message about old version of KeePassXC."
-    },
-    "popupDownloadNewVersion": {
-        "message": "נא הוריד את הגרסה העדכנית ביותר מ־keepassxc.org",
-        "description": "Popup warning message link when KeePassXC version is not up-to-date."
-    },
     "popupGettingStartedText": {
         "message": "משתמשים בתכנה לראשונה? נא בדקו את מדריך 'מתחילים' שלנו.",
         "description": "Popup information message about Getting Started Guide."
@@ -730,10 +718,6 @@
         "message": "חיבור מחדש",
         "description": "Reconnect button text."
     },
-    "optionsWebSocketError": {
-        "message": "לא ניתן להתחבר ליציאת WebSocket.",
-        "description": "Cannot connect to WebSocket port text."
-    },
     "optionsNativeMessagingError": {
         "message": "לא ניתן להתחבר ל־keepassxc-proxy באמצעות העברת הודעות מקומית (Native messaging).",
         "description": "Cannot connect to keepassxc-proxy using native messaging text."
@@ -753,10 +737,6 @@
     "optionsButtonEdit": {
         "message": "עריכה",
         "description": "Edit button text."
-    },
-    "optionsButtonUpdate": {
-        "message": "בדיקת זמינות עדכונים",
-        "description": "Check for updates button text."
     },
     "optionsButtonRemoveNow": {
         "message": "כן, להסיר כעת",
@@ -826,14 +806,6 @@
         "message": "אחזור אוטומטי של נתוני־אמנה",
         "description": "Automatically retrieve credentials checkbox text."
     },
-    "optionsCheckboxAutomaticReconnect": {
-        "message": "התחברות מחדש ל־KeePassXC באופן אוטומטי",
-        "description": "Auto-reconnect checkbox text."
-    },
-    "optionsAutomaticReconnectWarning": {
-        "message": "אזהרה! זוהי תכונה ניסיונית. נא להשתמש על אחריותכם בלבד.",
-        "description": "Auto-reconnect warning message."
-    },
     "optionsCheckboxAutoFillSingleEntry": {
         "message": "מילוי אוטומטי של רשומת נתוני־אמנה יחידה",
         "description": "Automatically fill-in single credential entry checkbox text."
@@ -865,10 +837,6 @@
     "optionsCheckboxShowNotifications": {
         "message": "הצגת הודעות",
         "description": "Show notifications checkbox text."
-    },
-    "optionsCheckboxUseMonochromeToolbarIcon": {
-        "message": "להשתמש בסמל סרגל כלים מונוכרום",
-        "description": "Use monochrome toolbar icon checkbox text."
     },
     "optionsCheckboxUseCompactMode": {
         "message": "להשתמש במצב קומפקטי",
@@ -902,22 +870,6 @@
         "message": "אפשור מילוי נתוני־אמנה עבור אימות בסיסי של HTTP (HTTP Basic Auth)",
         "description": "Allow filling HTTP Basic Auth credentials checkbox text."
     },
-    "optionsConnectionMethod": {
-        "message": "שיטת חיבור",
-        "description": "Connection method selection text."
-    },
-    "optionsConnectionMethodHelpText": {
-        "message": "אם העברת הודעות מקומית (Native messaging) חסומה בדפדפן שלך, ניתן לעבור לחיבור WebSocket ישיר. יש להפעיל תכונה זו גם בצד של KeePassXC כדי שתפעל. נדרשת הפעלה מחדש של הדפדפן.",
-        "description": "Connection method help text."
-    },
-    "optionsConnectionMethodNativeMessaging": {
-        "message": "העברת הודעות מקומית (Native messaging)",
-        "description": "Native messaging option for Connection method."
-    },
-    "optionsConnectionMethodWebSocket": {
-        "message": "WebSocket",
-        "description": "WebSocket option for Connection method."
-    },
     "optionsDebugLogging": {
         "message": "יומן ניפוי־תקלים",
         "description": "Debug logging checkbox text."
@@ -925,26 +877,6 @@
     "optionsDebugLoggingHelpText": {
         "message": "איפשור רישום ביומן ניפוי־תקלים. הודעות עמדת בקרה נוספות תהינה גלויות הן בתהליכי רקע והן בתסריטי הקשר.",
         "description": "Debug logging help text."
-    },
-    "optionsRadioText": {
-        "message": "בדיקת זמינות עדכוני KeePassXC:",
-        "description": "Text above radio buttons in the settings page."
-    },
-    "optionsRadioThreeDays": {
-        "message": "כל שלושה ימים",
-        "description": "Radio button text."
-    },
-    "optionsRadioWeek": {
-        "message": "כל שבוע",
-        "description": "Radio button text."
-    },
-    "optionsRadioMonth": {
-        "message": "כל חודש",
-        "description": "Radio button text."
-    },
-    "optionsRadioNever": {
-        "message": "אף פעם",
-        "description": "Radio button text."
     },
     "optionsThemeSelectionHeader": {
         "message": "ערכת נושא 'צבע'",
@@ -1018,10 +950,6 @@
         "message": "דפדפן־KeePassXC יאחזר נתוני־אמנה מיד כאשר כרטיסייה תשופעל.",
         "description": "Auto-Retrive Credentials option help text."
     },
-    "optionsAutomaticReconnectHelpText": {
-        "message": "התחברות מחדשת אוטומטית ל־KeePassXC עם זיהויו.",
-        "description": "Auto-reconnect option help text."
-    },
     "optionsAutoFillSingleEntryHelpText": {
         "message": "לאפשר לדפדפן־KeePassXC למלא נתוני־אמנה באופן אוטומטי בקבלת רק ערך יחיד.",
         "description": "Auto-Fill Single Entry option help text."
@@ -1049,10 +977,6 @@
     "optionsShowNotificationsHelpText": {
         "message": "הצגת הודעות שגיאה ואם נדרשת התערבות משתמש.",
         "description": "Show notifications option help text."
-    },
-    "optionsUseMonochromeToolbarIconHelpText": {
-        "message": "שימוש בסמל מונוכרום עם תגים צבעוניים בסרגל הכלים, המסתגל לערכת הנושא הבהירה/כהה של הדפדפן.",
-        "description": "Use monochrome toolbar icon option help text."
     },
     "optionsUseCompactModeHelpText": {
         "message": "שימוש בגרסה קומפקטית של הרשימה הנפתחת לבחירת נתוני־אמנה.",
@@ -1090,14 +1014,6 @@
         "message": "נתוני־האמנה מנוקים מלשוניות רקע לאחר פסק־הזמן הקצוב והרשאות לעמודים אלה יתבקשו שוב.",
         "description": "Clear credentials timeout help text."
     },
-    "optionsWebSocketPort": {
-        "message": "יציאת WebSocket (ברירת מחדל: 7580)",
-        "description": "WebSocket port"
-    },
-    "optionsIncorrectWebSocketPort": {
-        "message": "יציאת WebSocket שגויה.",
-        "description": "Incorrect WebSocket port text."
-    },
     "optionsVersionInfoText": {
         "message": "דפדפן־KeePassXC צריך את KeePassXC כדי לאחזר נתוני־אמנה.",
         "description": "Settings page version info text."
@@ -1105,14 +1021,6 @@
     "optionsVersionDownload": {
         "message": "ניתן להוריד את הגרסה היציבה העדכנית ביותר מ־$1",
         "description": "Settings page download link."
-    },
-    "optionsVersionRunning": {
-        "message": "גרסת KeePassXC מותקנת: $1",
-        "description": "Settings page info text of user's KeePassXC version."
-    },
-    "optionsLatestVersion": {
-        "message": "הגרסת KeePassXC האחרונה הזמינה: $1",
-        "description": "Settings page info text about the latest KeePassXC version."
     },
     "optionsKeePassXCVersionRequired": {
         "message": "נדרשת גרסת KeePassXC: $1",
@@ -1445,10 +1353,6 @@
     "optionsSavingCredentialsTitle": {
         "message": "שמירת נתוני־אמנה",
         "description": "Saving credentials title in settings page"
-    },
-    "optionsUpdatesTitle": {
-        "message": "עדכונים",
-        "description": "Updates title in settings page"
     },
     "optionsAdvancedSettingsTitle": {
         "message": "הגדרות מתקדמות",

@@ -10,8 +10,7 @@ const contextMenuItems = [
     // has focus -- on a plain text field that is silently wrong, and with
     // nothing fillable focused it did nothing at all and looked broken.
     { title: tr('contextMenuGeneratePassword'), action: 'show_password_generator', contexts: [ 'password' ] },
-    { title: tr('contextMenuSaveCredentials'), action: 'save_credentials' },
-    { title: tr('contextMenuRequestGlobalAutoType'), action: 'request_autotype' }
+    { title: tr('contextMenuSaveCredentials'), action: 'save_credentials' }
 ];
 
 const initListeners = async function() {
@@ -33,9 +32,6 @@ const initListeners = async function() {
 
         await credentials.clearRedirectCount(details.tabId);
     });
-
-    // Main event listener
-    browser.runtime.onMessage.addListener(kpxcEvent.onMessage);
 
     // Listen for keyboard shortcuts specified by user
     browser.commands.onCommand.addListener(async (command) => {
@@ -128,21 +124,36 @@ const initContextMenuItems = async function() {
     }
 };
 
+// Resolved when the settings and tabs are known, and connecting has begun
+let setReady;
+const ready = new Promise(resolve => setReady = resolve);
+
+// Main event listener. It has to be there from the start: a message sent earlier, such as the one from a popup
+// that has just started the service worker, would never be answered.
+browser.runtime.onMessage.addListener(async (request, sender) => {
+    await ready;
+    return kpxcEvent.onMessage(request, sender);
+});
+
 (async () => {
     try {
         await keepass.migrateKeyRing();
         await page.initBrowser();
         await page.initSettings();
+        await page.removeStaleStorage();
         await page.initSitePreferences();
         await tabs.initOpenedTabs();
         await tabs.initListeners();
         await initListeners();
         await initContextMenuItems();
         await httpAuth.init();
-        await keepass.reconnect(null, 5000); // 5 second timeout for the first connect
-        await keepass.enableAutomaticReconnect();
+        const connecting = keepass.reconnect(null, 5000); // 5 second timeout for the first connect
+        setReady();
+        await connecting;
         await keepass.updateDatabase();
     } catch (e) {
         logError(`init.js failed: ${e}`);
+    } finally {
+        setReady();
     }
 })();

@@ -87,10 +87,6 @@
         "message": "Fill Attribute…",
         "description": "Context menu parent item for filling a custom attribute."
     },
-    "contextMenuRequestGlobalAutoType": {
-        "message": "Vyžádat globální automatické vyplnění",
-        "description": "Global Auto-Type shortcut text."
-    },
     "multipleCredentialsDetected": {
         "message": "Zjištěno HTTP ověření s vícero přihlašovacími údaji. Klikněte na ikonu rozšíření a zvolte to správné.",
         "description": "Notification when HTTP Authentication has multiple credentials detected."
@@ -454,14 +450,6 @@
         "message": "KeePassXC-Browser se setkalo s chybou:",
         "description": "A text shown above error message in the popup."
     },
-    "popupUpdateAvailable": {
-        "message": "Používáte starou verzi KeePassXC.",
-        "description": "Popup warning message about old version of KeePassXC."
-    },
-    "popupDownloadNewVersion": {
-        "message": "Stáhněte si nejnovější verzi z keepassxc.org",
-        "description": "Popup warning message link when KeePassXC version is not up-to-date."
-    },
     "popupGettingStartedText": {
         "message": "Are you a first time user? Please check our Getting Started Guide.",
         "description": "Popup information message about Getting Started Guide."
@@ -706,10 +694,6 @@
         "message": "Edit",
         "description": "Edit button text."
     },
-    "optionsButtonUpdate": {
-        "message": "Zjistit případné aktualizace",
-        "description": "Check for updates button text."
-    },
     "optionsButtonRemoveNow": {
         "message": "Ano, odebrat",
         "description": "Confirm button text when removing database key or Custom Login Fields."
@@ -774,14 +758,6 @@
         "message": "Automatically retrieve credentials",
         "description": "Automatically retrieve credentials checkbox text."
     },
-    "optionsCheckboxAutomaticReconnect": {
-        "message": "Automatically reconnect to KeePassXC",
-        "description": "Auto-reconnect checkbox text."
-    },
-    "optionsAutomaticReconnectWarning": {
-        "message": "Varování! Tato funkce je experimentální. Použijte pouze na vlastní nebezpečí.",
-        "description": "Auto-reconnect warning message."
-    },
     "optionsCheckboxAutoFillSingleEntry": {
         "message": "Automatically fill in single-credential entries",
         "description": "Automatically fill-in single credential entry checkbox text."
@@ -813,10 +789,6 @@
     "optionsCheckboxShowNotifications": {
         "message": "Show notifications",
         "description": "Show notifications checkbox text."
-    },
-    "optionsCheckboxUseMonochromeToolbarIcon": {
-        "message": "Use monochrome toolbar icon",
-        "description": "Use monochrome toolbar icon checkbox text."
     },
     "optionsCheckboxUseCompactMode": {
         "message": "Use compact mode",
@@ -857,26 +829,6 @@
     "optionsDebugLoggingHelpText": {
         "message": "Zapnout zaznamenávání ladících informací. Další zprávy z konzole budou viditelné jak na pozadí tak v skriptech obsahu.",
         "description": "Debug logging help text."
-    },
-    "optionsRadioText": {
-        "message": "Zjišťovat případné aktualizace KeePassXC:",
-        "description": "Text above radio buttons in the settings page."
-    },
-    "optionsRadioThreeDays": {
-        "message": "every three days",
-        "description": "Radio button text."
-    },
-    "optionsRadioWeek": {
-        "message": "každý týden",
-        "description": "Radio button text."
-    },
-    "optionsRadioMonth": {
-        "message": "každý měsíc",
-        "description": "Radio button text."
-    },
-    "optionsRadioNever": {
-        "message": "nikdy",
-        "description": "Radio button text."
     },
     "optionsThemeSelectionHeader": {
         "message": "Barva motivu vzhledu",
@@ -942,10 +894,6 @@
         "message": "Při aktivaci panelu KeePassXC-Browser obdrží přihlašovací údaje bezprostředně.",
         "description": "Auto-Retrive Credentials option help text."
     },
-    "optionsAutomaticReconnectHelpText": {
-        "message": "Když je zjištěno, automaticky se znovu připojí ke KeePassXC.",
-        "description": "Auto-reconnect option help text."
-    },
     "optionsAutoFillSingleEntryHelpText": {
         "message": "Pokud obdrží pouze jedinou položku, nechat KeePassXC-Browser automaticky vyplnit přihlašovací údaje.",
         "description": "Auto-Fill Single Entry option help text."
@@ -973,10 +921,6 @@
     "optionsShowNotificationsHelpText": {
         "message": "Zobrazovat oznámení chyb a když je třeba interakce s uživatelem.",
         "description": "Show notifications option help text."
-    },
-    "optionsUseMonochromeToolbarIconHelpText": {
-        "message": "Use a monochrome icon with colored badges in toolbar that adapts to light/dark browser theme.",
-        "description": "Use monochrome toolbar icon option help text."
     },
     "optionsUseCompactModeHelpText": {
         "message": "Use a compact version of the dropdown list to select credentials.",
@@ -1021,14 +965,6 @@
     "optionsVersionDownload": {
         "message": "Nejnovější hotovou verzi si můžete stáhnout z $1",
         "description": "Settings page download link."
-    },
-    "optionsVersionRunning": {
-        "message": "Provozujete KeePassXC verze: $1",
-        "description": "Settings page info text of user's KeePassXC version."
-    },
-    "optionsLatestVersion": {
-        "message": "Nejnovější dostupná verze KeePassXC: $1",
-        "description": "Settings page info text about the latest KeePassXC version."
     },
     "optionsKeePassXCVersionRequired": {
         "message": "Vyžaduje KeePassXC verze:  $1",
@@ -1349,10 +1285,6 @@
     "optionsSavingCredentialsTitle": {
         "message": "Ukládání přihlašovací údajů",
         "description": "Saving credentials title in settings page"
-    },
-    "optionsUpdatesTitle": {
-        "message": "Aktualizece",
-        "description": "Updates title in settings page"
     },
     "optionsAdvancedSettingsTitle": {
         "message": "Pokročilá nastavení",

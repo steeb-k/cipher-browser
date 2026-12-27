@@ -49,7 +49,13 @@ Cipher Bridge communicates with Cipher through `cipher-proxy`, which listens
 on STDIN/STDOUT and forwards the messages over a Unix domain socket to the
 running application. Cipher can be started and used normally; the extension
 starts only the proxy, so there is no risk of shutting Cipher down or losing
-unsaved changes.
+unsaved changes. If Cipher is restarted, or started after the browser, the
+extension connects again when you open the popup or next ask it to fill. It
+does not poll in the background. The popup's **Reload** button and
+**Reconnect** in the settings do the same on demand.
+
+Global Auto-Type and the WebSocket connection of KeePassXC-Browser are not
+included: Cipher supports neither.
 
 ## Requested permissions
 
@@ -57,7 +63,6 @@ unsaved changes.
 | ----- | ----- |
 | `activeTab`               | To get URL of the current tab |
 | `contextMenus`            | To show context menu items |
-| `cookies`                 | To access browser's internal Public Suffix List |
 | `clipboardWrite`          | Allows password to be copied from password generator to clipboard |
 | `nativeMessaging`         | Allows communication with the Cipher application |
 | `notifications`           | To show browser notifications |

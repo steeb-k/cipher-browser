@@ -63,7 +63,6 @@ BRAND = "#ff67ef"    # safe open
 GREY = "#90949b"     # safe locked; the same grey the tray icon uses
 RED = "#e5484d"      # disconnected
 AMBER = "#f5a524"    # error
-GREEN = "#30a46c"    # update available
 
 # Monochrome themes. The directory name is the colour scheme the icon is FOR,
 # not the colour it is drawn in -- browserAction.generateIconName passes
@@ -190,12 +189,6 @@ BADGE_BANG = _badge(
     AMBER,
 )
 
-BADGE_NEW = (
-    f'<circle cx="52" cy="12" r="11" fill="#fff"/>'
-    f'<circle cx="52" cy="12" r="9" fill="{GREEN}"/>'
-)
-
-
 def _svg_open() -> str:
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{SIZE}" '
@@ -229,25 +222,23 @@ def wheel_paths() -> list[str]:
     return paths
 
 
-def wheel_svg(paths: list[str], colour: str, badge: str = "", new: bool = False) -> str:
+def wheel_svg(paths: list[str], colour: str, badge: str = "") -> str:
     body = "".join(f'<path d="{d}"/>' for d in paths)
-    extra = (badge or "") + (BADGE_NEW if new else "")
     return (
         _svg_open()
         + f'<g fill="{colour}" transform="scale({WHEEL_SCALE})">{body}</g>'
-        + extra
+        + badge
         + "</svg>\n"
     )
 
 
 def toolbar_variants(paths: list[str], open_colour: str, locked_colour: str) -> dict[str, str]:
-    """The nine toolbar states for one theme."""
+    """The five toolbar drawings for one theme."""
     out = {}
-    for prefix, new in (("icon_", False), ("icon_new_", True)):
-        out[f"{prefix}normal"] = wheel_svg(paths, open_colour, new=new)
-        out[f"{prefix}locked"] = wheel_svg(paths, locked_colour, new=new)
-        out[f"{prefix}cross"] = wheel_svg(paths, locked_colour, BADGE_CROSS, new=new)
-        out[f"{prefix}bang"] = wheel_svg(paths, open_colour, BADGE_BANG, new=new)
+    out["icon_normal"] = wheel_svg(paths, open_colour)
+    out["icon_locked"] = wheel_svg(paths, locked_colour)
+    out["icon_cross"] = wheel_svg(paths, locked_colour, BADGE_CROSS)
+    out["icon_bang"] = wheel_svg(paths, open_colour, BADGE_BANG)
     # Legacy variant still referenced by generateIconName's iconType passthrough.
     out["icon_dark"] = wheel_svg(paths, open_colour)
     return out
@@ -321,15 +312,13 @@ def main() -> int:
     # the safe. Monochrome shipped like that. Refuse to write a set where two
     # states a user is meant to tell apart are byte-identical.
     for theme, icons in toolbar.items():
-        for a, b in (("icon_normal", "icon_locked"),
-                     ("icon_new_normal", "icon_new_locked")):
-            if icons[a] == icons[b]:
-                print(
-                    f"{theme}: {a} and {b} are identical, so a locked safe "
-                    f"would look exactly like an open one",
-                    file=sys.stderr,
-                )
-                return 1
+        if icons["icon_normal"] == icons["icon_locked"]:
+            print(
+                f"{theme}: icon_normal and icon_locked are identical, so a locked "
+                f"safe would look exactly like an open one",
+                file=sys.stderr,
+            )
+            return 1
 
     for theme, icons in toolbar.items():
         directory = TOOLBAR / theme

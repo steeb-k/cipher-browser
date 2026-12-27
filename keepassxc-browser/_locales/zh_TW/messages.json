@@ -87,10 +87,6 @@
         "message": "填入屬性…",
         "description": "Context menu parent item for filling a custom attribute."
     },
-    "contextMenuRequestGlobalAutoType": {
-        "message": "請求全域自動輸入",
-        "description": "Global Auto-Type shortcut text."
-    },
     "multipleCredentialsDetected": {
         "message": "偵測到多個 HTTP 身份驗證的憑證。點選擴展圖示來選擇正確的憑證。",
         "description": "Notification when HTTP Authentication has multiple credentials detected."
@@ -486,14 +482,6 @@
         "message": "KeePassXC-Browser 遇到錯誤：",
         "description": "A text shown above error message in the popup."
     },
-    "popupUpdateAvailable": {
-        "message": "您使用了舊版的 KeePassXC。",
-        "description": "Popup warning message about old version of KeePassXC."
-    },
-    "popupDownloadNewVersion": {
-        "message": "請從 keepassxc.org 下載最新版本",
-        "description": "Popup warning message link when KeePassXC version is not up-to-date."
-    },
     "popupGettingStartedText": {
         "message": "您是第一次使用嗎？請閱讀我們的新手指南。",
         "description": "Popup information message about Getting Started Guide."
@@ -730,10 +718,6 @@
         "message": "重新連接",
         "description": "Reconnect button text."
     },
-    "optionsWebSocketError": {
-        "message": "無法連接 WebSocket 埠。",
-        "description": "Cannot connect to WebSocket port text."
-    },
     "optionsNativeMessagingError": {
         "message": "無法透過原生訊息傳遞連接至 keepassxc-proxy。",
         "description": "Cannot connect to keepassxc-proxy using native messaging text."
@@ -753,10 +737,6 @@
     "optionsButtonEdit": {
         "message": "編輯",
         "description": "Edit button text."
-    },
-    "optionsButtonUpdate": {
-        "message": "檢查更新",
-        "description": "Check for updates button text."
     },
     "optionsButtonRemoveNow": {
         "message": "是，立即刪除",
@@ -826,14 +806,6 @@
         "message": "自動獲取憑證",
         "description": "Automatically retrieve credentials checkbox text."
     },
-    "optionsCheckboxAutomaticReconnect": {
-        "message": "自動重新連接至 KeePassXC",
-        "description": "Auto-reconnect checkbox text."
-    },
-    "optionsAutomaticReconnectWarning": {
-        "message": "警告！這項功能仍在實驗階段。使用風險請自行承擔。",
-        "description": "Auto-reconnect warning message."
-    },
     "optionsCheckboxAutoFillSingleEntry": {
         "message": "自動填入單一憑證條目",
         "description": "Automatically fill-in single credential entry checkbox text."
@@ -865,10 +837,6 @@
     "optionsCheckboxShowNotifications": {
         "message": "顯示通知",
         "description": "Show notifications checkbox text."
-    },
-    "optionsCheckboxUseMonochromeToolbarIcon": {
-        "message": "使用單色工具列圖示",
-        "description": "Use monochrome toolbar icon checkbox text."
     },
     "optionsCheckboxUseCompactMode": {
         "message": "使用緊湊模式",
@@ -902,22 +870,6 @@
         "message": "允許填入 HTTP 基本認證憑證",
         "description": "Allow filling HTTP Basic Auth credentials checkbox text."
     },
-    "optionsConnectionMethod": {
-        "message": "連接方式",
-        "description": "Connection method selection text."
-    },
-    "optionsConnectionMethodHelpText": {
-        "message": "如果瀏覽器的原生訊息傳遞被阻擋，您可以切換到直接 WebSocket 連接。必須從 KeePassXC 端啟用該功能才能工作。需要重啟瀏覽器。",
-        "description": "Connection method help text."
-    },
-    "optionsConnectionMethodNativeMessaging": {
-        "message": "原生訊息傳遞",
-        "description": "Native messaging option for Connection method."
-    },
-    "optionsConnectionMethodWebSocket": {
-        "message": "WebSocket",
-        "description": "WebSocket option for Connection method."
-    },
     "optionsDebugLogging": {
         "message": "偵錯日誌",
         "description": "Debug logging checkbox text."
@@ -925,26 +877,6 @@
     "optionsDebugLoggingHelpText": {
         "message": "啟用偵錯日誌。後台和內容腳本都會顯示額外的主控台訊息。",
         "description": "Debug logging help text."
-    },
-    "optionsRadioText": {
-        "message": "檢查 KeePassXC 的更新：",
-        "description": "Text above radio buttons in the settings page."
-    },
-    "optionsRadioThreeDays": {
-        "message": "每三天",
-        "description": "Radio button text."
-    },
-    "optionsRadioWeek": {
-        "message": "每週",
-        "description": "Radio button text."
-    },
-    "optionsRadioMonth": {
-        "message": "每月",
-        "description": "Radio button text."
-    },
-    "optionsRadioNever": {
-        "message": "永不",
-        "description": "Radio button text."
     },
     "optionsThemeSelectionHeader": {
         "message": "色彩主題",
@@ -1018,10 +950,6 @@
         "message": "KeePassXC-Browser 將在標籤頁激活時立即獲取憑證。 ",
         "description": "Auto-Retrive Credentials option help text."
     },
-    "optionsAutomaticReconnectHelpText": {
-        "message": "當偵測到 KeePassXC 時自動重新連接。",
-        "description": "Auto-reconnect option help text."
-    },
     "optionsAutoFillSingleEntryHelpText": {
         "message": "若 KeePassXC-Browser 只接收到單一項目，將自動填入憑證。",
         "description": "Auto-Fill Single Entry option help text."
@@ -1049,10 +977,6 @@
     "optionsShowNotificationsHelpText": {
         "message": "出錯或需要用戶操作時顯示提醒。",
         "description": "Show notifications option help text."
-    },
-    "optionsUseMonochromeToolbarIconHelpText": {
-        "message": "使用單色工具列圖示和彩色標記，對應瀏覽器的亮暗色彩主題。",
-        "description": "Use monochrome toolbar icon option help text."
     },
     "optionsUseCompactModeHelpText": {
         "message": "使用緊湊版本的下拉選單來選擇憑證。",
@@ -1090,14 +1014,6 @@
         "message": "超過時限以後，憑證將從背景分頁移除；頁面之後將再次請求權限。",
         "description": "Clear credentials timeout help text."
     },
-    "optionsWebSocketPort": {
-        "message": "WebSocket 埠（預設：7580）",
-        "description": "WebSocket port"
-    },
-    "optionsIncorrectWebSocketPort": {
-        "message": "不正確的 WebSocket 埠。",
-        "description": "Incorrect WebSocket port text."
-    },
     "optionsVersionInfoText": {
         "message": "KeePassXC-Browser 需要 KeePassXC 以檢索憑證。",
         "description": "Settings page version info text."
@@ -1105,14 +1021,6 @@
     "optionsVersionDownload": {
         "message": "可從 $1 下載最新穩定版本",
         "description": "Settings page download link."
-    },
-    "optionsVersionRunning": {
-        "message": "您正在執行的 KeePassXC 版本：$1",
-        "description": "Settings page info text of user's KeePassXC version."
-    },
-    "optionsLatestVersion": {
-        "message": "最新可用的 KeePassXC 版本：$1",
-        "description": "Settings page info text about the latest KeePassXC version."
     },
     "optionsKeePassXCVersionRequired": {
         "message": "需要 KeePassXC 版本： $1",
@@ -1445,10 +1353,6 @@
     "optionsSavingCredentialsTitle": {
         "message": "儲存憑證",
         "description": "Saving credentials title in settings page"
-    },
-    "optionsUpdatesTitle": {
-        "message": "更新",
-        "description": "Updates title in settings page"
     },
     "optionsAdvancedSettingsTitle": {
         "message": "進階設定",

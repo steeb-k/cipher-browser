@@ -87,10 +87,6 @@
         "message": "Isi Atribut…",
         "description": "Context menu parent item for filling a custom attribute."
     },
-    "contextMenuRequestGlobalAutoType": {
-        "message": "Minta Ketik-Otomatis Global",
-        "description": "Global Auto-Type shortcut text."
-    },
     "multipleCredentialsDetected": {
         "message": "Mendeteksi otentikasi HTTP dengan beberapa kredensial. Klik pada ikon ekstensi untuk memilih kredensial yang benar.",
         "description": "Notification when HTTP Authentication has multiple credentials detected."
@@ -486,14 +482,6 @@
         "message": "KeePassXC-Browser mengalami error:",
         "description": "A text shown above error message in the popup."
     },
-    "popupUpdateAvailable": {
-        "message": "Anda menggunakan versi lama KeePassXC.",
-        "description": "Popup warning message about old version of KeePassXC."
-    },
-    "popupDownloadNewVersion": {
-        "message": "Silakan unduh versi terbaru dari keepassxc.org",
-        "description": "Popup warning message link when KeePassXC version is not up-to-date."
-    },
     "popupGettingStartedText": {
         "message": "Apakah Anda pengguna baru? Harap periksa Buku Panduan Memulai.",
         "description": "Popup information message about Getting Started Guide."
@@ -730,10 +718,6 @@
         "message": "Reconnect",
         "description": "Reconnect button text."
     },
-    "optionsWebSocketError": {
-        "message": "Cannot connect to WebSocket port.",
-        "description": "Cannot connect to WebSocket port text."
-    },
     "optionsNativeMessagingError": {
         "message": "Cannot connect to keepassxc-proxy using native messaging.",
         "description": "Cannot connect to keepassxc-proxy using native messaging text."
@@ -753,10 +737,6 @@
     "optionsButtonEdit": {
         "message": "Sunting",
         "description": "Edit button text."
-    },
-    "optionsButtonUpdate": {
-        "message": "Periksa pembaruan",
-        "description": "Check for updates button text."
     },
     "optionsButtonRemoveNow": {
         "message": "Ya, buang sekarang",
@@ -826,14 +806,6 @@
         "message": "Secara otomatis ambil kredensial",
         "description": "Automatically retrieve credentials checkbox text."
     },
-    "optionsCheckboxAutomaticReconnect": {
-        "message": "Secara otomatis hubungkan ulang ke KeePassXC",
-        "description": "Auto-reconnect checkbox text."
-    },
-    "optionsAutomaticReconnectWarning": {
-        "message": "Peringatan! Fitur ini masih bereksperimental. Gunakan dengan risiko Anda sendiri.",
-        "description": "Auto-reconnect warning message."
-    },
     "optionsCheckboxAutoFillSingleEntry": {
         "message": "Secara otomatis mengisi entri kredensial tunggal",
         "description": "Automatically fill-in single credential entry checkbox text."
@@ -865,10 +837,6 @@
     "optionsCheckboxShowNotifications": {
         "message": "Show notifications",
         "description": "Show notifications checkbox text."
-    },
-    "optionsCheckboxUseMonochromeToolbarIcon": {
-        "message": "Use monochrome toolbar icon",
-        "description": "Use monochrome toolbar icon checkbox text."
     },
     "optionsCheckboxUseCompactMode": {
         "message": "Use compact mode",
@@ -902,22 +870,6 @@
         "message": "Allow filling HTTP Basic Auth credentials",
         "description": "Allow filling HTTP Basic Auth credentials checkbox text."
     },
-    "optionsConnectionMethod": {
-        "message": "Connection method",
-        "description": "Connection method selection text."
-    },
-    "optionsConnectionMethodHelpText": {
-        "message": "If native messaging is blocked in your browser, you can switch to a direct WebSocket sonnection. The feature must be enabled from KeePassXC side to work. Browser restart is required.",
-        "description": "Connection method help text."
-    },
-    "optionsConnectionMethodNativeMessaging": {
-        "message": "Native messaging",
-        "description": "Native messaging option for Connection method."
-    },
-    "optionsConnectionMethodWebSocket": {
-        "message": "WebSocket",
-        "description": "WebSocket option for Connection method."
-    },
     "optionsDebugLogging": {
         "message": "Catat pengawakutu",
         "description": "Debug logging checkbox text."
@@ -925,26 +877,6 @@
     "optionsDebugLoggingHelpText": {
         "message": "Aktifkan pencatatan pengawakutu. Pesan-pesan konsol juga akan terlihat pada skrip latar belakang dan konten.",
         "description": "Debug logging help text."
-    },
-    "optionsRadioText": {
-        "message": "Periksa pembaruan KeePassXC:",
-        "description": "Text above radio buttons in the settings page."
-    },
-    "optionsRadioThreeDays": {
-        "message": "every three days",
-        "description": "Radio button text."
-    },
-    "optionsRadioWeek": {
-        "message": "setiap minggu",
-        "description": "Radio button text."
-    },
-    "optionsRadioMonth": {
-        "message": "setiap bulan",
-        "description": "Radio button text."
-    },
-    "optionsRadioNever": {
-        "message": "tidak pernah",
-        "description": "Radio button text."
     },
     "optionsThemeSelectionHeader": {
         "message": "Warna tema",
@@ -1018,10 +950,6 @@
         "message": "KeePassXC-Browser akan menerima kredensial secara otomatis ketika sebuah tab diaktifkan.",
         "description": "Auto-Retrive Credentials option help text."
     },
-    "optionsAutomaticReconnectHelpText": {
-        "message": "Menghubungkan ulang secara otomatis ke KeePassXC ketika terdeteksi.",
-        "description": "Auto-reconnect option help text."
-    },
     "optionsAutoFillSingleEntryHelpText": {
         "message": "Biarkan KeePassXC-Browser mengisi kredensial secara otomatis ketika hanya menerima satu entri.",
         "description": "Auto-Fill Single Entry option help text."
@@ -1049,10 +977,6 @@
     "optionsShowNotificationsHelpText": {
         "message": "Tampilkan notifikasi atau kesalahan dan ketika interaksi pengguna diperlukan.",
         "description": "Show notifications option help text."
-    },
-    "optionsUseMonochromeToolbarIconHelpText": {
-        "message": "Gunakan ikon monokrom dengan lencana berwarna di bilah alat yang beradaptasi dengan tema terang/gelap peramban.",
-        "description": "Use monochrome toolbar icon option help text."
     },
     "optionsUseCompactModeHelpText": {
         "message": "Use a compact version of the dropdown list to select credentials.",
@@ -1090,14 +1014,6 @@
         "message": "Kredensial dihapus dari tab latar belakang setelah waktu habis dan perizinan untuk laman tersebut akan ditanyakan lagi.",
         "description": "Clear credentials timeout help text."
     },
-    "optionsWebSocketPort": {
-        "message": "WebSocket port (default: 7580)",
-        "description": "WebSocket port"
-    },
-    "optionsIncorrectWebSocketPort": {
-        "message": "Incorrect WebSocket port.",
-        "description": "Incorrect WebSocket port text."
-    },
     "optionsVersionInfoText": {
         "message": "KeePassXC-Browser memerlukan KeePassXC untuk menerima kredensial.",
         "description": "Settings page version info text."
@@ -1105,14 +1021,6 @@
     "optionsVersionDownload": {
         "message": "Anda dapat mengunduh versi stabil terbaru dari $1",
         "description": "Settings page download link."
-    },
-    "optionsVersionRunning": {
-        "message": "Anda menggunakan KeePassXC versi: $1",
-        "description": "Settings page info text of user's KeePassXC version."
-    },
-    "optionsLatestVersion": {
-        "message": "Versi paling baru KeePassXC yang tersedia: $1",
-        "description": "Settings page info text about the latest KeePassXC version."
     },
     "optionsKeePassXCVersionRequired": {
         "message": "Membutuhkan KeePassXC versi: $1",
@@ -1445,10 +1353,6 @@
     "optionsSavingCredentialsTitle": {
         "message": "Menyimpan kredensial",
         "description": "Saving credentials title in settings page"
-    },
-    "optionsUpdatesTitle": {
-        "message": "Pembaruan",
-        "description": "Updates title in settings page"
     },
     "optionsAdvancedSettingsTitle": {
         "message": "Pengaturan lanjutan",

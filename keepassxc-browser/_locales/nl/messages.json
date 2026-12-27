@@ -87,10 +87,6 @@
         "message": "Kenmerk invullen…",
         "description": "Context menu parent item for filling a custom attribute."
     },
-    "contextMenuRequestGlobalAutoType": {
-        "message": "Algemeen automatisch typen aanvragen",
-        "description": "Global Auto-Type shortcut text."
-    },
     "multipleCredentialsDetected": {
         "message": "Er zijn meerdere inloggegevens bij deze HTTP-authenticatie gedetecteerd. Klik op het pictogram van de browserextensie om de juiste te kiezen.",
         "description": "Notification when HTTP Authentication has multiple credentials detected."
@@ -486,14 +482,6 @@
         "message": "Er is een fout opgetreden in KeePassXC-Browser:",
         "description": "A text shown above error message in the popup."
     },
-    "popupUpdateAvailable": {
-        "message": "Je gebruikt van een verouderde versie van KeePassXC.",
-        "description": "Popup warning message about old version of KeePassXC."
-    },
-    "popupDownloadNewVersion": {
-        "message": "Download de nieuwste versie op keepassxc.org",
-        "description": "Popup warning message link when KeePassXC version is not up-to-date."
-    },
     "popupGettingStartedText": {
         "message": "Gebruik je deze extensie voor het eerst? Lees dan onze snelstartgids (Getting Started Guide).",
         "description": "Popup information message about Getting Started Guide."
@@ -730,10 +718,6 @@
         "message": "Opnieuw verbinding maken",
         "description": "Reconnect button text."
     },
-    "optionsWebSocketError": {
-        "message": "Kan geen verbinding maken met WebSocket-poort.",
-        "description": "Cannot connect to WebSocket port text."
-    },
     "optionsNativeMessagingError": {
         "message": "Kan geen verbinding maken met keepassxc-proxy met behulp van native messaging.",
         "description": "Cannot connect to keepassxc-proxy using native messaging text."
@@ -753,10 +737,6 @@
     "optionsButtonEdit": {
         "message": "Bewerken",
         "description": "Edit button text."
-    },
-    "optionsButtonUpdate": {
-        "message": "Controleren op updates",
-        "description": "Check for updates button text."
     },
     "optionsButtonRemoveNow": {
         "message": "Ja, nu verwijderen",
@@ -826,14 +806,6 @@
         "message": "Inloggegevens automatisch ophalen",
         "description": "Automatically retrieve credentials checkbox text."
     },
-    "optionsCheckboxAutomaticReconnect": {
-        "message": "Automatisch opnieuw verbinden met KeePassXC",
-        "description": "Auto-reconnect checkbox text."
-    },
-    "optionsAutomaticReconnectWarning": {
-        "message": "Waarschuwing! Deze functie is experimenteel. Gebruik op eigen risico.",
-        "description": "Auto-reconnect warning message."
-    },
     "optionsCheckboxAutoFillSingleEntry": {
         "message": "Enkelvoudige inloggegevens automatisch invullen",
         "description": "Automatically fill-in single credential entry checkbox text."
@@ -865,10 +837,6 @@
     "optionsCheckboxShowNotifications": {
         "message": "Meldingen weergeven",
         "description": "Show notifications checkbox text."
-    },
-    "optionsCheckboxUseMonochromeToolbarIcon": {
-        "message": "Monochroom pictogram op de werkbalk gebruiken",
-        "description": "Use monochrome toolbar icon checkbox text."
     },
     "optionsCheckboxUseCompactMode": {
         "message": "Compacte lijstweergave gebruiken",
@@ -902,22 +870,6 @@
         "message": "Invullen van HTTP Basic Auth-inloggegevens toestaan",
         "description": "Allow filling HTTP Basic Auth credentials checkbox text."
     },
-    "optionsConnectionMethod": {
-        "message": "Verbindingsmethode",
-        "description": "Connection method selection text."
-    },
-    "optionsConnectionMethodHelpText": {
-        "message": "Als native messaging is geblokkeerd in uw browser, kunt u overschakelen naar een directe WebSocket-verbinding. Deze functie moet aan KeePassXC-kant zijn ingeschakeld om te werken. De browser moet opnieuw worden opgestart.",
-        "description": "Connection method help text."
-    },
-    "optionsConnectionMethodNativeMessaging": {
-        "message": "Native messaging",
-        "description": "Native messaging option for Connection method."
-    },
-    "optionsConnectionMethodWebSocket": {
-        "message": "WebSocket",
-        "description": "WebSocket option for Connection method."
-    },
     "optionsDebugLogging": {
         "message": "Logboekregistratie voor foutopsporing",
         "description": "Debug logging checkbox text."
@@ -925,26 +877,6 @@
     "optionsDebugLoggingHelpText": {
         "message": "Leg een logboek aan voor foutopsporing. Aanvullende opdrachtregelberichten zijn zichtbaar in zowel achtergrond- als inhoudsscripts.",
         "description": "Debug logging help text."
-    },
-    "optionsRadioText": {
-        "message": "Controle op updates van KeePassXC:",
-        "description": "Text above radio buttons in the settings page."
-    },
-    "optionsRadioThreeDays": {
-        "message": "elke drie dagen",
-        "description": "Radio button text."
-    },
-    "optionsRadioWeek": {
-        "message": "elke week",
-        "description": "Radio button text."
-    },
-    "optionsRadioMonth": {
-        "message": "elke maand",
-        "description": "Radio button text."
-    },
-    "optionsRadioNever": {
-        "message": "nooit",
-        "description": "Radio button text."
     },
     "optionsThemeSelectionHeader": {
         "message": "Kleurenthema",
@@ -1018,10 +950,6 @@
         "message": "KeePassXC-Browser haalt direct inloggegevens op als een tabblad wordt geactiveerd.",
         "description": "Auto-Retrive Credentials option help text."
     },
-    "optionsAutomaticReconnectHelpText": {
-        "message": "Maakt automatisch opnieuw verbinding met KeePassXC wanneer deze wordt gedetecteerd.",
-        "description": "Auto-reconnect option help text."
-    },
     "optionsAutoFillSingleEntryHelpText": {
         "message": "Laat KeePassXC-Browser automatisch inloggegevens invullen als er maar één invoerveld wordt gedetecteerd.",
         "description": "Auto-Fill Single Entry option help text."
@@ -1049,10 +977,6 @@
     "optionsShowNotificationsHelpText": {
         "message": "Meldingen weergeven voor fouten en wanneer gebruikersinteractie vereist is.",
         "description": "Show notifications option help text."
-    },
-    "optionsUseMonochromeToolbarIconHelpText": {
-        "message": "Gebruik een monochroom pictogram met gekleurde elementen dat zich aanpast aan het licht/donker browserthema.",
-        "description": "Use monochrome toolbar icon option help text."
     },
     "optionsUseCompactModeHelpText": {
         "message": "Gebruik een compacte versie van de keuzelijst om inloggegevens te selecteren.",
@@ -1090,14 +1014,6 @@
         "message": "Inloggegevens worden na de time-out van de achtergrondtabbladen gewist en de rechten van die pagina's worden opnieuw gevraagd.",
         "description": "Clear credentials timeout help text."
     },
-    "optionsWebSocketPort": {
-        "message": "WebSocket-poort (standaard: 7580)",
-        "description": "WebSocket port"
-    },
-    "optionsIncorrectWebSocketPort": {
-        "message": "Onjuiste WebSocket-poort.",
-        "description": "Incorrect WebSocket port text."
-    },
     "optionsVersionInfoText": {
         "message": "KeePassXC-Browser heeft KeePassXC nodig om inloggegevens op te halen.",
         "description": "Settings page version info text."
@@ -1105,14 +1021,6 @@
     "optionsVersionDownload": {
         "message": "Je kunt de nieuwste stabiele versie downloaden van $1",
         "description": "Settings page download link."
-    },
-    "optionsVersionRunning": {
-        "message": "Je gebruikt KeePassXC versie: $1",
-        "description": "Settings page info text of user's KeePassXC version."
-    },
-    "optionsLatestVersion": {
-        "message": "Nieuwste beschikbare versie van KeePassXC: $1",
-        "description": "Settings page info text about the latest KeePassXC version."
     },
     "optionsKeePassXCVersionRequired": {
         "message": "Vereiste KeePassXC-versie: $1",
@@ -1445,10 +1353,6 @@
     "optionsSavingCredentialsTitle": {
         "message": "Inloggegevens opslaan",
         "description": "Saving credentials title in settings page"
-    },
-    "optionsUpdatesTitle": {
-        "message": "Updates",
-        "description": "Updates title in settings page"
     },
     "optionsAdvancedSettingsTitle": {
         "message": "Geavanceerde instellingen",

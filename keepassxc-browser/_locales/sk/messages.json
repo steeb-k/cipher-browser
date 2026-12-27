@@ -87,10 +87,6 @@
         "message": "Vyplniť atribút…",
         "description": "Context menu parent item for filling a custom attribute."
     },
-    "contextMenuRequestGlobalAutoType": {
-        "message": "Požiadať o globálne automatické vyplnenie",
-        "description": "Global Auto-Type shortcut text."
-    },
     "multipleCredentialsDetected": {
         "message": "Zistená HTTP autentifikácia s viacerými prihlasovacími údajmi. Kliknutím na ikonu rozšírenia vyberte správne údaje.",
         "description": "Notification when HTTP Authentication has multiple credentials detected."
@@ -486,14 +482,6 @@
         "message": "KeePassXC-Browser zaznamenal chybu:",
         "description": "A text shown above error message in the popup."
     },
-    "popupUpdateAvailable": {
-        "message": "Používate starú verziu KeePassXC.",
-        "description": "Popup warning message about old version of KeePassXC."
-    },
-    "popupDownloadNewVersion": {
-        "message": "Stiahnite si prosím najnovšiu verziu z keepassxc.org",
-        "description": "Popup warning message link when KeePassXC version is not up-to-date."
-    },
     "popupGettingStartedText": {
         "message": "Ste nový používateľ? Pozrite si našu príručku Začíname.",
         "description": "Popup information message about Getting Started Guide."
@@ -730,10 +718,6 @@
         "message": "Znova pripojené",
         "description": "Reconnect button text."
     },
-    "optionsWebSocketError": {
-        "message": "Nemožno sa pripojiť k portu WebSocket",
-        "description": "Cannot connect to WebSocket port text."
-    },
     "optionsNativeMessagingError": {
         "message": "Nemožno sa pripojiť k keepassxc-proxy pomocou natívnych správ.",
         "description": "Cannot connect to keepassxc-proxy using native messaging text."
@@ -753,10 +737,6 @@
     "optionsButtonEdit": {
         "message": "Upraviť",
         "description": "Edit button text."
-    },
-    "optionsButtonUpdate": {
-        "message": "Skontrolovať aktualizácie",
-        "description": "Check for updates button text."
     },
     "optionsButtonRemoveNow": {
         "message": "Áno, odstrániť teraz",
@@ -826,14 +806,6 @@
         "message": "Automaticky získať prihlasovacie údaje",
         "description": "Automatically retrieve credentials checkbox text."
     },
-    "optionsCheckboxAutomaticReconnect": {
-        "message": "Automaticky sa znovu pripojiť ku KeePassXC",
-        "description": "Auto-reconnect checkbox text."
-    },
-    "optionsAutomaticReconnectWarning": {
-        "message": "Upozornenie! Táto funkcia je experimentálna. Používajte na vlastné riziko.",
-        "description": "Auto-reconnect warning message."
-    },
     "optionsCheckboxAutoFillSingleEntry": {
         "message": "Automaticky vyplniť položky s jedinými prihlasovacími údajmi",
         "description": "Automatically fill-in single credential entry checkbox text."
@@ -865,10 +837,6 @@
     "optionsCheckboxShowNotifications": {
         "message": "Zobrazovať oznámenia",
         "description": "Show notifications checkbox text."
-    },
-    "optionsCheckboxUseMonochromeToolbarIcon": {
-        "message": "Použiť monochromatickú ikonu na paneli nástrojov",
-        "description": "Use monochrome toolbar icon checkbox text."
     },
     "optionsCheckboxUseCompactMode": {
         "message": "Použiť kompaktný režim",
@@ -902,22 +870,6 @@
         "message": "Povoliť vyplnenie prihlasovacích údajov HTTP Basic Auth",
         "description": "Allow filling HTTP Basic Auth credentials checkbox text."
     },
-    "optionsConnectionMethod": {
-        "message": "Spôsob pripojenia",
-        "description": "Connection method selection text."
-    },
-    "optionsConnectionMethodHelpText": {
-        "message": "Ak je vo vašom prehliadači zablokovaná natívna komunikácia, môžete prepnúť na priame pripojenie WebSocket. Táto funkcia musí byť povolená na strane KeePassXC, aby fungovala. Vyžaduje to reštart prehliadača.",
-        "description": "Connection method help text."
-    },
-    "optionsConnectionMethodNativeMessaging": {
-        "message": "Natívna komunikácia",
-        "description": "Native messaging option for Connection method."
-    },
-    "optionsConnectionMethodWebSocket": {
-        "message": "WebSocket",
-        "description": "WebSocket option for Connection method."
-    },
     "optionsDebugLogging": {
         "message": "Ladenie",
         "description": "Debug logging checkbox text."
@@ -925,26 +877,6 @@
     "optionsDebugLoggingHelpText": {
         "message": "Povoliť ladenie. Ďalšie správy konzoly budú viditeľné v skriptoch na pozadí aj v skriptoch obsahu.",
         "description": "Debug logging help text."
-    },
-    "optionsRadioText": {
-        "message": "Skontrolovať aktualizácie KeePassXC:",
-        "description": "Text above radio buttons in the settings page."
-    },
-    "optionsRadioThreeDays": {
-        "message": "každé tri dni",
-        "description": "Radio button text."
-    },
-    "optionsRadioWeek": {
-        "message": "každý týždeň",
-        "description": "Radio button text."
-    },
-    "optionsRadioMonth": {
-        "message": "každý mesiac",
-        "description": "Radio button text."
-    },
-    "optionsRadioNever": {
-        "message": "nikdy",
-        "description": "Radio button text."
     },
     "optionsThemeSelectionHeader": {
         "message": "Farebná téma",
@@ -1018,10 +950,6 @@
         "message": "KeePassXC-Browser okamžite získa prihlasovacie údaje, keď sa aktivuje karta.",
         "description": "Auto-Retrive Credentials option help text."
     },
-    "optionsAutomaticReconnectHelpText": {
-        "message": "Automaticky sa znovu pripojí ku KeePassXC, keď je rozpoznané.",
-        "description": "Auto-reconnect option help text."
-    },
     "optionsAutoFillSingleEntryHelpText": {
         "message": "Nechať KeePassXC-Browser automaticky vyplniť prihlasovacie údaje, ak získa iba jeden záznam.",
         "description": "Auto-Fill Single Entry option help text."
@@ -1049,10 +977,6 @@
     "optionsShowNotificationsHelpText": {
         "message": "Zobrazovať oznámenia o chybách a keď sa vyžaduje interakcia používateľa.",
         "description": "Show notifications option help text."
-    },
-    "optionsUseMonochromeToolbarIconHelpText": {
-        "message": "Použiť monochromatickú ikonu s farebnými odznakmi na paneli nástrojov, ktorá sa prispôsobuje svetlej/tmavej téme prehliadača.",
-        "description": "Use monochrome toolbar icon option help text."
     },
     "optionsUseCompactModeHelpText": {
         "message": "Použiť kompaktnú verziu rozbaľovacieho zoznamu na výber prihlasovacích údajov.",
@@ -1090,14 +1014,6 @@
         "message": "Prihlasovacie údaje sa po uplynutí časového limitu vymažú z kariet na pozadí a oprávnenia pre tieto stránky sa budú vyžadovať znova.",
         "description": "Clear credentials timeout help text."
     },
-    "optionsWebSocketPort": {
-        "message": "Port WebSocket (predvolene: 7580)",
-        "description": "WebSocket port"
-    },
-    "optionsIncorrectWebSocketPort": {
-        "message": "Nesprávny port WebSocket",
-        "description": "Incorrect WebSocket port text."
-    },
     "optionsVersionInfoText": {
         "message": "KeePassXC-Browser potrebuje na získanie prihlasovacích údajov KeePassXC.",
         "description": "Settings page version info text."
@@ -1105,14 +1021,6 @@
     "optionsVersionDownload": {
         "message": "Najnovšiu stabilnú verziu si môžete stiahnuť z $1",
         "description": "Settings page download link."
-    },
-    "optionsVersionRunning": {
-        "message": "Používate verziu KeePassXC: $1",
-        "description": "Settings page info text of user's KeePassXC version."
-    },
-    "optionsLatestVersion": {
-        "message": "Najnovšia dostupná verzia KeePassXC: $1",
-        "description": "Settings page info text about the latest KeePassXC version."
     },
     "optionsKeePassXCVersionRequired": {
         "message": "Vyžaduje verziu KeePassXC: $1",
@@ -1445,10 +1353,6 @@
     "optionsSavingCredentialsTitle": {
         "message": "Ukladanie prihlasovacích údajov",
         "description": "Saving credentials title in settings page"
-    },
-    "optionsUpdatesTitle": {
-        "message": "Aktualizácie",
-        "description": "Updates title in settings page"
     },
     "optionsAdvancedSettingsTitle": {
         "message": "Rozšírené nastavenia",

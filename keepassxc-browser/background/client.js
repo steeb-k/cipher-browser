@@ -5,15 +5,6 @@ keepassClient.keySize = 24;
 keepassClient.messageTimeout = 500; // Milliseconds
 keepassClient.nativeHostName = 'io.github.steeb_k.cipher_bridge';
 keepassClient.nativePort = null;
-keepassClient.webSocket = null;
-keepassClient.webSocketHeartBeat = -1;
-
-// Deliberately not KeePassXC's 7580. Cipher serves no WebSocket transport, so
-// leaving the original port would mean that selecting the WebSocket connection
-// method here connects straight to a running KeePassXC instead -- silently
-// talking to a different password manager. A port nothing listens on fails
-// visibly instead.
-const WEBSOCKET_PORT = 7581;
 
 const kpErrors = {
     UNKNOWN_ERROR: 0,
@@ -134,14 +125,19 @@ const messageBuffer = {
 
     // Completes every pending request with an error. No reply can arrive after the connection is gone.
     failAll(errorCode) {
-        for (const message of this.buffer.splice(0)) {
-            message.cancelTimeout();
-            message.resolve({
-                action: message.request.action,
-                error: kpErrors.getError(errorCode),
-                errorCode: errorCode
-            });
+        for (const message of this.buffer.slice()) {
+            this.fail(message, errorCode);
         }
+    },
+
+    fail(message, errorCode) {
+        this.removeMessage(message);
+        message.cancelTimeout();
+        message.resolve({
+            action: message.request.action,
+            error: kpErrors.getError(errorCode),
+            errorCode: errorCode
+        });
     },
 };
 
@@ -186,23 +182,27 @@ class Message {
 //--------------------------------------------------------------------------
 
 keepassClient.sendNativeMessage = async function(request, enableTimeout = false, timeoutValue) {
-    if (page?.settings?.connectionMethod === ConnectionMethod.WEBSOCKET && !keepassClient.webSocket) {
-        logError('No WebSocket defined.');
-        return;
-    } else if (page?.settings?.connectionMethod === ConnectionMethod.NATIVE_MESSAGING && !keepassClient.nativePort) {
+    if (!keepassClient.nativePort) {
         logError('No native messaging port defined.');
         return;
     }
 
+    const port = keepassClient.nativePort;
     const message = new Message(request, enableTimeout, timeoutValue);
     await navigator.locks.request('messageBuffer', async (lock) => {
         messageBuffer.addMessage(message);
     });
 
-    if (page?.settings?.connectionMethod === ConnectionMethod.WEBSOCKET) {
-        keepassClient.webSocket.send(JSON.stringify(request));
-    } else {
-        keepassClient.nativePort.postMessage(request);
+    // The connection may have been lost or replaced while waiting. The request is encrypted for the old one.
+    try {
+        if (port !== keepassClient.nativePort) {
+            throw new Error('Connection was replaced');
+        }
+
+        port.postMessage(request);
+    } catch (err) {
+        logError(`Cannot send ${request.action}: ${err}`);
+        messageBuffer.fail(message, kpErrors.TIMEOUT_OR_NOT_CONNECTED);
     }
 
     const response = await message.promise;
@@ -276,6 +276,11 @@ keepassClient.buildRequest = function(action, encrypted, nonce, clientID, trigge
 };
 
 keepassClient.sendMessage = async function(kpAction, tab, messageData, nonce, enableTimeout = false, triggerUnlock = false) {
+    // Wait while the keys are being replaced. No await without need: an exchange could begin during it.
+    while (keepass.pendingKeyExchange) {
+        await keepass.pendingKeyExchange;
+    }
+
     const request = keepassClient.buildRequest(kpAction, keepassClient.encrypt(messageData, nonce), nonce, keepass.clientID, triggerUnlock);
     if (messageData.requestID) {
         request['requestID'] = messageData.requestID;
@@ -430,11 +435,22 @@ keepassClient.connectToNative = function() {
 
 keepassClient.nativeConnect = function() {
     console.log(`${EXTENSION_NAME}: Connecting to native messaging host ${keepassClient.nativeHostName}`);
-    keepassClient.nativePort = browser.runtime.connectNative(keepassClient.nativeHostName);
-    keepassClient.nativePort.onMessage.addListener(keepassClient.onNativeMessage);
-    keepassClient.nativePort.onDisconnect.addListener(onDisconnected);
+    const port = browser.runtime.connectNative(keepassClient.nativeHostName);
+    keepassClient.nativePort = port;
+
+    // Events of a port that has been replaced can still arrive
+    port.onMessage.addListener((response) => {
+        if (port === keepassClient.nativePort) {
+            keepassClient.onNativeMessage(response);
+        }
+    });
+    port.onDisconnect.addListener(() => {
+        if (port === keepassClient.nativePort) {
+            onDisconnected();
+        }
+    });
     keepass.isConnected = true;
-    return keepassClient.nativePort;
+    return port;
 };
 
 function onDisconnected() {
@@ -469,55 +485,4 @@ keepassClient.onNativeMessage = function(response) {
 
     // Generic response handling
     keepassClient.handleNativeMessage(response);
-};
-
-//--------------------------------------------------------------------------
-// WebSocket related
-//--------------------------------------------------------------------------
-
-keepassClient.sendWebSocketHeartBeat = function() {
-    keepassClient.webSocket.send(JSON.stringify({ type: 'ping' }));
-};
-
-keepassClient.connectToWebSocket = async function() {
-    return new Promise((resolve, reject) => {
-        if (keepassClient.webSocket) {
-            keepassClient.webSocket.close();
-        }
-    
-        console.log(`${EXTENSION_NAME}: Connecting to WebSocket`);
-    
-        try {
-            // Not page.settings.webSocketPort: imported KeePassXC-Browser settings would point it at KeePassXC
-            keepassClient.webSocket = new WebSocket(`ws://localhost:${WEBSOCKET_PORT}`);
-
-            keepassClient.webSocket.addEventListener('close', (event) => {
-                logError('Close WebSocket:', event);
-                onDisconnected();
-                clearInterval(keepassClient.webSocketHeartBeat);
-                reject();
-            });
-
-            keepassClient.webSocket.addEventListener('error', (event) => {
-                logError('WebSocket error:', event);
-                onDisconnected();
-                reject();
-            });
-
-            keepassClient.webSocket.addEventListener('message', (event) => {
-                keepassClient.onNativeMessage(JSON.parse(event?.data));
-            });
-
-            keepassClient.webSocket.addEventListener('open', (event) => {
-                console.log(`${EXTENSION_NAME}: WebSocket connected`);
-                keepass.isConnected = true;
-                clearInterval(keepassClient.webSocketHeartBeat);
-                keepassClient.webSocketHeartBeat = setInterval(keepassClient.sendWebSocketHeartBeat, 25000);
-                resolve();
-            });
-        } catch (_e) {
-            keepassClient.webSocket = null;
-            onDisconnected();
-        }
-    });
 };

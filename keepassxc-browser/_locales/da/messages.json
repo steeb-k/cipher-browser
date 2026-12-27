@@ -87,10 +87,6 @@
         "message": "Udfyld attribut...",
         "description": "Context menu parent item for filling a custom attribute."
     },
-    "contextMenuRequestGlobalAutoType": {
-        "message": "Anmod Global autoskriv",
-        "description": "Global Auto-Type shortcut text."
-    },
     "multipleCredentialsDetected": {
         "message": "Registrerede HTTP-autentifikation med flere loginoplysninger. Klik på udvidelses-ikonet for at vælge den korrekte.",
         "description": "Notification when HTTP Authentication has multiple credentials detected."
@@ -486,14 +482,6 @@
         "message": "KeePassXC-Browser er stødt på en fejl:",
         "description": "A text shown above error message in the popup."
     },
-    "popupUpdateAvailable": {
-        "message": "Du bruger en gammel version af KeePassXC.",
-        "description": "Popup warning message about old version of KeePassXC."
-    },
-    "popupDownloadNewVersion": {
-        "message": "Download venligst den seneste version fra keepassxc.org",
-        "description": "Popup warning message link when KeePassXC version is not up-to-date."
-    },
     "popupGettingStartedText": {
         "message": "Er du førstegangsbruger? Se vores Starter vejledning for at komme i gang.",
         "description": "Popup information message about Getting Started Guide."
@@ -730,10 +718,6 @@
         "message": "Reconnect",
         "description": "Reconnect button text."
     },
-    "optionsWebSocketError": {
-        "message": "Cannot connect to WebSocket port.",
-        "description": "Cannot connect to WebSocket port text."
-    },
     "optionsNativeMessagingError": {
         "message": "Cannot connect to keepassxc-proxy using native messaging.",
         "description": "Cannot connect to keepassxc-proxy using native messaging text."
@@ -753,10 +737,6 @@
     "optionsButtonEdit": {
         "message": "Rediger",
         "description": "Edit button text."
-    },
-    "optionsButtonUpdate": {
-        "message": "Søg efter opdateringer",
-        "description": "Check for updates button text."
     },
     "optionsButtonRemoveNow": {
         "message": "Ja, fjern nu",
@@ -826,14 +806,6 @@
         "message": "Hent automatisk loginoplysninger.",
         "description": "Automatically retrieve credentials checkbox text."
     },
-    "optionsCheckboxAutomaticReconnect": {
-        "message": "Genopret automatisk forbindelse til KeePassXC",
-        "description": "Auto-reconnect checkbox text."
-    },
-    "optionsAutomaticReconnectWarning": {
-        "message": "Advarsel! Funktionaliteten er eksperimentel. Brug den på egen risiko.",
-        "description": "Auto-reconnect warning message."
-    },
     "optionsCheckboxAutoFillSingleEntry": {
         "message": "Udfyld automatisk enkelte loginoplysninger.",
         "description": "Automatically fill-in single credential entry checkbox text."
@@ -865,10 +837,6 @@
     "optionsCheckboxShowNotifications": {
         "message": "Vis notifikationer.",
         "description": "Show notifications checkbox text."
-    },
-    "optionsCheckboxUseMonochromeToolbarIcon": {
-        "message": "Brug monokromt ikon på værktøjslinjen.",
-        "description": "Use monochrome toolbar icon checkbox text."
     },
     "optionsCheckboxUseCompactMode": {
         "message": "Brug kompakt tilstand",
@@ -902,22 +870,6 @@
         "message": "Tillad udfyldning af HTTP Basic Auth-legitimationsoplysninger.",
         "description": "Allow filling HTTP Basic Auth credentials checkbox text."
     },
-    "optionsConnectionMethod": {
-        "message": "Connection method",
-        "description": "Connection method selection text."
-    },
-    "optionsConnectionMethodHelpText": {
-        "message": "If native messaging is blocked in your browser, you can switch to a direct WebSocket sonnection. The feature must be enabled from KeePassXC side to work. Browser restart is required.",
-        "description": "Connection method help text."
-    },
-    "optionsConnectionMethodNativeMessaging": {
-        "message": "Native messaging",
-        "description": "Native messaging option for Connection method."
-    },
-    "optionsConnectionMethodWebSocket": {
-        "message": "WebSocket",
-        "description": "WebSocket option for Connection method."
-    },
     "optionsDebugLogging": {
         "message": "Logning til fejlretning",
         "description": "Debug logging checkbox text."
@@ -925,26 +877,6 @@
     "optionsDebugLoggingHelpText": {
         "message": "Aktiver logning til fejlretning. Supplerende konsolbeskeder vil være synlige i både baggrunds- og indholdsscripts.",
         "description": "Debug logging help text."
-    },
-    "optionsRadioText": {
-        "message": "Søg efter opdateringer til KeePassXC:",
-        "description": "Text above radio buttons in the settings page."
-    },
-    "optionsRadioThreeDays": {
-        "message": "hver tredje dag",
-        "description": "Radio button text."
-    },
-    "optionsRadioWeek": {
-        "message": "hver uge",
-        "description": "Radio button text."
-    },
-    "optionsRadioMonth": {
-        "message": "hver måned",
-        "description": "Radio button text."
-    },
-    "optionsRadioNever": {
-        "message": "aldrig",
-        "description": "Radio button text."
     },
     "optionsThemeSelectionHeader": {
         "message": "Farvetema",
@@ -1018,10 +950,6 @@
         "message": "KeePassXC-Browser indhenter automatisk loginoplysninger når et faneblad aktiveres.",
         "description": "Auto-Retrive Credentials option help text."
     },
-    "optionsAutomaticReconnectHelpText": {
-        "message": "Genopret automatisk forbindelse til KeePassXC når den registreres.",
-        "description": "Auto-reconnect option help text."
-    },
     "optionsAutoFillSingleEntryHelpText": {
         "message": "Lad KeePassXC-Browser udfylde loginoplysninger automatisk hvis den kun modtager én indtastning.",
         "description": "Auto-Fill Single Entry option help text."
@@ -1049,10 +977,6 @@
     "optionsShowNotificationsHelpText": {
         "message": "Vis underretninger for fejl når der kræves brugerinteraktion.",
         "description": "Show notifications option help text."
-    },
-    "optionsUseMonochromeToolbarIconHelpText": {
-        "message": "Brug et monokromt ikon med farvede badges i værktøjslinjen, der tilpasser sig det lyse/mørke browsertema.",
-        "description": "Use monochrome toolbar icon option help text."
     },
     "optionsUseCompactModeHelpText": {
         "message": " Brug en kompakt version af dropdown-listen til at vælge loginoplysninger.",
@@ -1090,14 +1014,6 @@
         "message": "Loginoplysninger ryddes fra baggrundsfaner efter tidsudløbet og der vil blive spurgt om tilladelser til disse sider igen.",
         "description": "Clear credentials timeout help text."
     },
-    "optionsWebSocketPort": {
-        "message": "WebSocket port (default: 7580)",
-        "description": "WebSocket port"
-    },
-    "optionsIncorrectWebSocketPort": {
-        "message": "Incorrect WebSocket port.",
-        "description": "Incorrect WebSocket port text."
-    },
     "optionsVersionInfoText": {
         "message": "KeePassXC-Browser behøver KeePassXC for at indhente loginoplysninger.",
         "description": "Settings page version info text."
@@ -1105,14 +1021,6 @@
     "optionsVersionDownload": {
         "message": "Du kan downloade den seneste stabile version fra $1",
         "description": "Settings page download link."
-    },
-    "optionsVersionRunning": {
-        "message": "Du kører KeePassXC-version: $1",
-        "description": "Settings page info text of user's KeePassXC version."
-    },
-    "optionsLatestVersion": {
-        "message": "Seneste tilgængelige version af KeePassXC: $1",
-        "description": "Settings page info text about the latest KeePassXC version."
     },
     "optionsKeePassXCVersionRequired": {
         "message": "Kræver KeePassXC-version: $1",
@@ -1445,10 +1353,6 @@
     "optionsSavingCredentialsTitle": {
         "message": "Lagring af loginoplysninger",
         "description": "Saving credentials title in settings page"
-    },
-    "optionsUpdatesTitle": {
-        "message": "Opdateringer",
-        "description": "Updates title in settings page"
     },
     "optionsAdvancedSettingsTitle": {
         "message": "Avancerede indstillinger",

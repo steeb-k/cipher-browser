@@ -79,6 +79,9 @@ kpxcEvent.onGetStatus = async function(tab, args = []) {
     try {
         const [ internalPoll = false, triggerUnlock = false, forceShowDefault ] = args;
         if (!internalPoll) {
+            // Opening the popup is a good moment to look for Cipher again
+            await keepass.autoReconnect(tab, true);
+
             const response = await keepass.testAssociation(tab, [ true, triggerUnlock ]);
             if (!response) {
                 return kpxcEvent.showStatus(tab, false);
@@ -203,10 +206,6 @@ kpxcEvent.compareMultipleVersions = async function(tab, args = []) {
     return keepass.compareMultipleVersions(args[0], args[1]);
 };
 
-kpxcEvent.getIsKeePassXCAvailable = async function() {
-    return keepass.isKeePassXCAvailable;
-};
-
 kpxcEvent.hideGettingStartedGuideAlert = async function(tab) {
     const settings = await kpxcEvent.onLoadSettings();
     settings.showGettingStartedGuideAlert = false;
@@ -240,8 +239,6 @@ kpxcEvent.messageHandlers = {
     'banner_set_position': page.setBannerPosition,
     'check_database_hash': keepass.checkDatabaseHash,
     'create_new_group': keepass.createNewGroup,
-    'enable_automatic_reconnect': keepass.enableAutomaticReconnect,
-    'disable_automatic_reconnect': keepass.disableAutomaticReconnect,
     'fill_http_auth': page.fillHttpAuth,
     'frame_message': kpxcEvent.sendBackToTabs,
     'generate_password': keepass.generatePassword,
@@ -260,7 +257,7 @@ kpxcEvent.messageHandlers = {
     'hide_troubleshooting_guide_alert': kpxcEvent.hideTroubleshootingGuideAlert,
     'iframe_detected': kpxcEvent.onIframeDetected,
     'init_http_auth': kpxcEvent.initHttpAuth,
-    'is_connected': kpxcEvent.getIsKeePassXCAvailable,
+    'is_connected': keepass.checkConnection,
     'is_iframe_allowed': page.isIframeAllowed,
     'is_site_ignored': page.isSiteIgnored,
     'load_keyring': kpxcEvent.onLoadKeyRing,
@@ -285,7 +282,6 @@ kpxcEvent.messageHandlers = {
     'popup_login': kpxcEvent.onLoginPopup,
     'reconnect': kpxcEvent.onReconnect,
     'remove_credentials_from_tab_information': kpxcEvent.onRemoveCredentialsFromTabInformation,
-    'request_autotype': keepass.requestAutotype,
     'reset_all_settings': page.resetAllSettings,
     'retrieve_credentials': page.retrieveCredentials,
     'show_default_browseraction': browserAction.showDefault,

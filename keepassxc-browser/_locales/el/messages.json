@@ -87,10 +87,6 @@
         "message": "Συμπλήρωση ιδιότητας…",
         "description": "Context menu parent item for filling a custom attribute."
     },
-    "contextMenuRequestGlobalAutoType": {
-        "message": "Αίτημα καθολικής αυτόματης πληκτρολόγησης",
-        "description": "Global Auto-Type shortcut text."
-    },
     "multipleCredentialsDetected": {
         "message": "Εντοπίστηκε ταυτοποίηση HTTP με πολλαπλά διαπιστευτήρια. Κάντε κλικ στο εικονίδιο της επέκτασης για να επιλέξετε τα σωστά.",
         "description": "Notification when HTTP Authentication has multiple credentials detected."
@@ -486,14 +482,6 @@
         "message": "Το KeePassXC-Browser αντιμετώπισε σφάλμα:",
         "description": "A text shown above error message in the popup."
     },
-    "popupUpdateAvailable": {
-        "message": "Χρησιμοποιείτε μια παλιά έκδοση του KeePassXC.",
-        "description": "Popup warning message about old version of KeePassXC."
-    },
-    "popupDownloadNewVersion": {
-        "message": "Κάντε λήψη της τελευταίας έκδοσης από το keepassxc.org",
-        "description": "Popup warning message link when KeePassXC version is not up-to-date."
-    },
     "popupGettingStartedText": {
         "message": "Χρησιμοποιείτε την επέκταση για πρώτη φορά; Δείτε τον οδηγό πρώτων βημάτων.",
         "description": "Popup information message about Getting Started Guide."
@@ -730,10 +718,6 @@
         "message": "Επανασύνδεση",
         "description": "Reconnect button text."
     },
-    "optionsWebSocketError": {
-        "message": "Δεν είναι δυνατή η σύνδεση στη θύρα WebSocket.",
-        "description": "Cannot connect to WebSocket port text."
-    },
     "optionsNativeMessagingError": {
         "message": "Δεν είναι δυνατή η σύνδεση στο keepassxc-proxy μέσω εγγενούς ανταλλαγής μηνυμάτων.",
         "description": "Cannot connect to keepassxc-proxy using native messaging text."
@@ -753,10 +737,6 @@
     "optionsButtonEdit": {
         "message": "Επεξεργασία",
         "description": "Edit button text."
-    },
-    "optionsButtonUpdate": {
-        "message": "Έλεγχος για ενημερώσεις",
-        "description": "Check for updates button text."
     },
     "optionsButtonRemoveNow": {
         "message": "Ναι, αφαίρεση τώρα",
@@ -826,14 +806,6 @@
         "message": "Αυτόματη ανάκτηση διαπιστευτηρίων",
         "description": "Automatically retrieve credentials checkbox text."
     },
-    "optionsCheckboxAutomaticReconnect": {
-        "message": "Αυτόματη επανασύνδεση στο KeePassXC",
-        "description": "Auto-reconnect checkbox text."
-    },
-    "optionsAutomaticReconnectWarning": {
-        "message": "Προειδοποίηση! Αυτή η λειτουργία είναι πειραματική. Χρησιμοποιήστε τη με δική σας ευθύνη.",
-        "description": "Auto-reconnect warning message."
-    },
     "optionsCheckboxAutoFillSingleEntry": {
         "message": "Αυτόματη συμπλήρωση όταν υπάρχει μία μόνο καταχώρηση διαπιστευτηρίων",
         "description": "Automatically fill-in single credential entry checkbox text."
@@ -865,10 +837,6 @@
     "optionsCheckboxShowNotifications": {
         "message": "Εμφάνιση ειδοποιήσεων",
         "description": "Show notifications checkbox text."
-    },
-    "optionsCheckboxUseMonochromeToolbarIcon": {
-        "message": "Χρήση μονόχρωμου εικονιδίου εργαλειοθήκης",
-        "description": "Use monochrome toolbar icon checkbox text."
     },
     "optionsCheckboxUseCompactMode": {
         "message": "Χρήση συμπαγούς λειτουργίας",
@@ -902,22 +870,6 @@
         "message": "Να επιτρέπεται η συμπλήρωση διαπιστευτηρίων βασικής ταυτοποίησης HTTP",
         "description": "Allow filling HTTP Basic Auth credentials checkbox text."
     },
-    "optionsConnectionMethod": {
-        "message": "Μέθοδος σύνδεσης",
-        "description": "Connection method selection text."
-    },
-    "optionsConnectionMethodHelpText": {
-        "message": "Αν η εγγενής ανταλλαγή μηνυμάτων αποκλείεται στον φυλλομετρητή σας, μπορείτε να μεταβείτε σε απευθείας σύνδεση WebSocket. Η λειτουργία πρέπει να είναι ενεργοποιημένη και στο KeePassXC για να λειτουργήσει. Απαιτείται επανεκκίνηση του φυλλομετρητή.",
-        "description": "Connection method help text."
-    },
-    "optionsConnectionMethodNativeMessaging": {
-        "message": "Εγγενής ανταλλαγή μηνυμάτων",
-        "description": "Native messaging option for Connection method."
-    },
-    "optionsConnectionMethodWebSocket": {
-        "message": "WebSocket",
-        "description": "WebSocket option for Connection method."
-    },
     "optionsDebugLogging": {
         "message": "Καταγραφή αποσφαλμάτωσης",
         "description": "Debug logging checkbox text."
@@ -925,26 +877,6 @@
     "optionsDebugLoggingHelpText": {
         "message": "Ενεργοποίηση καταγραφής αποσφαλμάτωσης. Πρόσθετα μηνύματα κονσόλας θα εμφανίζονται τόσο στα σενάρια παρασκηνίου όσο και στα σενάρια περιεχομένου.",
         "description": "Debug logging help text."
-    },
-    "optionsRadioText": {
-        "message": "Έλεγχος για ενημερώσεις του KeePassXC:",
-        "description": "Text above radio buttons in the settings page."
-    },
-    "optionsRadioThreeDays": {
-        "message": "κάθε τρεις ημέρες",
-        "description": "Radio button text."
-    },
-    "optionsRadioWeek": {
-        "message": "κάθε εβδομάδα",
-        "description": "Radio button text."
-    },
-    "optionsRadioMonth": {
-        "message": "κάθε μήνα",
-        "description": "Radio button text."
-    },
-    "optionsRadioNever": {
-        "message": "ποτέ",
-        "description": "Radio button text."
     },
     "optionsThemeSelectionHeader": {
         "message": "Θέμα χρώματος",
@@ -1018,10 +950,6 @@
         "message": "Το KeePassXC-Browser θα ανακτήσει αμέσως τα διαπιστευτήρια όταν ενεργοποιηθεί μια καρτέλα.",
         "description": "Auto-Retrive Credentials option help text."
     },
-    "optionsAutomaticReconnectHelpText": {
-        "message": "Επανασυνδέεται αυτόματα στο KeePassXC όταν εντοπιστεί.",
-        "description": "Auto-reconnect option help text."
-    },
     "optionsAutoFillSingleEntryHelpText": {
         "message": "Αφήστε το KeePassXC-Browser να συμπληρώνει αυτόματα τα διαπιστευτήρια εάν λάβει μόνο μία καταχώρηση.",
         "description": "Auto-Fill Single Entry option help text."
@@ -1049,10 +977,6 @@
     "optionsShowNotificationsHelpText": {
         "message": "Εμφάνιση ειδοποιήσεων για σφάλματα και όταν απαιτείται αλληλεπίδραση του χρήστη.",
         "description": "Show notifications option help text."
-    },
-    "optionsUseMonochromeToolbarIconHelpText": {
-        "message": "Χρήση μονόχρωμου εικονιδίου με έγχρωμα σήματα στην εργαλειοθήκη, που προσαρμόζεται στο φωτεινό/σκοτεινό θέμα του φυλλομετρητή.",
-        "description": "Use monochrome toolbar icon option help text."
     },
     "optionsUseCompactModeHelpText": {
         "message": "Χρήση συμπαγούς έκδοσης της αναπτυσσόμενης λίστας για την επιλογή διαπιστευτηρίων.",
@@ -1090,14 +1014,6 @@
         "message": "Τα διαπιστευτήρια εκκαθαρίζονται από τις καρτέλες παρασκηνίου μετά τη λήξη του χρονικού ορίου και θα ζητηθούν ξανά άδειες για αυτές τις σελίδες.",
         "description": "Clear credentials timeout help text."
     },
-    "optionsWebSocketPort": {
-        "message": "Θύρα WebSocket (εξ ορισμού: 7580)",
-        "description": "WebSocket port"
-    },
-    "optionsIncorrectWebSocketPort": {
-        "message": "Μη έγκυρη θύρα WebSocket.",
-        "description": "Incorrect WebSocket port text."
-    },
     "optionsVersionInfoText": {
         "message": "Το KeePassXC-Browser χρειάζεται το KeePassXC για να ανακτήσει διαπιστευτήρια.",
         "description": "Settings page version info text."
@@ -1105,14 +1021,6 @@
     "optionsVersionDownload": {
         "message": "Μπορείτε να πραγματοποιήσετε λήψη της τελευταίας σταθερής έκδοσης από $1",
         "description": "Settings page download link."
-    },
-    "optionsVersionRunning": {
-        "message": "Εκτελείτε το KeePassXC έκδοση: $1",
-        "description": "Settings page info text of user's KeePassXC version."
-    },
-    "optionsLatestVersion": {
-        "message": "Τελευταία διαθέσιμη έκδοση του KeePassXC: $1",
-        "description": "Settings page info text about the latest KeePassXC version."
     },
     "optionsKeePassXCVersionRequired": {
         "message": "Απαιτείται το KeePassXC έκδοση: $1",
@@ -1445,10 +1353,6 @@
     "optionsSavingCredentialsTitle": {
         "message": "Αποθήκευση διαπιστευτηρίων",
         "description": "Saving credentials title in settings page"
-    },
-    "optionsUpdatesTitle": {
-        "message": "Ενημερώσεις",
-        "description": "Updates title in settings page"
     },
     "optionsAdvancedSettingsTitle": {
         "message": "Ρυθμίσεις για προχωρημένους",

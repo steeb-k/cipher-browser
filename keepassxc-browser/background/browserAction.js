@@ -89,11 +89,10 @@ browserAction.generateIconName = async function(iconType) {
     let style = ICON_COLORS.includes(iconColor) ? iconColor : 'colored';
 
     // Monochrome is the one choice this extension can serve better than the
-    // tray can: a panel gets a fixed pixmap, but here the browser's own colour
+    // tray can: a panel gets a fixed pixmap, but here the browser's own color
     // scheme is readable, so the icon can follow it instead of committing to
-    // one shade. useMonochromeToolbarIcon stays honoured as an override for
-    // anyone who set it before the colour was Cipher's to choose.
-    if (style === 'monochrome' || page?.settings?.useMonochromeToolbarIcon) {
+    // one shade.
+    if (style === 'monochrome') {
         style = page?.settings?.colorTheme === 'system' || !page?.settings?.colorTheme
             ? await retrieveColorScheme()
             : page.settings.colorTheme;

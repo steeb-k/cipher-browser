@@ -87,10 +87,6 @@
         "message": "Täytä attribuutti...",
         "description": "Context menu parent item for filling a custom attribute."
     },
-    "contextMenuRequestGlobalAutoType": {
-        "message": "Käytä automaattisyöttöä",
-        "description": "Global Auto-Type shortcut text."
-    },
     "multipleCredentialsDetected": {
         "message": "Havaittiin useita tietueita sisältävä HTTP-todennus. Valitse haluamasi klikkaamalla laajennuksen kuvaketta.",
         "description": "Notification when HTTP Authentication has multiple credentials detected."
@@ -486,14 +482,6 @@
         "message": "KeePassXC-Browser havaitsi virheen:",
         "description": "A text shown above error message in the popup."
     },
-    "popupUpdateAvailable": {
-        "message": "Käytät KeePassXC:n vanhaa versiota.",
-        "description": "Popup warning message about old version of KeePassXC."
-    },
-    "popupDownloadNewVersion": {
-        "message": "Lataa uusin versio osoitteesta keepassxc.org",
-        "description": "Popup warning message link when KeePassXC version is not up-to-date."
-    },
     "popupGettingStartedText": {
         "message": "Oletko uusi käyttäjä? Lue Getting Started Guide -opas.",
         "description": "Popup information message about Getting Started Guide."
@@ -730,10 +718,6 @@
         "message": "Yhdistä uudelleen",
         "description": "Reconnect button text."
     },
-    "optionsWebSocketError": {
-        "message": "Yhdistäminen WebSocket-porttiin ei onnistu.",
-        "description": "Cannot connect to WebSocket port text."
-    },
     "optionsNativeMessagingError": {
         "message": "Yhdistäminen keepassxc-proxy:yn native messaging -rajapinnan kautta ei onnistu.",
         "description": "Cannot connect to keepassxc-proxy using native messaging text."
@@ -753,10 +737,6 @@
     "optionsButtonEdit": {
         "message": "Muokkaa",
         "description": "Edit button text."
-    },
-    "optionsButtonUpdate": {
-        "message": "Tarkista päivitykset",
-        "description": "Check for updates button text."
     },
     "optionsButtonRemoveNow": {
         "message": "Kyllä, poista",
@@ -826,14 +806,6 @@
         "message": "Nouda tietueet automaattisesti",
         "description": "Automatically retrieve credentials checkbox text."
     },
-    "optionsCheckboxAutomaticReconnect": {
-        "message": "Yhdistä automaattisesti uudelleen KeePassXC:hen",
-        "description": "Auto-reconnect checkbox text."
-    },
-    "optionsAutomaticReconnectWarning": {
-        "message": "Varoitus! Tämä toiminnallisuus on kokeellinen. Käytä omalla vastuulla.",
-        "description": "Auto-reconnect warning message."
-    },
     "optionsCheckboxAutoFillSingleEntry": {
         "message": "Täytä yksittäinen tietue automaattisesti",
         "description": "Automatically fill-in single credential entry checkbox text."
@@ -865,10 +837,6 @@
     "optionsCheckboxShowNotifications": {
         "message": "Näytä ilmoitukset",
         "description": "Show notifications checkbox text."
-    },
-    "optionsCheckboxUseMonochromeToolbarIcon": {
-        "message": "Käytä mustavalkoisia ikoneita työkalupalkissa",
-        "description": "Use monochrome toolbar icon checkbox text."
     },
     "optionsCheckboxUseCompactMode": {
         "message": "Käytä kompaktia tilaa",
@@ -902,22 +870,6 @@
         "message": "Salli HTTP Basic Auth -tietueiden täyttäminen",
         "description": "Allow filling HTTP Basic Auth credentials checkbox text."
     },
-    "optionsConnectionMethod": {
-        "message": "Yhteystapa",
-        "description": "Connection method selection text."
-    },
-    "optionsConnectionMethodHelpText": {
-        "message": "Jos native messaging -rajapinta on estetty selaimessasi, voit käyttää suoraa WebSocket-yhteyttä. Toiminnallisuuden täytyy olla aktivoitu myös KeePassXC:n puolella. Selain täytyy käynnistää uudelleen.",
-        "description": "Connection method help text."
-    },
-    "optionsConnectionMethodNativeMessaging": {
-        "message": "Native messaging",
-        "description": "Native messaging option for Connection method."
-    },
-    "optionsConnectionMethodWebSocket": {
-        "message": "WebSocket",
-        "description": "WebSocket option for Connection method."
-    },
     "optionsDebugLogging": {
         "message": "Virheenkorjausloki",
         "description": "Debug logging checkbox text."
@@ -925,26 +877,6 @@
     "optionsDebugLoggingHelpText": {
         "message": "Ottaa käyttöön virheenkorjauslokin. Lisäviestit kirjoitetaan konsoliin sekä tausta-, että sisältöskriptoista.",
         "description": "Debug logging help text."
-    },
-    "optionsRadioText": {
-        "message": "Tarkista KeePassXC:n päivitykset:",
-        "description": "Text above radio buttons in the settings page."
-    },
-    "optionsRadioThreeDays": {
-        "message": "joka kolmas päivä",
-        "description": "Radio button text."
-    },
-    "optionsRadioWeek": {
-        "message": "joka viikko",
-        "description": "Radio button text."
-    },
-    "optionsRadioMonth": {
-        "message": "joka kuukausi",
-        "description": "Radio button text."
-    },
-    "optionsRadioNever": {
-        "message": "ei koskaan",
-        "description": "Radio button text."
     },
     "optionsThemeSelectionHeader": {
         "message": "Väriteema",
@@ -1018,10 +950,6 @@
         "message": "KeePassXC-Browser noutaa tietueet heti välilehden aktivoituessa.",
         "description": "Auto-Retrive Credentials option help text."
     },
-    "optionsAutomaticReconnectHelpText": {
-        "message": "Yhdistää automaattisesti KeePassXC:hen, kun ohjelma havaitaan taustalla.",
-        "description": "Auto-reconnect option help text."
-    },
     "optionsAutoFillSingleEntryHelpText": {
         "message": "Salli KeePassXC-Browserin täyttää kirjautumistiedot automaattisesti, jos se noutaa vain yksittäisen tietueen.",
         "description": "Auto-Fill Single Entry option help text."
@@ -1049,10 +977,6 @@
     "optionsShowNotificationsHelpText": {
         "message": "Näyttää ilmoituksen virheistä, ja tilanteista jolloin käyttäjältä vaaditaan toimia.",
         "description": "Show notifications option help text."
-    },
-    "optionsUseMonochromeToolbarIconHelpText": {
-        "message": "Käytä värillisten ikoneiden lisäksi mustavalkoisia ikoneita työkalupalkissa, jotka muuttuvat selaimen vaalean tai tumman teeman mukaisesti.",
-        "description": "Use monochrome toolbar icon option help text."
     },
     "optionsUseCompactModeHelpText": {
         "message": "Käytä kompaktia versiota listasta, kun valitset sivulla tietueita.",
@@ -1090,14 +1014,6 @@
         "message": "Tietueet tyhjennetään taustavälilehdiltä määritetyn ajan kuluttua ja välilehtien sivuille pyydetään käyttöoikeus uudelleen.",
         "description": "Clear credentials timeout help text."
     },
-    "optionsWebSocketPort": {
-        "message": "WebSocket-portti (vakio: 7580)",
-        "description": "WebSocket port"
-    },
-    "optionsIncorrectWebSocketPort": {
-        "message": "Väärä WebSocket-portti",
-        "description": "Incorrect WebSocket port text."
-    },
     "optionsVersionInfoText": {
         "message": "KeePassXC-Browser tarvitsee tietueiden noutoon KeePassXC:n.",
         "description": "Settings page version info text."
@@ -1105,14 +1021,6 @@
     "optionsVersionDownload": {
         "message": "Voit ladata viimeisimmän vakaan version osoitteesta $1",
         "description": "Settings page download link."
-    },
-    "optionsVersionRunning": {
-        "message": "Käytät KeePassXC:n versiota: $1",
-        "description": "Settings page info text of user's KeePassXC version."
-    },
-    "optionsLatestVersion": {
-        "message": "Viimeisin saatavilla oleva KeePassXC:n versio: $1",
-        "description": "Settings page info text about the latest KeePassXC version."
     },
     "optionsKeePassXCVersionRequired": {
         "message": "Vaatii KeePassXC:n version: $1",
@@ -1445,10 +1353,6 @@
     "optionsSavingCredentialsTitle": {
         "message": "Tietueiden tallentaminen",
         "description": "Saving credentials title in settings page"
-    },
-    "optionsUpdatesTitle": {
-        "message": "Päivitykset",
-        "description": "Updates title in settings page"
     },
     "optionsAdvancedSettingsTitle": {
         "message": "Lisäasetukset",

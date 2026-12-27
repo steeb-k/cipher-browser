@@ -978,11 +978,6 @@ browser.runtime.onMessage.addListener(async function(req, sender) {
             await kpxc.retrieveCredentials(true);
         } else if (req.action === 'show_password_generator') {
             kpxcPasswordGenerator.showPasswordGenerator();
-        } else if (req.action === 'request_autotype') {
-            // All frames can perform this. Ignore iframes that are not allowed.
-            if (await isIframeAllowed()) {
-                sendMessage('request_autotype', [ window.location.hostname ]);
-            }
         }
     }
 });
@@ -999,6 +994,9 @@ kpxc.reconnect = async function() {
             return false;
         }
     }
+
+    // The database may have been closed without this page having been told
+    await kpxc.updateDatabaseState();
     return true;
 };
 

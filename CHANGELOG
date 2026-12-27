@@ -6,6 +6,32 @@ than the upstream releases they descend from. Upstream's own history is kept
 under the heading further down, unchanged.
 
 
+0.9.7 (2026-12-26)
+=========================
+- Remove Global Auto-Type: the menu item, the shortcut and the request. Cipher
+  does not support it, so choosing it did nothing
+- Remove the WebSocket connection and its settings. Cipher is reached through
+  native messaging only
+- Connect again by itself when Cipher has been restarted, or started after the
+  browser: when the popup is opened, or when something is next asked of Cipher.
+  Attempts made by pages are spaced out while Cipher does not answer, those
+  made by you are not, and nothing polls in the background. This replaces
+  upstream's hidden once-a-second reconnect option
+- Ask Cipher to unlock when an in-field icon or a fill shortcut is used after it
+  was restarted. The first try used to do nothing, or to fill what the page
+  still remembered from before
+- Keep requests, keys and late replies of an old connection away from a new one
+- Fix the popup staying on "Checking status..." in Chromium when its service
+  worker had been stopped, as it is after a while without a connection
+- Show the Reconnect button in the advanced settings
+- Remove the monochrome toolbar icon option, which overrode the color chosen in
+  Cipher. Monochrome is one of Cipher's icon colors and works as before
+- Remove what was left of the update check: its toolbar icons, its stored data
+  and the Updates card. The download link is now on the About page
+- Remove the permission for cookies, which only Global Auto-Type still needed
+- Settings stored or exported by earlier versions still load. The removed
+  options in them are discarded
+
 0.9.6 (2026-12-26)
 =========================
 - Merge KeePassXC-Browser 1.10.5.1, the releases 1.10.4 through 1.10.5.1

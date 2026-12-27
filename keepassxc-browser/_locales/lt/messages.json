@@ -87,10 +87,6 @@
         "message": "Fill Attribute…",
         "description": "Context menu parent item for filling a custom attribute."
     },
-    "contextMenuRequestGlobalAutoType": {
-        "message": "Visuotinio automatinio tipo užklausa",
-        "description": "Global Auto-Type shortcut text."
-    },
     "multipleCredentialsDetected": {
         "message": "HTTP autentifikavimas su aptiktais keliais kredencialais. Spustelėkite plėtinio piktogramą, kad pasirinktumėte tinkamą.",
         "description": "Notification when HTTP Authentication has multiple credentials detected."
@@ -486,14 +482,6 @@
         "message": "KeePassXC-Browser susidūrė su klaida:",
         "description": "A text shown above error message in the popup."
     },
-    "popupUpdateAvailable": {
-        "message": "Naudojate seną KeePassXC versiją.",
-        "description": "Popup warning message about old version of KeePassXC."
-    },
-    "popupDownloadNewVersion": {
-        "message": "Atsisiųskite naujausią versiją iš keepassxc.org",
-        "description": "Popup warning message link when KeePassXC version is not up-to-date."
-    },
     "popupGettingStartedText": {
         "message": "Ar esate pirmą kartą vartotojas? Peržiūrėkite mūsų darbo pradžios vadovą.",
         "description": "Popup information message about Getting Started Guide."
@@ -730,10 +718,6 @@
         "message": "Reconnect",
         "description": "Reconnect button text."
     },
-    "optionsWebSocketError": {
-        "message": "Cannot connect to WebSocket port.",
-        "description": "Cannot connect to WebSocket port text."
-    },
     "optionsNativeMessagingError": {
         "message": "Cannot connect to keepassxc-proxy using native messaging.",
         "description": "Cannot connect to keepassxc-proxy using native messaging text."
@@ -753,10 +737,6 @@
     "optionsButtonEdit": {
         "message": "Edit",
         "description": "Edit button text."
-    },
-    "optionsButtonUpdate": {
-        "message": "Tikrinti ar yra atnaujinimų",
-        "description": "Check for updates button text."
     },
     "optionsButtonRemoveNow": {
         "message": "Taip, šalinti dabar",
@@ -826,14 +806,6 @@
         "message": "Automatically retrieve credentials",
         "description": "Automatically retrieve credentials checkbox text."
     },
-    "optionsCheckboxAutomaticReconnect": {
-        "message": "Automatically reconnect to KeePassXC",
-        "description": "Auto-reconnect checkbox text."
-    },
-    "optionsAutomaticReconnectWarning": {
-        "message": "Įspėjimas! Ši funkcija yra eksperimentinė. Naudokite savo pačių rizika.",
-        "description": "Auto-reconnect warning message."
-    },
     "optionsCheckboxAutoFillSingleEntry": {
         "message": "Automatically fill in single-credential entries",
         "description": "Automatically fill-in single credential entry checkbox text."
@@ -865,10 +837,6 @@
     "optionsCheckboxShowNotifications": {
         "message": "Show notifications",
         "description": "Show notifications checkbox text."
-    },
-    "optionsCheckboxUseMonochromeToolbarIcon": {
-        "message": "Use monochrome toolbar icon",
-        "description": "Use monochrome toolbar icon checkbox text."
     },
     "optionsCheckboxUseCompactMode": {
         "message": "Use compact mode",
@@ -902,22 +870,6 @@
         "message": "Allow filling HTTP Basic Auth credentials",
         "description": "Allow filling HTTP Basic Auth credentials checkbox text."
     },
-    "optionsConnectionMethod": {
-        "message": "Connection method",
-        "description": "Connection method selection text."
-    },
-    "optionsConnectionMethodHelpText": {
-        "message": "If native messaging is blocked in your browser, you can switch to a direct WebSocket sonnection. The feature must be enabled from KeePassXC side to work. Browser restart is required.",
-        "description": "Connection method help text."
-    },
-    "optionsConnectionMethodNativeMessaging": {
-        "message": "Native messaging",
-        "description": "Native messaging option for Connection method."
-    },
-    "optionsConnectionMethodWebSocket": {
-        "message": "WebSocket",
-        "description": "WebSocket option for Connection method."
-    },
     "optionsDebugLogging": {
         "message": "Derinimo registravimas",
         "description": "Debug logging checkbox text."
@@ -925,26 +877,6 @@
     "optionsDebugLoggingHelpText": {
         "message": "Įgalinti derinimo registravimą. Papildomi konsolės pranešimai bus matomi tiek fone, tiek turinio scenarijuose.",
         "description": "Debug logging help text."
-    },
-    "optionsRadioText": {
-        "message": "Tikrinti ar yra KeePassXC atnaujinimų:",
-        "description": "Text above radio buttons in the settings page."
-    },
-    "optionsRadioThreeDays": {
-        "message": "kas tris dienas",
-        "description": "Radio button text."
-    },
-    "optionsRadioWeek": {
-        "message": "kas savaitę",
-        "description": "Radio button text."
-    },
-    "optionsRadioMonth": {
-        "message": "kas mėnesį",
-        "description": "Radio button text."
-    },
-    "optionsRadioNever": {
-        "message": "niekada",
-        "description": "Radio button text."
     },
     "optionsThemeSelectionHeader": {
         "message": "Spalvų tema",
@@ -1018,10 +950,6 @@
         "message": "\"KeePassXC-Browser\" iškart gaus kredencialus, kai bus suaktyvintas skirtukas.",
         "description": "Auto-Retrive Credentials option help text."
     },
-    "optionsAutomaticReconnectHelpText": {
-        "message": "Iš naujo automatiškai prisijungia prie KeePassXC, kai jis aptinkamas.",
-        "description": "Auto-reconnect option help text."
-    },
     "optionsAutoFillSingleEntryHelpText": {
         "message": "Leiskite \"KeePassXC-Browser\" automatiškai užpildyti kredencialus, jei ji gauna tik vieną įrašą.",
         "description": "Auto-Fill Single Entry option help text."
@@ -1049,10 +977,6 @@
     "optionsShowNotificationsHelpText": {
         "message": "Rodyti pranešimus apie klaidas ir kada reikia vartotojo sąveikos.",
         "description": "Show notifications option help text."
-    },
-    "optionsUseMonochromeToolbarIconHelpText": {
-        "message": "Use a monochrome icon with colored badges in toolbar that adapts to light/dark browser theme.",
-        "description": "Use monochrome toolbar icon option help text."
     },
     "optionsUseCompactModeHelpText": {
         "message": "Use a compact version of the dropdown list to select credentials.",
@@ -1090,14 +1014,6 @@
         "message": "Kredencialai išvalomi iš fono skirtukų po skirtojo laiko ir tų puslapių leidimai bus vėl paprašyti.",
         "description": "Clear credentials timeout help text."
     },
-    "optionsWebSocketPort": {
-        "message": "WebSocket port (default: 7580)",
-        "description": "WebSocket port"
-    },
-    "optionsIncorrectWebSocketPort": {
-        "message": "Incorrect WebSocket port.",
-        "description": "Incorrect WebSocket port text."
-    },
     "optionsVersionInfoText": {
         "message": "\"KeePassXC-Browser\" reikia \"KeePassXC\", kad gautų kredencialus.",
         "description": "Settings page version info text."
@@ -1105,14 +1021,6 @@
     "optionsVersionDownload": {
         "message": "Naujausią stabilią versiją galite atsisiųsti iš $1",
         "description": "Settings page download link."
-    },
-    "optionsVersionRunning": {
-        "message": "Naudojate KeePassXC versiją: $1",
-        "description": "Settings page info text of user's KeePassXC version."
-    },
-    "optionsLatestVersion": {
-        "message": "Naujausia prieinama KeePassXC versija: $1",
-        "description": "Settings page info text about the latest KeePassXC version."
     },
     "optionsKeePassXCVersionRequired": {
         "message": "Reikalinga KeePassXC versija: $1",
@@ -1445,10 +1353,6 @@
     "optionsSavingCredentialsTitle": {
         "message": "Kredencialų įrašymas",
         "description": "Saving credentials title in settings page"
-    },
-    "optionsUpdatesTitle": {
-        "message": "Naujiniai",
-        "description": "Updates title in settings page"
     },
     "optionsAdvancedSettingsTitle": {
         "message": "Išplėstiniai nustatymai",

@@ -87,10 +87,6 @@
         "message": "属性を入力…",
         "description": "Context menu parent item for filling a custom attribute."
     },
-    "contextMenuRequestGlobalAutoType": {
-        "message": "グローバル自動入力を要求",
-        "description": "Global Auto-Type shortcut text."
-    },
     "multipleCredentialsDetected": {
         "message": "HTTP 認証で複数の資格情報が検出されました。拡張機能のアイコンをクリックして正しいものを選択してください。",
         "description": "Notification when HTTP Authentication has multiple credentials detected."
@@ -486,14 +482,6 @@
         "message": "エラーが発生しました:",
         "description": "A text shown above error message in the popup."
     },
-    "popupUpdateAvailable": {
-        "message": "KeePassXC の古いバージョンを使用しています。",
-        "description": "Popup warning message about old version of KeePassXC."
-    },
-    "popupDownloadNewVersion": {
-        "message": "keepassxc.org から最新バージョンをダウンロードしてください",
-        "description": "Popup warning message link when KeePassXC version is not up-to-date."
-    },
     "popupGettingStartedText": {
         "message": "初めて使用する場合はスタートガイドを確認してみてください。",
         "description": "Popup information message about Getting Started Guide."
@@ -730,10 +718,6 @@
         "message": "Reconnect",
         "description": "Reconnect button text."
     },
-    "optionsWebSocketError": {
-        "message": "Cannot connect to WebSocket port.",
-        "description": "Cannot connect to WebSocket port text."
-    },
     "optionsNativeMessagingError": {
         "message": "Cannot connect to keepassxc-proxy using native messaging.",
         "description": "Cannot connect to keepassxc-proxy using native messaging text."
@@ -753,10 +737,6 @@
     "optionsButtonEdit": {
         "message": "編集",
         "description": "Edit button text."
-    },
-    "optionsButtonUpdate": {
-        "message": "更新を確認",
-        "description": "Check for updates button text."
     },
     "optionsButtonRemoveNow": {
         "message": "はい、今すぐ削除します",
@@ -826,14 +806,6 @@
         "message": "資格情報を自動的に読み込む",
         "description": "Automatically retrieve credentials checkbox text."
     },
-    "optionsCheckboxAutomaticReconnect": {
-        "message": "KeePassXC へ自動的に再接続する",
-        "description": "Auto-reconnect checkbox text."
-    },
-    "optionsAutomaticReconnectWarning": {
-        "message": "警告！これは実験段階の機能です。自己責任で使用してください。",
-        "description": "Auto-reconnect warning message."
-    },
     "optionsCheckboxAutoFillSingleEntry": {
         "message": "単一の資格情報エントリーに自動入力する",
         "description": "Automatically fill-in single credential entry checkbox text."
@@ -865,10 +837,6 @@
     "optionsCheckboxShowNotifications": {
         "message": "通知を表示する",
         "description": "Show notifications checkbox text."
-    },
-    "optionsCheckboxUseMonochromeToolbarIcon": {
-        "message": "モノクロのツールバーアイコンを使用する",
-        "description": "Use monochrome toolbar icon checkbox text."
     },
     "optionsCheckboxUseCompactMode": {
         "message": "コンパクトモードを使用する",
@@ -902,22 +870,6 @@
         "message": "HTTP ベーシック認証への資格情報の補完を許可する",
         "description": "Allow filling HTTP Basic Auth credentials checkbox text."
     },
-    "optionsConnectionMethod": {
-        "message": "接続方法",
-        "description": "Connection method selection text."
-    },
-    "optionsConnectionMethodHelpText": {
-        "message": "If native messaging is blocked in your browser, you can switch to a direct WebSocket sonnection. The feature must be enabled from KeePassXC side to work. Browser restart is required.",
-        "description": "Connection method help text."
-    },
-    "optionsConnectionMethodNativeMessaging": {
-        "message": "Native messaging",
-        "description": "Native messaging option for Connection method."
-    },
-    "optionsConnectionMethodWebSocket": {
-        "message": "WebSocket",
-        "description": "WebSocket option for Connection method."
-    },
     "optionsDebugLogging": {
         "message": "デバッグログ",
         "description": "Debug logging checkbox text."
@@ -925,26 +877,6 @@
     "optionsDebugLoggingHelpText": {
         "message": "デバッグログを有効にします。追加のコンソールメッセージがバックグラウンドスクリプトとコンテンツスクリプトの両方に表示されます。",
         "description": "Debug logging help text."
-    },
-    "optionsRadioText": {
-        "message": "KeePassXC の更新確認:",
-        "description": "Text above radio buttons in the settings page."
-    },
-    "optionsRadioThreeDays": {
-        "message": "3 日ごと",
-        "description": "Radio button text."
-    },
-    "optionsRadioWeek": {
-        "message": "毎週",
-        "description": "Radio button text."
-    },
-    "optionsRadioMonth": {
-        "message": "毎月",
-        "description": "Radio button text."
-    },
-    "optionsRadioNever": {
-        "message": "しない",
-        "description": "Radio button text."
     },
     "optionsThemeSelectionHeader": {
         "message": "カラーテーマ",
@@ -1018,10 +950,6 @@
         "message": "タブがアクティブになった直後に KeePassXC-Browser が資格情報を読み込みます。",
         "description": "Auto-Retrive Credentials option help text."
     },
-    "optionsAutomaticReconnectHelpText": {
-        "message": "KeePassXC を検出した際に自動で再接続します。",
-        "description": "Auto-reconnect option help text."
-    },
     "optionsAutoFillSingleEntryHelpText": {
         "message": "エントリーに対する資格情報が単一の場合は、KeePassXC-Browser に自動入力させます。",
         "description": "Auto-Fill Single Entry option help text."
@@ -1049,10 +977,6 @@
     "optionsShowNotificationsHelpText": {
         "message": "エラーが発生した場合や、ユーザーによる操作が必要な場合は通知を表示します。",
         "description": "Show notifications option help text."
-    },
-    "optionsUseMonochromeToolbarIconHelpText": {
-        "message": "ツールバーでブラウザーのライト/ダークテーマに合ったモノクロアイコン (バッジはカラー) を使用します。",
-        "description": "Use monochrome toolbar icon option help text."
     },
     "optionsUseCompactModeHelpText": {
         "message": "資格情報を選択するドロップダウンリストでコンパクト版を使用します。",
@@ -1090,14 +1014,6 @@
         "message": "指定した時間が経過するとバックグラウンドタブの資格情報が消去され、そのタブのページの資格情報が再度要求されます。",
         "description": "Clear credentials timeout help text."
     },
-    "optionsWebSocketPort": {
-        "message": "WebSocket port (default: 7580)",
-        "description": "WebSocket port"
-    },
-    "optionsIncorrectWebSocketPort": {
-        "message": "Incorrect WebSocket port.",
-        "description": "Incorrect WebSocket port text."
-    },
     "optionsVersionInfoText": {
         "message": "KeePassXC-Browser は資格情報の読み込みに KeePassXC を必要とします。",
         "description": "Settings page version info text."
@@ -1105,14 +1021,6 @@
     "optionsVersionDownload": {
         "message": "次のアドレスから最新の安定バージョンをダウンロードできます: $1",
         "description": "Settings page download link."
-    },
-    "optionsVersionRunning": {
-        "message": "実行中の KeePassXC のバージョン: $1",
-        "description": "Settings page info text of user's KeePassXC version."
-    },
-    "optionsLatestVersion": {
-        "message": "利用可能な KeePassXC の最新バージョン: $1",
-        "description": "Settings page info text about the latest KeePassXC version."
     },
     "optionsKeePassXCVersionRequired": {
         "message": "次のバージョン以上の KeePassXC が必要です: $1",
@@ -1445,10 +1353,6 @@
     "optionsSavingCredentialsTitle": {
         "message": "資格情報の保存",
         "description": "Saving credentials title in settings page"
-    },
-    "optionsUpdatesTitle": {
-        "message": "更新",
-        "description": "Updates title in settings page"
     },
     "optionsAdvancedSettingsTitle": {
         "message": "高度な設定",

@@ -87,10 +87,6 @@
         "message": "Điền thuộc tính…",
         "description": "Context menu parent item for filling a custom attribute."
     },
-    "contextMenuRequestGlobalAutoType": {
-        "message": "Yêu cầu Auto-Type toàn cục",
-        "description": "Global Auto-Type shortcut text."
-    },
     "multipleCredentialsDetected": {
         "message": "Phát hiện xác thực HTTP với nhiều thông tin đăng nhập. Nhấp vào biểu tượng tiện ích mở rộng để chọn đúng.",
         "description": "Notification when HTTP Authentication has multiple credentials detected."
@@ -486,14 +482,6 @@
         "message": "KeePassXC-Browser đã gặp lỗi:",
         "description": "A text shown above error message in the popup."
     },
-    "popupUpdateAvailable": {
-        "message": "Bạn đang sử dụng phiên bản KeePassXC cũ.",
-        "description": "Popup warning message about old version of KeePassXC."
-    },
-    "popupDownloadNewVersion": {
-        "message": "Vui lòng tải xuống phiên bản mới nhất từ keepassxc.org",
-        "description": "Popup warning message link when KeePassXC version is not up-to-date."
-    },
     "popupGettingStartedText": {
         "message": "Bạn là người dùng lần đầu? Vui lòng xem hướng dẫn bắt đầu của chúng tôi.",
         "description": "Popup information message about Getting Started Guide."
@@ -730,10 +718,6 @@
         "message": "Reconnect",
         "description": "Reconnect button text."
     },
-    "optionsWebSocketError": {
-        "message": "Cannot connect to WebSocket port.",
-        "description": "Cannot connect to WebSocket port text."
-    },
     "optionsNativeMessagingError": {
         "message": "Cannot connect to keepassxc-proxy using native messaging.",
         "description": "Cannot connect to keepassxc-proxy using native messaging text."
@@ -753,10 +737,6 @@
     "optionsButtonEdit": {
         "message": "Chỉnh sửa",
         "description": "Edit button text."
-    },
-    "optionsButtonUpdate": {
-        "message": "Kiểm tra cập nhật",
-        "description": "Check for updates button text."
     },
     "optionsButtonRemoveNow": {
         "message": "Xóa ngay",
@@ -826,14 +806,6 @@
         "message": "Tự động lấy thông tin đăng nhập",
         "description": "Automatically retrieve credentials checkbox text."
     },
-    "optionsCheckboxAutomaticReconnect": {
-        "message": "Tự động kết nối lại",
-        "description": "Auto-reconnect checkbox text."
-    },
-    "optionsAutomaticReconnectWarning": {
-        "message": "Cảnh báo: Tự động kết nối lại có thể gây ra vấn đề bảo mật. Chỉ bật nếu bạn tin tưởng tất cả các trang web bạn truy cập.",
-        "description": "Auto-reconnect warning message."
-    },
     "optionsCheckboxAutoFillSingleEntry": {
         "message": "Tự động điền mục thông tin đăng nhập duy nhất",
         "description": "Automatically fill-in single credential entry checkbox text."
@@ -865,10 +837,6 @@
     "optionsCheckboxShowNotifications": {
         "message": "Hiển thị thông báo",
         "description": "Show notifications checkbox text."
-    },
-    "optionsCheckboxUseMonochromeToolbarIcon": {
-        "message": "Sử dụng biểu tượng thanh công cụ đơn sắc",
-        "description": "Use monochrome toolbar icon checkbox text."
     },
     "optionsCheckboxUseCompactMode": {
         "message": "Sử dụng chế độ nhỏ gọn (dropdown cũ)",
@@ -902,22 +870,6 @@
         "message": "Cho phép điền thông tin xác thực HTTP Basic Auth",
         "description": "Allow filling HTTP Basic Auth credentials checkbox text."
     },
-    "optionsConnectionMethod": {
-        "message": "Cách kết nối",
-        "description": "Connection method selection text."
-    },
-    "optionsConnectionMethodHelpText": {
-        "message": "Nếu native messaging bị chặn trong trình duyệt của bạn, bạn có thể chuyển qua kết nối WebSocket trực tiếp. Tính năng này bắt buộc phải bật từ KeePassXC để hoạt động. Bạn cần khởi động lại trình duyệt để thay đổi có hiệu lực.",
-        "description": "Connection method help text."
-    },
-    "optionsConnectionMethodNativeMessaging": {
-        "message": "Native messaging",
-        "description": "Native messaging option for Connection method."
-    },
-    "optionsConnectionMethodWebSocket": {
-        "message": "WebSocket",
-        "description": "WebSocket option for Connection method."
-    },
     "optionsDebugLogging": {
         "message": "Ghi log gỡ lỗi",
         "description": "Debug logging checkbox text."
@@ -925,26 +877,6 @@
     "optionsDebugLoggingHelpText": {
         "message": "Bật ghi log gỡ lỗi vào console của trình duyệt. Chỉ sử dụng khi khắc phục sự cố.",
         "description": "Debug logging help text."
-    },
-    "optionsRadioText": {
-        "message": "Hiển thị thông báo cập nhật sau:",
-        "description": "Text above radio buttons in the settings page."
-    },
-    "optionsRadioThreeDays": {
-        "message": "3 ngày",
-        "description": "Radio button text."
-    },
-    "optionsRadioWeek": {
-        "message": "1 tuần",
-        "description": "Radio button text."
-    },
-    "optionsRadioMonth": {
-        "message": "1 tháng",
-        "description": "Radio button text."
-    },
-    "optionsRadioNever": {
-        "message": "Không bao giờ",
-        "description": "Radio button text."
     },
     "optionsThemeSelectionHeader": {
         "message": "Chủ đề",
@@ -1018,10 +950,6 @@
         "message": "Tự động lấy thông tin đăng nhập khi tải trang. Nếu tắt, bạn cần nhấp vào biểu tượng để lấy thông tin đăng nhập.",
         "description": "Auto-Retrive Credentials option help text."
     },
-    "optionsAutomaticReconnectHelpText": {
-        "message": "Tự động kết nối lại với KeePassXC khi mất kết nối.",
-        "description": "Auto-reconnect option help text."
-    },
     "optionsAutoFillSingleEntryHelpText": {
         "message": "Tự động điền thông tin đăng nhập nếu chỉ tìm thấy một mục duy nhất.",
         "description": "Auto-Fill Single Entry option help text."
@@ -1049,10 +977,6 @@
     "optionsShowNotificationsHelpText": {
         "message": "Hiển thị thông báo khi lưu hoặc cập nhật thông tin đăng nhập.",
         "description": "Show notifications option help text."
-    },
-    "optionsUseMonochromeToolbarIconHelpText": {
-        "message": "Sử dụng biểu tượng đơn sắc trên thanh công cụ thay vì biểu tượng màu.",
-        "description": "Use monochrome toolbar icon option help text."
     },
     "optionsUseCompactModeHelpText": {
         "message": "Sử dụng chế độ nhỏ gọn (dropdown cũ) thay vì popup mới.",
@@ -1090,14 +1014,6 @@
         "message": "Tự động xóa thông tin đăng nhập đã điền sau số giây được chỉ định. Đặt 0 để tắt.",
         "description": "Clear credentials timeout help text."
     },
-    "optionsWebSocketPort": {
-        "message": "WebSocket port (default: 7580)",
-        "description": "WebSocket port"
-    },
-    "optionsIncorrectWebSocketPort": {
-        "message": "Incorrect WebSocket port.",
-        "description": "Incorrect WebSocket port text."
-    },
     "optionsVersionInfoText": {
         "message": "Thông tin phiên bản",
         "description": "Settings page version info text."
@@ -1105,14 +1021,6 @@
     "optionsVersionDownload": {
         "message": "Bạn có thể tải xuống phiên bản ổn định mới nhất từ $1",
         "description": "Settings page download link."
-    },
-    "optionsVersionRunning": {
-        "message": "Bạn đang chạy KeePassXC phiên bản:$1",
-        "description": "Settings page info text of user's KeePassXC version."
-    },
-    "optionsLatestVersion": {
-        "message": "Phiên bản mới nhất hiện tại:$1",
-        "description": "Settings page info text about the latest KeePassXC version."
     },
     "optionsKeePassXCVersionRequired": {
         "message": "Yêu cầu KeePassXC phiên bản:$1",
@@ -1445,10 +1353,6 @@
     "optionsSavingCredentialsTitle": {
         "message": "Lưu thông tin đăng nhập",
         "description": "Saving credentials title in settings page"
-    },
-    "optionsUpdatesTitle": {
-        "message": "Cập nhật",
-        "description": "Updates title in settings page"
     },
     "optionsAdvancedSettingsTitle": {
         "message": "Cài đặt nâng cao",

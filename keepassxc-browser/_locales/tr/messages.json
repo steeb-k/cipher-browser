@@ -87,10 +87,6 @@
         "message": "Doldurma özniteliği...",
         "description": "Context menu parent item for filling a custom attribute."
     },
-    "contextMenuRequestGlobalAutoType": {
-        "message": "Genel otomatik yazma isteği",
-        "description": "Global Auto-Type shortcut text."
-    },
     "multipleCredentialsDetected": {
         "message": "HTTP kimlik doğrulaması için kullanılabilecek birden çok kimlik doğrulama bilgisi bulundu. Doğru bilgileri seçmek için eklenti simgesine tıklayın.",
         "description": "Notification when HTTP Authentication has multiple credentials detected."
@@ -486,14 +482,6 @@
         "message": "KeePassXC-Tarayıcı bir sorunla karşılaştı:",
         "description": "A text shown above error message in the popup."
     },
-    "popupUpdateAvailable": {
-        "message": "Eski bir KeePassXC sürümü kullanıyorsunuz.",
-        "description": "Popup warning message about old version of KeePassXC."
-    },
-    "popupDownloadNewVersion": {
-        "message": "Lütfen keepassxc.org adresinden güncel sürümü indirin.",
-        "description": "Popup warning message link when KeePassXC version is not up-to-date."
-    },
     "popupGettingStartedText": {
         "message": "İlk kez mi kullanıyorsunuz? Başlangıç rehberimize bakın.",
         "description": "Popup information message about Getting Started Guide."
@@ -730,10 +718,6 @@
         "message": "Yeniden bağlan",
         "description": "Reconnect button text."
     },
-    "optionsWebSocketError": {
-        "message": "WebSocket bağlantı noktasına bağlanılamadı.",
-        "description": "Cannot connect to WebSocket port text."
-    },
     "optionsNativeMessagingError": {
         "message": "Doğal iletişim ile keepasxc-proxy ile bağlantı kurulamadı.",
         "description": "Cannot connect to keepassxc-proxy using native messaging text."
@@ -753,10 +737,6 @@
     "optionsButtonEdit": {
         "message": "Düzenle",
         "description": "Edit button text."
-    },
-    "optionsButtonUpdate": {
-        "message": "Güncelleme denetimi",
-        "description": "Check for updates button text."
     },
     "optionsButtonRemoveNow": {
         "message": "Evet, şimdi kaldır",
@@ -826,14 +806,6 @@
         "message": "Kimlik doğrulama bilgileri otomatik olarak alınsın",
         "description": "Automatically retrieve credentials checkbox text."
     },
-    "optionsCheckboxAutomaticReconnect": {
-        "message": "KeePassXC bağlantısı otomatik olarak yeniden kurulsun",
-        "description": "Auto-reconnect checkbox text."
-    },
-    "optionsAutomaticReconnectWarning": {
-        "message": "Uyarı! Bu özellik deneyseldir. Kullanmanın sorumluluğu size aittir.",
-        "description": "Auto-reconnect warning message."
-    },
     "optionsCheckboxAutoFillSingleEntry": {
         "message": "Tek kimlik doğrulama bilgisi kayıtları otomatik olarak doldurulsun",
         "description": "Automatically fill-in single credential entry checkbox text."
@@ -865,10 +837,6 @@
     "optionsCheckboxShowNotifications": {
         "message": "Bildirimler görüntülensin",
         "description": "Show notifications checkbox text."
-    },
-    "optionsCheckboxUseMonochromeToolbarIcon": {
-        "message": "Tek renkli araç çubuğu simgesi kullanılsın",
-        "description": "Use monochrome toolbar icon checkbox text."
     },
     "optionsCheckboxUseCompactMode": {
         "message": "Küçük kip kullanılsın",
@@ -902,22 +870,6 @@
         "message": "HTTP temel kimlik doğrulama bilgileri yazılabilsin",
         "description": "Allow filling HTTP Basic Auth credentials checkbox text."
     },
-    "optionsConnectionMethod": {
-        "message": "Bağlantı yöntemi",
-        "description": "Connection method selection text."
-    },
-    "optionsConnectionMethodHelpText": {
-        "message": "Tarayıcınızda yerleşik iletişim engellenmişse, doğrudan bir WebSocket bağlantısına geçebilirsiniz. Özelliğin çalışması için KeePassXC tarafında açılması gerekir. Tarayıcının yeniden başlatılması gerekir.",
-        "description": "Connection method help text."
-    },
-    "optionsConnectionMethodNativeMessaging": {
-        "message": "Yerleşik iletişim",
-        "description": "Native messaging option for Connection method."
-    },
-    "optionsConnectionMethodWebSocket": {
-        "message": "WebSocket",
-        "description": "WebSocket option for Connection method."
-    },
     "optionsDebugLogging": {
         "message": "Hata ayıklama günlüğü",
         "description": "Debug logging checkbox text."
@@ -925,26 +877,6 @@
     "optionsDebugLoggingHelpText": {
         "message": "Hata ayıklama günlüğünü açar. Arka planda ve içerik betiklerinde ek konsol iletileri görüntülenir.",
         "description": "Debug logging help text."
-    },
-    "optionsRadioText": {
-        "message": "KeePassXC güncelleme denetimi:",
-        "description": "Text above radio buttons in the settings page."
-    },
-    "optionsRadioThreeDays": {
-        "message": "üç günde bir",
-        "description": "Radio button text."
-    },
-    "optionsRadioWeek": {
-        "message": "Haftada bir",
-        "description": "Radio button text."
-    },
-    "optionsRadioMonth": {
-        "message": "Ayda bir",
-        "description": "Radio button text."
-    },
-    "optionsRadioNever": {
-        "message": "Yapılmasın",
-        "description": "Radio button text."
     },
     "optionsThemeSelectionHeader": {
         "message": "Renk teması",
@@ -1018,10 +950,6 @@
         "message": "KeePassXC-Browser, bir sekme etkinleştirildiği anda kimlik doğrulama bilgilerini alır.",
         "description": "Auto-Retrive Credentials option help text."
     },
-    "optionsAutomaticReconnectHelpText": {
-        "message": "Algılandığında KeePassXC bağlantısı otomatik olarak yeniden kurulur.",
-        "description": "Auto-reconnect option help text."
-    },
     "optionsAutoFillSingleEntryHelpText": {
         "message": "Yalnızca tek bir kayıt alınırsa KeePassXC-Browser otomatik olarak kimlik bilgilerini doldurabilsin.",
         "description": "Auto-Fill Single Entry option help text."
@@ -1049,10 +977,6 @@
     "optionsShowNotificationsHelpText": {
         "message": "Hata bildirimlerini ve gerektiğinde kullanıcı etkileşimini görüntüler.",
         "description": "Show notifications option help text."
-    },
-    "optionsUseMonochromeToolbarIconHelpText": {
-        "message": "Renkleri tarayıcının açık/koyu tarayıcı temasına uyan tek renkli bir simge kullanılır.",
-        "description": "Use monochrome toolbar icon option help text."
     },
     "optionsUseCompactModeHelpText": {
         "message": "Kimlik doğrulama bilgilerini seçmek için açılan listenin sıkıştırılmış sürümünü kullanır.",
@@ -1090,14 +1014,6 @@
         "message": "Kimlik doğrulama bilgileri belirtilen sürenin sonunda| arka plandaki sekmelerden temizlenir ve bu sayfalar için yeniden sorulur.",
         "description": "Clear credentials timeout help text."
     },
-    "optionsWebSocketPort": {
-        "message": "WebSocker bağlantı noktası (varsayılan: 7580)",
-        "description": "WebSocket port"
-    },
-    "optionsIncorrectWebSocketPort": {
-        "message": "WebSocket bağlantı noktası yanlış.",
-        "description": "Incorrect WebSocket port text."
-    },
     "optionsVersionInfoText": {
         "message": "KeePassXC-Browser, kimlik doğrulama bilgilerini almak için KeePassXC uygulamasına gerek duyar.",
         "description": "Settings page version info text."
@@ -1105,14 +1021,6 @@
     "optionsVersionDownload": {
         "message": "Güncel kararlı sürümü $1 üzerinden indirebilirsiniz",
         "description": "Settings page download link."
-    },
-    "optionsVersionRunning": {
-        "message": "KeePassXC $1 sürümünü kullanıyorsunuz",
-        "description": "Settings page info text of user's KeePassXC version."
-    },
-    "optionsLatestVersion": {
-        "message": "Güncel KeePassXC sürümü: $1",
-        "description": "Settings page info text about the latest KeePassXC version."
     },
     "optionsKeePassXCVersionRequired": {
         "message": "KeePassXC $1 sürümünü gerektirir",
@@ -1445,10 +1353,6 @@
     "optionsSavingCredentialsTitle": {
         "message": "Kimlik bilgilerini kaydetme",
         "description": "Saving credentials title in settings page"
-    },
-    "optionsUpdatesTitle": {
-        "message": "Güncellemeler",
-        "description": "Updates title in settings page"
     },
     "optionsAdvancedSettingsTitle": {
         "message": "Gelişmiş ayarlar",

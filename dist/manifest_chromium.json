@@ -1,8 +1,8 @@
 {
     "manifest_version": 3,
     "name": "Cipher Bridge",
-    "version": "0.9.6",
-    "version_name": "0.9.6",
+    "version": "0.9.7",
+    "version_name": "0.9.7",
     "minimum_chrome_version": "124",
     "description": "__MSG_extensionDescription__",
     "author": "steeb-k",
@@ -123,9 +123,6 @@
         "retrieve_credentials_forced": {
             "description": "__MSG_credentialsRetrieveButton__"
         },
-        "request_autotype": {
-            "description": "__MSG_contextMenuRequestGlobalAutoType__"
-        },
         "reopen_database": {
             "description": "__MSG_popupReopenButton__"
         },
@@ -168,7 +165,6 @@
         "activeTab",
         "clipboardWrite",
         "contextMenus",
-        "cookies",
         "nativeMessaging",
         "notifications",
         "offscreen",

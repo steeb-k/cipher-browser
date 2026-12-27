@@ -136,7 +136,8 @@ const iconClicked = async function(field, icon) {
         field.focus();
     }
 
-    if (icon.className.includes('unlock')) {
+    // The icon itself may not have been updated yet if the connection was just made
+    if (kpxc.databaseState === DatabaseState.UNLOCKED) {
         fillCredentials(field);
     }
 };

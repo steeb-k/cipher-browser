@@ -31,10 +31,6 @@
         "message": "Fill attribute…",
         "description": "Context menu parent item for filling a custom attribute."
     },
-    "contextMenuRequestGlobalAutoType": {
-        "message": "Request Global Auto-Type",
-        "description": "Global Auto-Type shortcut text."
-    },
     "multipleCredentialsDetected": {
         "message": "HTTP authenticatio cum litteris credentialibus multis invent comprehensa sunt. Deprime iconem extensionis ut recta eligas.",
         "description": "Notification when HTTP Authentication has multiple credentials detected."
@@ -347,14 +343,6 @@
         "message": "KeepassXC-Navigator errori occurrit.",
         "description": "A text shown above error message in the popup."
     },
-    "popupUpdateAvailable": {
-        "message": "Uteris KeePassXC veteri versione.",
-        "description": "Popup warning message about old version of KeePassXC."
-    },
-    "popupDownloadNewVersion": {
-        "message": "Extrahe, si vis, novissimam versionem ex keepassxc.org",
-        "description": "Popup warning message link when KeePassXC version is not up-to-date."
-    },
     "popupGettingStartedText": {
         "message": "Are you a first time user? Please check our Getting Started Guide.",
         "description": "Popup information message about Getting Started Guide."
@@ -583,10 +571,6 @@
         "message": "Adde",
         "description": "Add button text."
     },
-    "optionsButtonUpdate": {
-        "message": "Comproba utrum actualizationes sunt",
-        "description": "Check for updates button text."
-    },
     "optionsButtonRemoveNow": {
         "message": "Ita, excute nunc",
         "description": "Confirm button text when removing database key or custom login fields."
@@ -647,14 +631,6 @@
         "message": "Automatice litteras credentiales repete",
         "description": "Automatically retrieve credentials checkbox text."
     },
-    "optionsCheckboxAutomaticReconnect": {
-        "message": "Automatically reconnect to KeePassXC.",
-        "description": "Auto-reconnect checkbox text."
-    },
-    "optionsAutomaticReconnectWarning": {
-        "message": "Warning! This feature is experimental. Use at your own risk.",
-        "description": "Auto-reconnect warning message."
-    },
     "optionsCheckboxAutoFillSingleEntry": {
         "message": "Automatice imple nomina singulorum credentialorum.",
         "description": "Automatically fill-in single credential entry checkbox text."
@@ -678,10 +654,6 @@
     "optionsCheckboxShowNotifications": {
         "message": "Ostende notificationes.",
         "description": "Show notifications checkbox text."
-    },
-    "optionsCheckboxUseMonochromeToolbarIcon": {
-        "message": "Use monochrome toolbar icon.",
-        "description": "Use monochrome toolbar icon checkbox text."
     },
     "optionsSaveDomainOnly": {
         "message": "Serva dominium solum.",
@@ -710,26 +682,6 @@
     "optionsDebugLoggingHelpText": {
         "message": "Enable debug logging. Additional console messages will be visible in both background and content scripts.",
         "description": "Debug logging help text."
-    },
-    "optionsRadioText": {
-        "message": "Comproba si actualizationes sint pro KeePassKC:",
-        "description": "Text above radio buttons in the settings page."
-    },
-    "optionsRadioThreeDays": {
-        "message": "ternis (3) diebus",
-        "description": "Radio button text."
-    },
-    "optionsRadioWeek": {
-        "message": "singulis hebdomadis",
-        "description": "Radio button text."
-    },
-    "optionsRadioMonth": {
-        "message": "singulis mensibus",
-        "description": "Radio button text."
-    },
-    "optionsRadioNever": {
-        "message": "numquam",
-        "description": "Radio button text."
     },
     "optionsThemeSelectionHeader": {
         "message": "Color theme",
@@ -791,10 +743,6 @@
         "message": "KeePassXC-Navigator, cum tabella activatur, litteras credentiales statim referret.  ",
         "description": "Auto-Retrive Credentials option help text."
     },
-    "optionsAutomaticReconnectHelpText": {
-        "message": "Reconnects automatically to KeePassXC when it is detected.",
-        "description": "Auto-reconnect option help text."
-    },
     "optionsAutoFillSingleEntryHelpText": {
         "message": "Permitte ipsum KeePassXC-Navigatorem implere litteras credentiales si solum unum nomen recipiat.",
         "description": "Auto-Fill Single Entry option help text."
@@ -814,10 +762,6 @@
     "optionsShowNotificationsHelpText": {
         "message": "Ostende notificationes cum errores sint aut congressus cum usore opus est. ",
         "description": "Show notifications option help text."
-    },
-    "optionsUseMonochromeToolbarIconHelpText": {
-        "message": "Use a monochrome icon with colored badges in toolbar that adapts to light/dark browser theme.",
-        "description": "Use monochrome toolbar icon option help text."
     },
     "optionsSaveDomainOnlyHelpText": {
         "message": "Quotiescumque novas litteras credentiales servas, serva solum dominium pro plena URL.",
@@ -858,14 +802,6 @@
     "optionsVersionDownload": {
         "message": "Novissimam versionem stabilem extrahere potes ex $1",
         "description": "Settings page download link."
-    },
-    "optionsVersionRunning": {
-        "message": "Agis KeePassXC versionem: $1",
-        "description": "Settings page info text of user's KeePassXC version."
-    },
-    "optionsLatestVersion": {
-        "message": "Novissima versio KeePassXC in promptu: $1",
-        "description": "Settings page info text about the latest KeePassXC version."
     },
     "optionsKeePassXCVersionRequired": {
         "message": "Requires KeePassXC version: $1",
@@ -1178,10 +1114,6 @@
     "optionsSavingCredentialsTitle": {
         "message": "Saving credentials",
         "description": "Saving credentials title in settings page"
-    },
-    "optionsUpdatesTitle": {
-        "message": "Updates",
-        "description": "Updates title in settings page"
     },
     "optionsAdvancedSettingsTitle": {
         "message": "Advanced settings",

@@ -87,10 +87,6 @@
         "message": "Попълване на атрибут…",
         "description": "Context menu parent item for filling a custom attribute."
     },
-    "contextMenuRequestGlobalAutoType": {
-        "message": "Искане за глобално автоматично въвеждане",
-        "description": "Global Auto-Type shortcut text."
-    },
     "multipleCredentialsDetected": {
         "message": "Удостоверяване по HTTP с множество съвпадащи регистрации. За да изберете правилната регистрация, щракнете върху пиктограмата на разширението.",
         "description": "Notification when HTTP Authentication has multiple credentials detected."
@@ -486,14 +482,6 @@
         "message": "KeePassXC-Browser се натъкна на грешка:",
         "description": "A text shown above error message in the popup."
     },
-    "popupUpdateAvailable": {
-        "message": "Използвате предно издание на KeePassXC.",
-        "description": "Popup warning message about old version of KeePassXC."
-    },
-    "popupDownloadNewVersion": {
-        "message": "Изтеглете последното издание от keepassxc.org",
-        "description": "Popup warning message link when KeePassXC version is not up-to-date."
-    },
     "popupGettingStartedText": {
         "message": "Използвате за първи път? Прочетете ръководството за първи стъпки.",
         "description": "Popup information message about Getting Started Guide."
@@ -730,10 +718,6 @@
         "message": "Повторно свързване",
         "description": "Reconnect button text."
     },
-    "optionsWebSocketError": {
-        "message": "Cannot connect to WebSocket port.",
-        "description": "Cannot connect to WebSocket port text."
-    },
     "optionsNativeMessagingError": {
         "message": "Cannot connect to keepassxc-proxy using native messaging.",
         "description": "Cannot connect to keepassxc-proxy using native messaging text."
@@ -753,10 +737,6 @@
     "optionsButtonEdit": {
         "message": "Променяне",
         "description": "Edit button text."
-    },
-    "optionsButtonUpdate": {
-        "message": "Проверка за обновяване",
-        "description": "Check for updates button text."
     },
     "optionsButtonRemoveNow": {
         "message": "Премахване",
@@ -826,14 +806,6 @@
         "message": "Автоматично извличане на регистрации.",
         "description": "Automatically retrieve credentials checkbox text."
     },
-    "optionsCheckboxAutomaticReconnect": {
-        "message": "Автоматично повторно свързване с KeePassXC",
-        "description": "Auto-reconnect checkbox text."
-    },
-    "optionsAutomaticReconnectWarning": {
-        "message": "Внимание! Тази функция е експериментална. Използвайте на собствен риск.",
-        "description": "Auto-reconnect warning message."
-    },
     "optionsCheckboxAutoFillSingleEntry": {
         "message": "Автоматично попълване на единични съвпадения",
         "description": "Automatically fill-in single credential entry checkbox text."
@@ -865,10 +837,6 @@
     "optionsCheckboxShowNotifications": {
         "message": "Показване на известия",
         "description": "Show notifications checkbox text."
-    },
-    "optionsCheckboxUseMonochromeToolbarIcon": {
-        "message": "Едноцветна пиктограма в лентата с инструменти",
-        "description": "Use monochrome toolbar icon checkbox text."
     },
     "optionsCheckboxUseCompactMode": {
         "message": "Умален режим",
@@ -902,22 +870,6 @@
         "message": "Разрешава попълване на регистрации на HTTP Basic Auth",
         "description": "Allow filling HTTP Basic Auth credentials checkbox text."
     },
-    "optionsConnectionMethod": {
-        "message": "Метод на свързване",
-        "description": "Connection method selection text."
-    },
-    "optionsConnectionMethodHelpText": {
-        "message": "Ако присъщата обмяна на съобщения е забранена в мрежовия четец можете да използвате директна връзка през WebSocket. За да работи тази възможност трябва да бъде разрешена от страната на KeePassXC. Необходим е рестарт на мрежовия четец.",
-        "description": "Connection method help text."
-    },
-    "optionsConnectionMethodNativeMessaging": {
-        "message": "Присъща обмяна на съобщения",
-        "description": "Native messaging option for Connection method."
-    },
-    "optionsConnectionMethodWebSocket": {
-        "message": "WebSocket",
-        "description": "WebSocket option for Connection method."
-    },
     "optionsDebugLogging": {
         "message": "Дневник за отстраняване на грешки",
         "description": "Debug logging checkbox text."
@@ -925,26 +877,6 @@
     "optionsDebugLoggingHelpText": {
         "message": "Включва записване в дневника за отстраняване на грешки. В конзолата ще има допълнителни съобщения от скрипта във фонов режим и скрипта за съдържание.",
         "description": "Debug logging help text."
-    },
-    "optionsRadioText": {
-        "message": "Проверка за обновяване на KeePassXC:",
-        "description": "Text above radio buttons in the settings page."
-    },
-    "optionsRadioThreeDays": {
-        "message": "на всеки три дена",
-        "description": "Radio button text."
-    },
-    "optionsRadioWeek": {
-        "message": "всяка седмица",
-        "description": "Radio button text."
-    },
-    "optionsRadioMonth": {
-        "message": "всеки месец",
-        "description": "Radio button text."
-    },
-    "optionsRadioNever": {
-        "message": "никога",
-        "description": "Radio button text."
     },
     "optionsThemeSelectionHeader": {
         "message": "Тема",
@@ -1018,10 +950,6 @@
         "message": "KeePassXC-Browser ще зареди регистрациите веднага щом разделът стане активен.",
         "description": "Auto-Retrive Credentials option help text."
     },
-    "optionsAutomaticReconnectHelpText": {
-        "message": "При откриване на KeePassXC се свързва автоматично.",
-        "description": "Auto-reconnect option help text."
-    },
     "optionsAutoFillSingleEntryHelpText": {
         "message": "KeePassXC-Browser автоматично попълва регистрацията при едно съвпадение.",
         "description": "Auto-Fill Single Entry option help text."
@@ -1049,10 +977,6 @@
     "optionsShowNotificationsHelpText": {
         "message": "Показват се известия при грешки и при необходимост от взаимодействие с потребителя.",
         "description": "Show notifications option help text."
-    },
-    "optionsUseMonochromeToolbarIconHelpText": {
-        "message": "Едноцветна пиктограма с цветни значки в лентата с инструменти, която се адаптира към светла / тъмна тема на четеца.",
-        "description": "Use monochrome toolbar icon option help text."
     },
     "optionsUseCompactModeHelpText": {
         "message": "Използване на умален вариант на падащия списък за избор на регистрации.",
@@ -1090,14 +1014,6 @@
         "message": "Попълнените регистрации се изчистват от неактивните раздели след изтичане на времето и отново ще бъде поискано разрешение за тези раздели.",
         "description": "Clear credentials timeout help text."
     },
-    "optionsWebSocketPort": {
-        "message": "WebSocket port (default: 7580)",
-        "description": "WebSocket port"
-    },
-    "optionsIncorrectWebSocketPort": {
-        "message": "Incorrect WebSocket port.",
-        "description": "Incorrect WebSocket port text."
-    },
     "optionsVersionInfoText": {
         "message": "KeePassXC-Browser се нуждае от KeePassXC за достъп до регистрации.",
         "description": "Settings page version info text."
@@ -1105,14 +1021,6 @@
     "optionsVersionDownload": {
         "message": "Можете да изтеглите последното стабилно издание от $1",
         "description": "Settings page download link."
-    },
-    "optionsVersionRunning": {
-        "message": "Използвате KeePassXC издание: $1",
-        "description": "Settings page info text of user's KeePassXC version."
-    },
-    "optionsLatestVersion": {
-        "message": "Последното достъпно издание на KeePassXC: $1",
-        "description": "Settings page info text about the latest KeePassXC version."
     },
     "optionsKeePassXCVersionRequired": {
         "message": "Изисква KeePassXC издание: $1",
@@ -1445,10 +1353,6 @@
     "optionsSavingCredentialsTitle": {
         "message": "Запазване на регистрации",
         "description": "Saving credentials title in settings page"
-    },
-    "optionsUpdatesTitle": {
-        "message": "Обновяване",
-        "description": "Updates title in settings page"
     },
     "optionsAdvancedSettingsTitle": {
         "message": "Разширени настройки",

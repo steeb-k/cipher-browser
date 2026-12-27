@@ -87,10 +87,6 @@
         "message": "Fyll i attribut…",
         "description": "Context menu parent item for filling a custom attribute."
     },
-    "contextMenuRequestGlobalAutoType": {
-        "message": "Begär globalt autoskriv",
-        "description": "Global Auto-Type shortcut text."
-    },
     "multipleCredentialsDetected": {
         "message": "Flera inloggningar hittades för HTTP-autentisering. Klicka på tilläggets ikon och välj den du vill använda.",
         "description": "Notification when HTTP Authentication has multiple credentials detected."
@@ -486,14 +482,6 @@
         "message": "Ett fel har inträffat i KeePassXC-Browser:",
         "description": "A text shown above error message in the popup."
     },
-    "popupUpdateAvailable": {
-        "message": "Du använder en inaktuell version av KeePassXC.",
-        "description": "Popup warning message about old version of KeePassXC."
-    },
-    "popupDownloadNewVersion": {
-        "message": "Hämta den senaste versionen från keepassxc.org",
-        "description": "Popup warning message link when KeePassXC version is not up-to-date."
-    },
     "popupGettingStartedText": {
         "message": "Är du ny användare? Läs vår introduktionsguide.",
         "description": "Popup information message about Getting Started Guide."
@@ -730,10 +718,6 @@
         "message": "Återanslut",
         "description": "Reconnect button text."
     },
-    "optionsWebSocketError": {
-        "message": "Det går inte att ansluta till WebSocket-porten.",
-        "description": "Cannot connect to WebSocket port text."
-    },
     "optionsNativeMessagingError": {
         "message": "Det går inte att ansluta till keepassxc-proxy via den inbyggda meddelandefunktionen.",
         "description": "Cannot connect to keepassxc-proxy using native messaging text."
@@ -753,10 +737,6 @@
     "optionsButtonEdit": {
         "message": "Redigera",
         "description": "Edit button text."
-    },
-    "optionsButtonUpdate": {
-        "message": "Sök efter uppdateringar",
-        "description": "Check for updates button text."
     },
     "optionsButtonRemoveNow": {
         "message": "Ja, ta bort nu",
@@ -826,14 +806,6 @@
         "message": "Hämta inloggningsuppgifter automatiskt",
         "description": "Automatically retrieve credentials checkbox text."
     },
-    "optionsCheckboxAutomaticReconnect": {
-        "message": "Återanslut automatiskt till KeePassXC",
-        "description": "Auto-reconnect checkbox text."
-    },
-    "optionsAutomaticReconnectWarning": {
-        "message": "Varning! Den här funktionen är experimentell. Använd funktionen på egen risk.",
-        "description": "Auto-reconnect warning message."
-    },
     "optionsCheckboxAutoFillSingleEntry": {
         "message": "Fyll i inloggningsuppgifter automatiskt när bara en post matchar",
         "description": "Automatically fill-in single credential entry checkbox text."
@@ -865,10 +837,6 @@
     "optionsCheckboxShowNotifications": {
         "message": "Visa aviseringar",
         "description": "Show notifications checkbox text."
-    },
-    "optionsCheckboxUseMonochromeToolbarIcon": {
-        "message": "Använd en monokrom ikon i verktygsfältet",
-        "description": "Use monochrome toolbar icon checkbox text."
     },
     "optionsCheckboxUseCompactMode": {
         "message": "Använd kompaktläge",
@@ -902,22 +870,6 @@
         "message": "Tillåt att inloggningsuppgifter fylls i vid grundläggande HTTP-autentisering",
         "description": "Allow filling HTTP Basic Auth credentials checkbox text."
     },
-    "optionsConnectionMethod": {
-        "message": "Anslutningsmetod",
-        "description": "Connection method selection text."
-    },
-    "optionsConnectionMethodHelpText": {
-        "message": "Om webbläsaren blockerar den inbyggda meddelandekanalen kan du byta till en direkt WebSocket-anslutning. Aktivera även funktionen i KeePassXC och starta om webbläsaren.",
-        "description": "Connection method help text."
-    },
-    "optionsConnectionMethodNativeMessaging": {
-        "message": "Inbyggd kanal",
-        "description": "Native messaging option for Connection method."
-    },
-    "optionsConnectionMethodWebSocket": {
-        "message": "WebSocket",
-        "description": "WebSocket option for Connection method."
-    },
     "optionsDebugLogging": {
         "message": "Felsökningsloggning",
         "description": "Debug logging checkbox text."
@@ -925,26 +877,6 @@
     "optionsDebugLoggingHelpText": {
         "message": "Aktivera felsökningsloggning. Ytterligare konsolmeddelanden visas i både bakgrunds- och innehållsskript.",
         "description": "Debug logging help text."
-    },
-    "optionsRadioText": {
-        "message": "Sök efter uppdateringar av KeePassXC:",
-        "description": "Text above radio buttons in the settings page."
-    },
-    "optionsRadioThreeDays": {
-        "message": "var tredje dag",
-        "description": "Radio button text."
-    },
-    "optionsRadioWeek": {
-        "message": "varje vecka",
-        "description": "Radio button text."
-    },
-    "optionsRadioMonth": {
-        "message": "varje månad",
-        "description": "Radio button text."
-    },
-    "optionsRadioNever": {
-        "message": "aldrig",
-        "description": "Radio button text."
     },
     "optionsThemeSelectionHeader": {
         "message": "Färgtema",
@@ -1018,10 +950,6 @@
         "message": "KeePassXC-Browser hämtar omedelbart inloggningsuppgifter när en flik aktiveras.",
         "description": "Auto-Retrive Credentials option help text."
     },
-    "optionsAutomaticReconnectHelpText": {
-        "message": "Ansluter automatiskt till KeePassXC igen när programmet identifieras.",
-        "description": "Auto-reconnect option help text."
-    },
     "optionsAutoFillSingleEntryHelpText": {
         "message": "Låt KeePassXC-Browser fylla i inloggningsuppgifter automatiskt när endast en post matchar.",
         "description": "Auto-Fill Single Entry option help text."
@@ -1049,10 +977,6 @@
     "optionsShowNotificationsHelpText": {
         "message": "Visa aviseringar vid fel och när användaren behöver vidta en åtgärd.",
         "description": "Show notifications option help text."
-    },
-    "optionsUseMonochromeToolbarIconHelpText": {
-        "message": "Använd en enfärgad ikon med färgade markeringar i verktygsfältet. Ikonen anpassas till webbläsarens ljusa eller mörka tema.",
-        "description": "Use monochrome toolbar icon option help text."
     },
     "optionsUseCompactModeHelpText": {
         "message": "Använd en kompakt version av listrutan för att välja inloggningsuppgifter.",
@@ -1090,14 +1014,6 @@
         "message": "När tiden har gått ut rensas inloggningsuppgifterna från bakgrundsflikarna. Du får då godkänna åtkomst till sidorna på nytt.",
         "description": "Clear credentials timeout help text."
     },
-    "optionsWebSocketPort": {
-        "message": "WebSocket-port (standard: 7580)",
-        "description": "WebSocket port"
-    },
-    "optionsIncorrectWebSocketPort": {
-        "message": "Ogiltig WebSocket-port.",
-        "description": "Incorrect WebSocket port text."
-    },
     "optionsVersionInfoText": {
         "message": "KeePassXC-Browser behöver KeePassXC för att hämta inloggningsuppgifter.",
         "description": "Settings page version info text."
@@ -1105,14 +1021,6 @@
     "optionsVersionDownload": {
         "message": "Du kan hämta den senaste stabila versionen från $1",
         "description": "Settings page download link."
-    },
-    "optionsVersionRunning": {
-        "message": "Du använder KeePassXC version $1",
-        "description": "Settings page info text of user's KeePassXC version."
-    },
-    "optionsLatestVersion": {
-        "message": "Senaste tillgängliga KeePassXC-version: $1",
-        "description": "Settings page info text about the latest KeePassXC version."
     },
     "optionsKeePassXCVersionRequired": {
         "message": "KeePassXC-version som krävs: $1",
@@ -1445,10 +1353,6 @@
     "optionsSavingCredentialsTitle": {
         "message": "Lagring av inloggningsuppgifter",
         "description": "Saving credentials title in settings page"
-    },
-    "optionsUpdatesTitle": {
-        "message": "Uppdateringar",
-        "description": "Updates title in settings page"
     },
     "optionsAdvancedSettingsTitle": {
         "message": "Avancerade inställningar",

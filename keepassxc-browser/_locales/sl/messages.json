@@ -87,10 +87,6 @@
         "message": "Fill Attribute…",
         "description": "Context menu parent item for filling a custom attribute."
     },
-    "contextMenuRequestGlobalAutoType": {
-        "message": "Request Global Auto-Type",
-        "description": "Global Auto-Type shortcut text."
-    },
     "multipleCredentialsDetected": {
         "message": "Zaznana je HTTP avtentikacija z več povernicami. Kliknite na ikono razširitve, da izberete želeno povernico.",
         "description": "Notification when HTTP Authentication has multiple credentials detected."
@@ -450,14 +446,6 @@
         "message": "KeePassXC-Browser je naletel na napako:",
         "description": "A text shown above error message in the popup."
     },
-    "popupUpdateAvailable": {
-        "message": "Uporabljate staro različico KeePassXC.",
-        "description": "Popup warning message about old version of KeePassXC."
-    },
-    "popupDownloadNewVersion": {
-        "message": "Prosimo, prenesite najnovejšo različico iz keepassxc.org",
-        "description": "Popup warning message link when KeePassXC version is not up-to-date."
-    },
     "popupGettingStartedText": {
         "message": "Are you a first time user? Please check our Getting Started Guide.",
         "description": "Popup information message about Getting Started Guide."
@@ -694,10 +682,6 @@
         "message": "Edit",
         "description": "Edit button text."
     },
-    "optionsButtonUpdate": {
-        "message": "Preveri za posodobitve",
-        "description": "Check for updates button text."
-    },
     "optionsButtonRemoveNow": {
         "message": "Da, odstrani",
         "description": "Confirm button text when removing database key or Custom Login Fields."
@@ -762,14 +746,6 @@
         "message": "Automatically retrieve credentials",
         "description": "Automatically retrieve credentials checkbox text."
     },
-    "optionsCheckboxAutomaticReconnect": {
-        "message": "Automatically reconnect to KeePassXC",
-        "description": "Auto-reconnect checkbox text."
-    },
-    "optionsAutomaticReconnectWarning": {
-        "message": "Opozorilo! Ta funkcija je eksperimentalna. Uporaba na lastno odgovornost.",
-        "description": "Auto-reconnect warning message."
-    },
     "optionsCheckboxAutoFillSingleEntry": {
         "message": "Automatically fill in single-credential entries",
         "description": "Automatically fill-in single credential entry checkbox text."
@@ -802,10 +778,6 @@
         "message": "Show notifications",
         "description": "Show notifications checkbox text."
     },
-    "optionsCheckboxUseMonochromeToolbarIcon": {
-        "message": "Use monochrome toolbar icon",
-        "description": "Use monochrome toolbar icon checkbox text."
-    },
     "optionsCheckboxUseCompactMode": {
         "message": "Use compact mode",
         "description": "Whether the compact mode (legacy dropdown) should be enabled."
@@ -837,26 +809,6 @@
     "optionsDebugLoggingHelpText": {
         "message": "Enable debug logging. Additional console messages will be visible in both background and content scripts.",
         "description": "Debug logging help text."
-    },
-    "optionsRadioText": {
-        "message": "Preveri, ali so na voljo posodobitve za KeePassXC:",
-        "description": "Text above radio buttons in the settings page."
-    },
-    "optionsRadioThreeDays": {
-        "message": "every three days",
-        "description": "Radio button text."
-    },
-    "optionsRadioWeek": {
-        "message": "vsak teden",
-        "description": "Radio button text."
-    },
-    "optionsRadioMonth": {
-        "message": "vsak mesec",
-        "description": "Radio button text."
-    },
-    "optionsRadioNever": {
-        "message": "nikoli",
-        "description": "Radio button text."
     },
     "optionsThemeSelectionHeader": {
         "message": "Barvna tema",
@@ -922,10 +874,6 @@
         "message": "KeePassXC-Browser bo pridobil poverilnice takoj, ko je zavihek brskalnika aktiviran.",
         "description": "Auto-Retrive Credentials option help text."
     },
-    "optionsAutomaticReconnectHelpText": {
-        "message": "Ko je KeePassXC zaznan, se bo samodejno ponovno vzpostavila povezava.",
-        "description": "Auto-reconnect option help text."
-    },
     "optionsAutoFillSingleEntryHelpText": {
         "message": "Naj KeePassXC-Browser samodejno vnese poverilnice, če pridobi samo en vnos.",
         "description": "Auto-Fill Single Entry option help text."
@@ -953,10 +901,6 @@
     "optionsShowNotificationsHelpText": {
         "message": "Prikaži obvestila o napakah in ko je potrebna interakcija uporabnika.",
         "description": "Show notifications option help text."
-    },
-    "optionsUseMonochromeToolbarIconHelpText": {
-        "message": "Use a monochrome icon with colored badges in toolbar that adapts to light/dark browser theme.",
-        "description": "Use monochrome toolbar icon option help text."
     },
     "optionsUseCompactModeHelpText": {
         "message": "Use a compact version of the dropdown list to select credentials.",
@@ -1001,14 +945,6 @@
     "optionsVersionDownload": {
         "message": "Najnovejšo stabilno različico lahko prenesete iz $1",
         "description": "Settings page download link."
-    },
-    "optionsVersionRunning": {
-        "message": "Uporabljate različico KeePassXC: $1",
-        "description": "Settings page info text of user's KeePassXC version."
-    },
-    "optionsLatestVersion": {
-        "message": "Najnovejša razpoložljiva različica KeePassXC: $1",
-        "description": "Settings page info text about the latest KeePassXC version."
     },
     "optionsKeePassXCVersionRequired": {
         "message": "Zahtevana različica KeePassXC: $1",
@@ -1329,10 +1265,6 @@
     "optionsSavingCredentialsTitle": {
         "message": "Shranjevanje poverilnic",
         "description": "Saving credentials title in settings page"
-    },
-    "optionsUpdatesTitle": {
-        "message": "Posodobitve",
-        "description": "Updates title in settings page"
     },
     "optionsAdvancedSettingsTitle": {
         "message": "Napredne nastavitve",

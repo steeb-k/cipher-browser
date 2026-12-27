@@ -106,10 +106,9 @@ const loadClient = () => {
         [ 'keepass', 'keepassClient', 'nacl' ],
         {
             crypto: webcrypto,
-            ConnectionMethod: { NATIVE_MESSAGING: 'nativemessaging', WEBSOCKET: 'websocket' },
             browser: { storage: { local: { get: async () => ({ keyRing: {} }) } }, i18n: { getMessage: (key: string) => key } },
             navigator: { locks: { request: async (_name: string, callback: any) => callback() } },
-            page: { settings: { connectionMethod: 'nativemessaging' } },
+            page: { settings: {} },
             tabs: { updateTabValues: (_id: number, values: any) => values.errorMessage && errors.push(values.errorMessage) },
             logError: () => {},
             debugLogMessage: () => {},
@@ -205,7 +204,6 @@ for (const interrupted of [ false, true ]) {
             [ 'keepass', 'keepassClient', 'nacl' ],
             {
                 crypto: webcrypto,
-                ConnectionMethod: { NATIVE_MESSAGING: 'nativemessaging', WEBSOCKET: 'websocket' },
                 browser: {
                     storage: { local: { get: async () => ({ keyRing: {} }), set: async () => {} } },
                     i18n: { getMessage: (key: string) => key },
@@ -213,7 +211,7 @@ for (const interrupted of [ false, true ]) {
                 },
                 browserAction: { showDefault: () => {} },
                 navigator: { locks: { request: async (_name: string, callback: any) => callback() } },
-                page: { settings: { connectionMethod: 'nativemessaging' }, clearAllLogins: () => cleared.push('all') },
+                page: { settings: {}, clearAllLogins: () => cleared.push('all') },
                 tabs: { updateTabValues: () => {}, getTabFromId: () => ({}) },
                 logError: () => {},
                 debugLogMessage: () => {},
@@ -420,43 +418,6 @@ test('The toolbar icon is updated in every window', async () => {
     await keepass.updatePopup();
 
     expect(shown).toEqual([ 1, 5 ]);
-});
-
-//--------------------------------------------------------------------------
-// WebSocket
-//--------------------------------------------------------------------------
-
-test('Imported settings cannot point the WebSocket connection at KeePassXC', async () => {
-    const opened: string[] = [];
-    const { keepassClient } = load([ 'common/global.js', 'background/client.js' ], [ 'keepassClient' ], {
-        browser: { i18n: { getMessage: (key: string) => key } },
-        page: { settings: { webSocketPort: 7580 } },
-        keepass: {},
-        logError: () => {},
-        WebSocket: class {
-            constructor(url: string) {
-                opened.push(url);
-            }
-
-            addEventListener() {}
-        },
-    });
-    keepassClient.connectToWebSocket();
-
-    expect(opened).toEqual([ 'ws://localhost:7581' ]);
-});
-
-test('Stored settings cannot select the WebSocket connection', async () => {
-    const stored: any = { settings: { connectionMethod: 'websocket', webSocketPort: 7580 } };
-    const { page } = load([ 'common/global.js', 'background/page.js' ], [ 'page' ], {
-        browser: { storage: { local: { get: async () => structuredClone(stored), set: async (items: object) => Object.assign(stored, items) } } },
-        chrome: { storage: {} },
-        logError: () => {},
-        debugLogMessage: () => {},
-    });
-
-    expect((await page.initSettings()).connectionMethod).toBe('nativemessaging');
-    expect(stored.settings.connectionMethod).toBe('nativemessaging');
 });
 
 //--------------------------------------------------------------------------

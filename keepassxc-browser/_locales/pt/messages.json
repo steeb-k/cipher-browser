@@ -83,10 +83,6 @@
         "message": "Fill Attribute…",
         "description": "Context menu parent item for filling a custom attribute."
     },
-    "contextMenuRequestGlobalAutoType": {
-        "message": "Request Global Auto-Type",
-        "description": "Global Auto-Type shortcut text."
-    },
     "multipleCredentialsDetected": {
         "message": "Detetada autenticação HTTP com múltiplas credenciais. Clique no ícone da extensão para escolher as corretas.",
         "description": "Notification when HTTP Authentication has multiple credentials detected."
@@ -442,14 +438,6 @@
         "message": "KeePassXC-Browser encontrou um erro:",
         "description": "A text shown above error message in the popup."
     },
-    "popupUpdateAvailable": {
-        "message": "Está a usar uma versão antiga do KeePassXC.",
-        "description": "Popup warning message about old version of KeePassXC."
-    },
-    "popupDownloadNewVersion": {
-        "message": "Descarregue a versão mais recente em keepassxc.org",
-        "description": "Popup warning message link when KeePassXC version is not up-to-date."
-    },
     "popupGettingStartedText": {
         "message": "Are you a first time user? Please check our Getting Started Guide.",
         "description": "Popup information message about Getting Started Guide."
@@ -682,10 +670,6 @@
         "message": "Adicionar",
         "description": "Add button text."
     },
-    "optionsButtonUpdate": {
-        "message": "Procurar atualizações",
-        "description": "Check for updates button text."
-    },
     "optionsButtonRemoveNow": {
         "message": "Sim, remover agora",
         "description": "Confirm button text when removing database key or Custom Login Fields."
@@ -746,14 +730,6 @@
         "message": "Automatically retrieve credentials",
         "description": "Automatically retrieve credentials checkbox text."
     },
-    "optionsCheckboxAutomaticReconnect": {
-        "message": "Automatically reconnect to KeePassXC",
-        "description": "Auto-reconnect checkbox text."
-    },
-    "optionsAutomaticReconnectWarning": {
-        "message": "Atenção! Esta funcionalidade é experimental. Use-a por sua conta e risco.",
-        "description": "Auto-reconnect warning message."
-    },
     "optionsCheckboxAutoFillSingleEntry": {
         "message": "Automatically fill in single-credential entries",
         "description": "Automatically fill-in single credential entry checkbox text."
@@ -781,10 +757,6 @@
     "optionsCheckboxShowNotifications": {
         "message": "Show notifications",
         "description": "Show notifications checkbox text."
-    },
-    "optionsCheckboxUseMonochromeToolbarIcon": {
-        "message": "Use monochrome toolbar icon",
-        "description": "Use monochrome toolbar icon checkbox text."
     },
     "optionsCheckboxUseCompactMode": {
         "message": "Use compact mode",
@@ -817,26 +789,6 @@
     "optionsDebugLoggingHelpText": {
         "message": "Enable debug logging. Additional console messages will be visible in both background and content scripts.",
         "description": "Debug logging help text."
-    },
-    "optionsRadioText": {
-        "message": "Procurar por atualizações do KeePassXC:",
-        "description": "Text above radio buttons in the settings page."
-    },
-    "optionsRadioThreeDays": {
-        "message": "a cada 3 dias",
-        "description": "Radio button text."
-    },
-    "optionsRadioWeek": {
-        "message": "a cada semana",
-        "description": "Radio button text."
-    },
-    "optionsRadioMonth": {
-        "message": "a cada mês",
-        "description": "Radio button text."
-    },
-    "optionsRadioNever": {
-        "message": "nunca",
-        "description": "Radio button text."
     },
     "optionsThemeSelectionHeader": {
         "message": "Tema",
@@ -898,10 +850,6 @@
         "message": "KeePassXC-Browser irá obter automaticamente as credenciais quando um separador for ativado.",
         "description": "Auto-Retrive Credentials option help text."
     },
-    "optionsAutomaticReconnectHelpText": {
-        "message": "Tornar a conectar automaticamente ao KeePassXC quando for detetado.",
-        "description": "Auto-reconnect option help text."
-    },
     "optionsAutoFillSingleEntryHelpText": {
         "message": "Deixar o KeePassXC-Browser preencher automaticamente as credenciais se receber apenas uma única entrada.",
         "description": "Auto-Fill Single Entry option help text."
@@ -925,10 +873,6 @@
     "optionsShowNotificationsHelpText": {
         "message": "Mostrar notificações para erros e quando for necessária qualquer interação.",
         "description": "Show notifications option help text."
-    },
-    "optionsUseMonochromeToolbarIconHelpText": {
-        "message": "Use a monochrome icon with colored badges in toolbar that adapts to light/dark browser theme.",
-        "description": "Use monochrome toolbar icon option help text."
     },
     "optionsUseCompactModeHelpText": {
       "message": "Use a compact version of the dropdown list to select credentials.",
@@ -973,14 +917,6 @@
     "optionsVersionDownload": {
         "message": "Pode descarregar a versão mais recente em $1",
         "description": "Settings page download link."
-    },
-    "optionsVersionRunning": {
-        "message": "Está a utilizar o KeePassXC, versão: $1 ",
-        "description": "Settings page info text of user's KeePassXC version."
-    },
-    "optionsLatestVersion": {
-        "message": "A versão mais recente do KeePassXC é a:$1",
-        "description": "Settings page info text about the latest KeePassXC version."
     },
     "optionsKeePassXCVersionRequired": {
         "message": "Necessita de KeePassXC, versão: $1",
@@ -1301,10 +1237,6 @@
     "optionsSavingCredentialsTitle": {
         "message": "Armazenamento de credenciais",
         "description": "Saving credentials title in settings page"
-    },
-    "optionsUpdatesTitle": {
-        "message": "Atualizações",
-        "description": "Updates title in settings page"
     },
     "optionsAdvancedSettingsTitle": {
         "message": "Definições avançadas",

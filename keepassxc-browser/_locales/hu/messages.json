@@ -87,10 +87,6 @@
         "message": "Attribútum kitöltése…",
         "description": "Context menu parent item for filling a custom attribute."
     },
-    "contextMenuRequestGlobalAutoType": {
-        "message": "Globális automatikus beírás kérése",
-        "description": "Global Auto-Type shortcut text."
-    },
     "multipleCredentialsDetected": {
         "message": "Több hitelesítési adattal rendelkező HTTP hitelesítés észlelhető. Kattintson a kiegészítő ikonjára a megfelelő kiválasztásához.",
         "description": "Notification when HTTP Authentication has multiple credentials detected."
@@ -486,14 +482,6 @@
         "message": "A KeePassXC-böngésző hibát észlelt:",
         "description": "A text shown above error message in the popup."
     },
-    "popupUpdateAvailable": {
-        "message": "A KeePassXC egy régebbi verzióját használja.",
-        "description": "Popup warning message about old version of KeePassXC."
-    },
-    "popupDownloadNewVersion": {
-        "message": "Töltse le a legújabb verziót a keepassxc.org oldalról",
-        "description": "Popup warning message link when KeePassXC version is not up-to-date."
-    },
     "popupGettingStartedText": {
         "message": "Friss felhasználó? Nézze meg a kezdő lépések útmutatóját.",
         "description": "Popup information message about Getting Started Guide."
@@ -730,10 +718,6 @@
         "message": "Reconnect",
         "description": "Reconnect button text."
     },
-    "optionsWebSocketError": {
-        "message": "Cannot connect to WebSocket port.",
-        "description": "Cannot connect to WebSocket port text."
-    },
     "optionsNativeMessagingError": {
         "message": "Cannot connect to keepassxc-proxy using native messaging.",
         "description": "Cannot connect to keepassxc-proxy using native messaging text."
@@ -753,10 +737,6 @@
     "optionsButtonEdit": {
         "message": "Szerkesztés",
         "description": "Edit button text."
-    },
-    "optionsButtonUpdate": {
-        "message": "Frissítések keresése",
-        "description": "Check for updates button text."
     },
     "optionsButtonRemoveNow": {
         "message": "Igen, azonnali eltávolítás",
@@ -826,14 +806,6 @@
         "message": "Hitelesítési adatok automatikus lekérése",
         "description": "Automatically retrieve credentials checkbox text."
     },
-    "optionsCheckboxAutomaticReconnect": {
-        "message": "Automatikus újrakapcsolódás a KeePassXC-hez",
-        "description": "Auto-reconnect checkbox text."
-    },
-    "optionsAutomaticReconnectWarning": {
-        "message": "Figyelem, ez a szolgáltatás még kísérleti, ezért csak saját felelősségre ajánljuk használni.",
-        "description": "Auto-reconnect warning message."
-    },
     "optionsCheckboxAutoFillSingleEntry": {
         "message": "Önálló hitelesítésiadat-bejegyzések automatikus kitöltése",
         "description": "Automatically fill-in single credential entry checkbox text."
@@ -865,10 +837,6 @@
     "optionsCheckboxShowNotifications": {
         "message": "Értesítések megjelenítése",
         "description": "Show notifications checkbox text."
-    },
-    "optionsCheckboxUseMonochromeToolbarIcon": {
-        "message": "Monokróm eszköztár ikon alkalmazása",
-        "description": "Use monochrome toolbar icon checkbox text."
     },
     "optionsCheckboxUseCompactMode": {
         "message": "Kompakt mód alkalmazása",
@@ -902,22 +870,6 @@
         "message": "Alap HTTP hitelesítési adatok kitöltésének engedélyezése",
         "description": "Allow filling HTTP Basic Auth credentials checkbox text."
     },
-    "optionsConnectionMethod": {
-        "message": "Connection method",
-        "description": "Connection method selection text."
-    },
-    "optionsConnectionMethodHelpText": {
-        "message": "If native messaging is blocked in your browser, you can switch to a direct WebSocket sonnection. The feature must be enabled from KeePassXC side to work. Browser restart is required.",
-        "description": "Connection method help text."
-    },
-    "optionsConnectionMethodNativeMessaging": {
-        "message": "Native messaging",
-        "description": "Native messaging option for Connection method."
-    },
-    "optionsConnectionMethodWebSocket": {
-        "message": "WebSocket",
-        "description": "WebSocket option for Connection method."
-    },
     "optionsDebugLogging": {
         "message": "Hibakeresési naplózás",
         "description": "Debug logging checkbox text."
@@ -925,26 +877,6 @@
     "optionsDebugLoggingHelpText": {
         "message": "Hibakeresési naplózás engedélyezése. További parancssori üzenetek  fognak megjelenni mind a háttér-, mind a tartalmi parancsfájlokban.",
         "description": "Debug logging help text."
-    },
-    "optionsRadioText": {
-        "message": "A KeePassXC frissítéseinek keresése:",
-        "description": "Text above radio buttons in the settings page."
-    },
-    "optionsRadioThreeDays": {
-        "message": "minden harmadik napon",
-        "description": "Radio button text."
-    },
-    "optionsRadioWeek": {
-        "message": "hetente",
-        "description": "Radio button text."
-    },
-    "optionsRadioMonth": {
-        "message": "havonta",
-        "description": "Radio button text."
-    },
-    "optionsRadioNever": {
-        "message": "soha",
-        "description": "Radio button text."
     },
     "optionsThemeSelectionHeader": {
         "message": "Színtéma",
@@ -1018,10 +950,6 @@
         "message": "A KeePassXC-böngésző azonnal le fogja kérni a hitelesítési adatokat, amikor egy lapot aktiválnak.",
         "description": "Auto-Retrive Credentials option help text."
     },
-    "optionsAutomaticReconnectHelpText": {
-        "message": "Automatikusan újracsatlakozik a KeePassXC-hez, ha az észlelhető.",
-        "description": "Auto-reconnect option help text."
-    },
     "optionsAutoFillSingleEntryHelpText": {
         "message": "A KeePassXC-böngésző automatikusan kitölthesse a hitelesítési adatokat, ha csak egy önálló bejegyzést kap.",
         "description": "Auto-Fill Single Entry option help text."
@@ -1049,10 +977,6 @@
     "optionsShowNotificationsHelpText": {
         "message": "Értesítések megjelenítése a hibáknál és amikor felhasználói beavatkozás szükséges.",
         "description": "Show notifications option help text."
-    },
-    "optionsUseMonochromeToolbarIconHelpText": {
-        "message": "Monokróm ikon alkalmazása színes jelképekkel az eszköztárban, amely alkalmazkodik a böngésző világos, ill. sötét témájához.",
-        "description": "Use monochrome toolbar icon option help text."
     },
     "optionsUseCompactModeHelpText": {
         "message": "A legördülő lista kompakt változatának alkalmazása a hitelesítő adatok kiválasztásához.",
@@ -1090,14 +1014,6 @@
         "message": "Az időtúllépéskor a háttérben lévő lapokról törölve lesznek a hitelesítő adatok, és azoknál az oldalaknál újra engedélyt fog kérni.",
         "description": "Clear credentials timeout help text."
     },
-    "optionsWebSocketPort": {
-        "message": "WebSocket port (default: 7580)",
-        "description": "WebSocket port"
-    },
-    "optionsIncorrectWebSocketPort": {
-        "message": "Incorrect WebSocket port.",
-        "description": "Incorrect WebSocket port text."
-    },
     "optionsVersionInfoText": {
         "message": "A KeePassXC-böngészőnek a KeePassXC programra van szüksége a hitelesítési adatok lekéréséhez.",
         "description": "Settings page version info text."
@@ -1105,14 +1021,6 @@
     "optionsVersionDownload": {
         "message": "A legújabb stabil verziót innen töltheti le: $1",
         "description": "Settings page download link."
-    },
-    "optionsVersionRunning": {
-        "message": "A KeePassXC alábbi verziója fut: $1",
-        "description": "Settings page info text of user's KeePassXC version."
-    },
-    "optionsLatestVersion": {
-        "message": "A KeePassXC legújabb elérhető verziója: $1",
-        "description": "Settings page info text about the latest KeePassXC version."
     },
     "optionsKeePassXCVersionRequired": {
         "message": "Szükséges KeePassXC verzió:  $1",
@@ -1445,10 +1353,6 @@
     "optionsSavingCredentialsTitle": {
         "message": "Hitelesítési adatok mentése",
         "description": "Saving credentials title in settings page"
-    },
-    "optionsUpdatesTitle": {
-        "message": "Frissítések",
-        "description": "Updates title in settings page"
     },
     "optionsAdvancedSettingsTitle": {
         "message": "Speciális beállítások",

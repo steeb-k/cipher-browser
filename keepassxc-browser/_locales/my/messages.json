@@ -87,10 +87,6 @@
         "message": "Fill Attribute…",
         "description": "Context menu parent item for filling a custom attribute."
     },
-    "contextMenuRequestGlobalAutoType": {
-        "message": "ကမ္ဘာသုံး အလိုအလျောက်စာရိုက်ခြင်းကို တောင်းဆိုရန်",
-        "description": "Global Auto-Type shortcut text."
-    },
     "multipleCredentialsDetected": {
         "message": "အထောက်အထားများစွာဖြင့် HTTP စစ်မှန်ကြောင်းအတည်ပြုခြင်းကို တွေ့ရှိထားသည်။ မှန်ကန်သော အထောက်အထားကိုရွေးရန် အဆက်အိုင်ကွန်ပေါ်တွင် နှိပ်ပါ။",
         "description": "Notification when HTTP Authentication has multiple credentials detected."
@@ -450,14 +446,6 @@
         "message": "KeePassXC-ဘရောက်ဇာတွင် ပြဿနာတစ်ခု တွေ့ရသည် -",
         "description": "A text shown above error message in the popup."
     },
-    "popupUpdateAvailable": {
-        "message": "သင်သည် KeePassXC ဗားရှင်းအဟောင်းကို အသုံးပြုနေသည်။",
-        "description": "Popup warning message about old version of KeePassXC."
-    },
-    "popupDownloadNewVersion": {
-        "message": "ကျေးဇူးပြု၍ နောက်ဆုံးပေါ် ဗားရှင်းကို keepassxc.org မှ ဒေါင်းလုဒ်လုပ်ပါ",
-        "description": "Popup warning message link when KeePassXC version is not up-to-date."
-    },
     "popupGettingStartedText": {
         "message": "Are you a first time user? Please check our Getting Started Guide.",
         "description": "Popup information message about Getting Started Guide."
@@ -694,10 +682,6 @@
         "message": "Edit",
         "description": "Edit button text."
     },
-    "optionsButtonUpdate": {
-        "message": "အပ်ဒိတ်များကို စစ်ဆေးရန်",
-        "description": "Check for updates button text."
-    },
     "optionsButtonRemoveNow": {
         "message": "ဟုတ်ပါသည်၊ ယခု ဖယ်ရှားပါ",
         "description": "Confirm button text when removing database key or Custom Login Fields."
@@ -762,14 +746,6 @@
         "message": "Automatically retrieve credentials",
         "description": "Automatically retrieve credentials checkbox text."
     },
-    "optionsCheckboxAutomaticReconnect": {
-        "message": "Automatically reconnect to KeePassXC",
-        "description": "Auto-reconnect checkbox text."
-    },
-    "optionsAutomaticReconnectWarning": {
-        "message": "သတိပေးချက် - ဤအပြင်အဆင်ကို စမ်းသပ်ဆဲဖြစ်သည်။ ပြဿနာတစ်စုံတစ်ရာဖြစ်ပါက တာဝန်မယူပါ။",
-        "description": "Auto-reconnect warning message."
-    },
     "optionsCheckboxAutoFillSingleEntry": {
         "message": "Automatically fill in single-credential entries",
         "description": "Automatically fill-in single credential entry checkbox text."
@@ -802,10 +778,6 @@
         "message": "Show notifications",
         "description": "Show notifications checkbox text."
     },
-    "optionsCheckboxUseMonochromeToolbarIcon": {
-        "message": "Use monochrome toolbar icon",
-        "description": "Use monochrome toolbar icon checkbox text."
-    },
     "optionsCheckboxUseCompactMode": {
         "message": "Use compact mode",
         "description": "Whether the compact mode (legacy dropdown) should be enabled."
@@ -837,26 +809,6 @@
     "optionsDebugLoggingHelpText": {
         "message": "Enable debug logging. Additional console messages will be visible in both background and content scripts.",
         "description": "Debug logging help text."
-    },
-    "optionsRadioText": {
-        "message": "KeePassXC အပ်ဒိတ်များကို စစ်ဆေးရန် -",
-        "description": "Text above radio buttons in the settings page."
-    },
-    "optionsRadioThreeDays": {
-        "message": "every three days",
-        "description": "Radio button text."
-    },
-    "optionsRadioWeek": {
-        "message": "အပတ်စဉ်",
-        "description": "Radio button text."
-    },
-    "optionsRadioMonth": {
-        "message": "လစဉ်",
-        "description": "Radio button text."
-    },
-    "optionsRadioNever": {
-        "message": "ဘယ်တော့မှ",
-        "description": "Radio button text."
     },
     "optionsThemeSelectionHeader": {
         "message": "အရောင်ပုံစံ",
@@ -922,10 +874,6 @@
         "message": "တက်ဘ်တစ်ခုကို သက်ဝင်လုပ်ဆောင်ချိန်တွင် KeePassXC-ဘရောက်ဇာသည် အထောက်အထားများကို ချက်ချင်း ပြန်လည်ရယူပါမည်။",
         "description": "Auto-Retrive Credentials option help text."
     },
-    "optionsAutomaticReconnectHelpText": {
-        "message": "၎င်းကို တွေ့ရှိသည့်အခါ KeePassXC နှင့် အလိုအလျောက် ပြန်လည်ချိတ်ဆက်သည်။",
-        "description": "Auto-reconnect option help text."
-    },
     "optionsAutoFillSingleEntryHelpText": {
         "message": "ဖြည့်သွင်းရမည့်အရာ တစ်ခုတည်း လက်ခံရရှိပါက KeePassXC-ဘရောက်ဇာအား အထောက်အထားများကို အလိုအလျောက် ဖြည့်ခွင့်ပြုပါ။\n",
         "description": "Auto-Fill Single Entry option help text."
@@ -953,10 +901,6 @@
     "optionsShowNotificationsHelpText": {
         "message": "ပြဿနာများ ဖြစ်ပေါ်သည့်အခါ၊ အသုံးပြုသူ ပြန်လှန်တုံ့ပြန်မှု လိုအပ်သည့်အခါ အသိပေးချက်များကို ပြပါ။",
         "description": "Show notifications option help text."
-    },
-    "optionsUseMonochromeToolbarIconHelpText": {
-        "message": "Use a monochrome icon with colored badges in toolbar that adapts to light/dark browser theme.",
-        "description": "Use monochrome toolbar icon option help text."
     },
     "optionsUseCompactModeHelpText": {
         "message": "Use a compact version of the dropdown list to select credentials.",
@@ -1001,14 +945,6 @@
     "optionsVersionDownload": {
         "message": "သင်သည် နောက်ဆုံးပေါ် တည်ငြိမ်သောဗားရှင်းကို $1 မှ ဒေါင်းလုဒ်လုပ်နိုင်သည်",
         "description": "Settings page download link."
-    },
-    "optionsVersionRunning": {
-        "message": "သင်အသုံးပြုနေသော KeePassXC ဗားရှင်း - $1",
-        "description": "Settings page info text of user's KeePassXC version."
-    },
-    "optionsLatestVersion": {
-        "message": "ရရှိနိုင်သော နောက်ဆုံးပေါ် KeePassXC ဗားရှင်း - $1",
-        "description": "Settings page info text about the latest KeePassXC version."
     },
     "optionsKeePassXCVersionRequired": {
         "message": "လိုအပ်သော KeePassXC ဗားရှင်း - $1",
@@ -1329,10 +1265,6 @@
     "optionsSavingCredentialsTitle": {
         "message": "အထောက်အထားများ သိမ်းခြင်း",
         "description": "Saving credentials title in settings page"
-    },
-    "optionsUpdatesTitle": {
-        "message": "အပ်ဒိတ်များ",
-        "description": "Updates title in settings page"
     },
     "optionsAdvancedSettingsTitle": {
         "message": "အဆင့်မြင့် ဆက်တင်များ",

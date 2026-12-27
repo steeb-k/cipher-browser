@@ -87,10 +87,6 @@
         "message": "Заповнити атрибут…",
         "description": "Context menu parent item for filling a custom attribute."
     },
-    "contextMenuRequestGlobalAutoType": {
-        "message": "Виконати глобальне автонабирання",
-        "description": "Global Auto-Type shortcut text."
-    },
     "multipleCredentialsDetected": {
         "message": "Виявлено кілька облікових даних для HTTP-автентифікації. Натисніть на піктограму розширення, щоб вибрати потрібні.",
         "description": "Notification when HTTP Authentication has multiple credentials detected."
@@ -486,14 +482,6 @@
         "message": "У роботі KeePassXC-Browser виникла помилка:",
         "description": "A text shown above error message in the popup."
     },
-    "popupUpdateAvailable": {
-        "message": "Ви використовуєте застарілу версію KeePassXC.",
-        "description": "Popup warning message about old version of KeePassXC."
-    },
-    "popupDownloadNewVersion": {
-        "message": "Завантажте найновішу версію із сайту keepassxc.org",
-        "description": "Popup warning message link when KeePassXC version is not up-to-date."
-    },
     "popupGettingStartedText": {
         "message": "Користуєтеся вперше? Ознайомтеся з нашим посібником для початківців.",
         "description": "Popup information message about Getting Started Guide."
@@ -730,10 +718,6 @@
         "message": "Reconnect",
         "description": "Reconnect button text."
     },
-    "optionsWebSocketError": {
-        "message": "Cannot connect to WebSocket port.",
-        "description": "Cannot connect to WebSocket port text."
-    },
     "optionsNativeMessagingError": {
         "message": "Cannot connect to keepassxc-proxy using native messaging.",
         "description": "Cannot connect to keepassxc-proxy using native messaging text."
@@ -753,10 +737,6 @@
     "optionsButtonEdit": {
         "message": "Редагувати",
         "description": "Edit button text."
-    },
-    "optionsButtonUpdate": {
-        "message": "Перевірити наявність оновлень",
-        "description": "Check for updates button text."
     },
     "optionsButtonRemoveNow": {
         "message": "Так, вилучити зараз",
@@ -826,14 +806,6 @@
         "message": "Автоматично отримувати облікові дані",
         "description": "Automatically retrieve credentials checkbox text."
     },
-    "optionsCheckboxAutomaticReconnect": {
-        "message": "Автоматично перепід’єднуватися до KeePassXC",
-        "description": "Auto-reconnect checkbox text."
-    },
-    "optionsAutomaticReconnectWarning": {
-        "message": "Увага! Це експериментальна функція. Використовуйте її на власний ризик.",
-        "description": "Auto-reconnect warning message."
-    },
     "optionsCheckboxAutoFillSingleEntry": {
         "message": "Автоматично заповнювати облікові дані, якщо знайдено лише один запис",
         "description": "Automatically fill-in single credential entry checkbox text."
@@ -865,10 +837,6 @@
     "optionsCheckboxShowNotifications": {
         "message": "Показувати сповіщення",
         "description": "Show notifications checkbox text."
-    },
-    "optionsCheckboxUseMonochromeToolbarIcon": {
-        "message": "Використовувати монохромну піктограму на панелі інструментів",
-        "description": "Use monochrome toolbar icon checkbox text."
     },
     "optionsCheckboxUseCompactMode": {
         "message": "Використовувати компактний режим",
@@ -902,22 +870,6 @@
         "message": "Дозволити заповнення облікових даних базової HTTP-автентифікації",
         "description": "Allow filling HTTP Basic Auth credentials checkbox text."
     },
-    "optionsConnectionMethod": {
-        "message": "Спосіб під’єднання",
-        "description": "Connection method selection text."
-    },
-    "optionsConnectionMethodHelpText": {
-        "message": "Якщо у вашому браузері заблоковано нативний обмін повідомленнями (Native messaging), ви можете перемкнутися на пряме з’єднання через WebSocket. Цю функцію потрібно також увімкнути на боці KeePassXC. Потрібен перезапуск браузера.",
-        "description": "Connection method help text."
-    },
-    "optionsConnectionMethodNativeMessaging": {
-        "message": "Нативний обмін повідомленнями (Native messaging)",
-        "description": "Native messaging option for Connection method."
-    },
-    "optionsConnectionMethodWebSocket": {
-        "message": "WebSocket",
-        "description": "WebSocket option for Connection method."
-    },
     "optionsDebugLogging": {
         "message": "Журналювання налагодження",
         "description": "Debug logging checkbox text."
@@ -925,26 +877,6 @@
     "optionsDebugLoggingHelpText": {
         "message": "Увімкнути запис налагоджувального журналу. Додаткові повідомлення консолі стануть видимими як у фонових скриптах, так і в скриптах вмісту.",
         "description": "Debug logging help text."
-    },
-    "optionsRadioText": {
-        "message": "Перевіряти наявність оновлень KeePassXC:",
-        "description": "Text above radio buttons in the settings page."
-    },
-    "optionsRadioThreeDays": {
-        "message": "кожні три дні",
-        "description": "Radio button text."
-    },
-    "optionsRadioWeek": {
-        "message": "щотижня",
-        "description": "Radio button text."
-    },
-    "optionsRadioMonth": {
-        "message": "щомісяця",
-        "description": "Radio button text."
-    },
-    "optionsRadioNever": {
-        "message": "ніколи",
-        "description": "Radio button text."
     },
     "optionsThemeSelectionHeader": {
         "message": "Колірна тема",
@@ -1018,10 +950,6 @@
         "message": "KeePassXC-Browser миттєво отримуватиме облікові дані під час активації вкладки.",
         "description": "Auto-Retrive Credentials option help text."
     },
-    "optionsAutomaticReconnectHelpText": {
-        "message": "Автоматично відновлює з’єднання з KeePassXC, щойно програму буде виявлено.",
-        "description": "Auto-reconnect option help text."
-    },
     "optionsAutoFillSingleEntryHelpText": {
         "message": "Дозволити KeePassXC-Browser автоматично заповнювати облікові дані, якщо отримано лише один відповідний запис.",
         "description": "Auto-Fill Single Entry option help text."
@@ -1049,10 +977,6 @@
     "optionsShowNotificationsHelpText": {
         "message": "Показувати сповіщення про помилки та у випадках, коли потрібна дія користувача.",
         "description": "Show notifications option help text."
-    },
-    "optionsUseMonochromeToolbarIconHelpText": {
-        "message": "Використовувати монохромну піктограму з кольоровими індикаторами на панелі інструментів, яка адаптується до світлої чи темної теми браузера.",
-        "description": "Use monochrome toolbar icon option help text."
     },
     "optionsUseCompactModeHelpText": {
         "message": "Використовувати компактний варіант розкривного списку для вибору облікових даних.",
@@ -1090,14 +1014,6 @@
         "message": "Облікові дані очищаються у фонових вкладках після завершення вказаного часу, а дозволи для цих сторінок запитуватимуться повторно.",
         "description": "Clear credentials timeout help text."
     },
-    "optionsWebSocketPort": {
-        "message": "WebSocket port (default: 7580)",
-        "description": "WebSocket port"
-    },
-    "optionsIncorrectWebSocketPort": {
-        "message": "Incorrect WebSocket port.",
-        "description": "Incorrect WebSocket port text."
-    },
     "optionsVersionInfoText": {
         "message": "Розширенню KeePassXC-Browser потрібна програма KeePassXC для отримання облікових даних.",
         "description": "Settings page version info text."
@@ -1105,14 +1021,6 @@
     "optionsVersionDownload": {
         "message": "Завантажити найновішу стабільну версію можна із сайту $1",
         "description": "Settings page download link."
-    },
-    "optionsVersionRunning": {
-        "message": "Ви використовуєте KeePassXC версії: $1",
-        "description": "Settings page info text of user's KeePassXC version."
-    },
-    "optionsLatestVersion": {
-        "message": "Найновіша доступна версія KeePassXC: $1",
-        "description": "Settings page info text about the latest KeePassXC version."
     },
     "optionsKeePassXCVersionRequired": {
         "message": "Потрібна версія KeePassXC: $1",
@@ -1445,10 +1353,6 @@
     "optionsSavingCredentialsTitle": {
         "message": "Збереження облікових даних",
         "description": "Saving credentials title in settings page"
-    },
-    "optionsUpdatesTitle": {
-        "message": "Оновлення",
-        "description": "Updates title in settings page"
     },
     "optionsAdvancedSettingsTitle": {
         "message": "Додаткові налаштування",
