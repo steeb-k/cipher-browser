@@ -34,12 +34,6 @@ const SORT_BY_GROUP_AND_USERNAME = 'sortByGroupAndUsername';
 const SORT_BY_MATCHING_CREDENTIALS_SETTING = 'sortByMatchingCredentials';
 const SORT_BY_RELEVANT_ENTRY = 'sortByRelevantEntry';
 
-// Update check intervals
-const CHECK_UPDATE_NEVER = 0;
-const CHECK_UPDATE_THREE_DAYS = 3;
-const CHECK_UPDATE_ONE_WEEK = 7;
-const CHECK_UPDATE_ONE_MONTH = 30;
-
 const URL_WILDCARD = '1kpxcwc1';
 const schemeSegment = '(\\*|http|https|ws|wss|ftp)';
 const hostSegment = '(\\*|(?:\\*\\.)?(?:[^/*]+))?';

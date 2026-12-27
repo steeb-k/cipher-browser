@@ -29,7 +29,7 @@ class Icon {
     // Creates a wrapper div that has the icon in Shadow DOM
     createWrapper(styleSheetFilename) {
         const styleSheet = createStylesheet(styleSheetFilename);
-        // Cipher: the icon's colour follows the application's choice. The
+        // Cipher: the icon's color follows the application's choice. The
         // override has to sit inside this shadow root to reach the icon; see
         // css/cipher-icons.css and content/cipher-icons.js.
         const cipherStyleSheet = createStylesheet('css/cipher-icons.css');
@@ -43,8 +43,8 @@ class Icon {
         wrapper.style.left = Pixels(0);
 
         // Waits for both stylesheets to load before displaying the element,
-        // so the icon never flashes the fallback colour. A failed load counts
-        // too: an icon in the wrong colour beats no icon at all.
+        // so the icon never flashes the fallback color. A failed load counts
+        // too: an icon in the wrong color beats no icon at all.
         let pending = 2;
         const reveal = () => {
             if (--pending === 0) {
@@ -60,11 +60,13 @@ class Icon {
         this.shadowRoot.append(styleSheet);
         this.shadowRoot.append(cipherStyleSheet);
         this.shadowRoot.append(this.icon);
+        cipherIcons.register(this.icon);
         document.body.append(wrapper);
         kpxcUI.observeWrapper(wrapper);
     }
 
     removeIcon() {
+        cipherIcons.unregister(this.icon);
         this.shadowRoot.removeChild(this.icon);
         document.body.removeChild(this.shadowRoot.host);
     }

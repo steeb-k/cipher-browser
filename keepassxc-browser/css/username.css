@@ -10,9 +10,10 @@
     background-size: contain;
 }
 
+/* Firefox: drawn as border images. A background image here is reported to the
+   page as its largest contentful paint, with the extension's per-profile URL. */
 .kpxc-username-icon.disconnected-moz {
-    background: url('moz-extension://__MSG_@@extension_id__/icons/disconnected.svg') right no-repeat;
-    background-size: contain;
+    border-image: url('moz-extension://__MSG_@@extension_id__/icons/disconnected.svg') 0 fill / 0 stretch;
 }
 
 .kpxc-username-icon.disconnected-safari {
@@ -26,8 +27,7 @@
 }
 
 .kpxc-username-icon.lock-moz {
-    background: url('moz-extension://__MSG_@@extension_id__/icons/locked.svg') right no-repeat;
-    background-size: contain;
+    border-image: url('moz-extension://__MSG_@@extension_id__/icons/locked.svg') 0 fill / 0 stretch;
 }
 
 .kpxc-username-icon.lock-safari {
@@ -41,8 +41,7 @@
 }
 
 .kpxc-username-icon.unlock-moz {
-    background: url('moz-extension://__MSG_@@extension_id__/icons/keepassxc.svg') right no-repeat;
-    background-size: contain;
+    border-image: url('moz-extension://__MSG_@@extension_id__/icons/keepassxc.svg') 0 fill / 0 stretch;
 }
 
 .kpxc-username-icon.unlock-safari {

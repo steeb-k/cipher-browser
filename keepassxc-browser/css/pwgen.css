@@ -10,9 +10,10 @@
     background-size: contain;
 }
 
+/* Firefox: drawn as a border image. A background image here is reported to the
+   page as its largest contentful paint, with the extension's per-profile URL. */
 .kpxc-pwgen-icon.key-moz {
-    background: url('moz-extension://__MSG_@@extension_id__/icons/key.svg') right no-repeat;
-    background-size: contain;
+    border-image: url('moz-extension://__MSG_@@extension_id__/icons/key.svg') 0 fill / 0 stretch;
 }
 
 .kpxc-pwgen-icon.key-safari {

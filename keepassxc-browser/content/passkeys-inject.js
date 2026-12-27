@@ -118,6 +118,13 @@ const initContent = async () => {
     }
 
     if (settings.passkeys) {
+        // The page can read the address of the injected script, which in Firefox
+        // identifies the profile. Don't add it for an application without passkeys.
+        const features = await chrome.runtime.sendMessage({ action: 'get_features_list' });
+        if (!features?.passkeys) {
+            return;
+        }
+
         kpxcPasskeysUtils.debugLogging = settings?.debugLogging;
         kpxcPasskeysUtils.passkeysFallback = settings?.passkeysFallback;
         enablePasskeys();

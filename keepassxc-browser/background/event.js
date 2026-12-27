@@ -132,19 +132,9 @@ kpxcEvent.onGetConnectedDatabase = async function() {
 kpxcEvent.onGetKeePassXCVersions = async function(tab) {
     if (keepass.currentKeePassXC === '') {
         await keepass.getDatabaseHash(tab);
-        return { 'current': keepass.currentKeePassXC, 'latest': keepass.latestKeePassXC.version };
     }
 
-    return { 'current': keepass.currentKeePassXC, 'latest': keepass.latestKeePassXC.version };
-};
-
-kpxcEvent.onCheckUpdateKeePassXC = async function() {
-    await keepass.checkForNewKeePassXCVersion();
-    return { current: keepass.currentKeePassXC, latest: keepass.latestKeePassXC.version };
-};
-
-kpxcEvent.onUpdateAvailableKeePassXC = async function() {
-    return (Number(page.settings.checkUpdateKeePassXC) !== CHECK_UPDATE_NEVER) ? await keepass.keePassXCUpdateAvailable() : false;
+    return { 'current': keepass.currentKeePassXC };
 };
 
 kpxcEvent.onRemoveCredentialsFromTabInformation = async function(tab) {
@@ -249,7 +239,6 @@ kpxcEvent.messageHandlers = {
     'banner_get_position': page.getBannerPosition,
     'banner_set_position': page.setBannerPosition,
     'check_database_hash': keepass.checkDatabaseHash,
-    'check_update_keepassxc': kpxcEvent.onCheckUpdateKeePassXC,
     'create_new_group': keepass.createNewGroup,
     'enable_automatic_reconnect': keepass.enableAutomaticReconnect,
     'disable_automatic_reconnect': keepass.disableAutomaticReconnect,
@@ -303,7 +292,6 @@ kpxcEvent.messageHandlers = {
     'update_credentials': keepass.updateCredentials,
     'username_field_detected': kpxcEvent.onUsernameFieldDetected,
     'save_settings': kpxcEvent.onSaveSettings,
-    'update_available_keepassxc': kpxcEvent.onUpdateAvailableKeePassXC,
     'update_context_menu': page.updateContextMenu,
     'update_popup': page.updatePopup
 };

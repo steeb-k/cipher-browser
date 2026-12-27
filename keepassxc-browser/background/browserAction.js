@@ -74,7 +74,6 @@ browserAction.setBadgeText = function(tabId, badgeText) {
 
 browserAction.generateIconName = async function(iconType) {
     let name = 'icon_';
-    name += (await keepass.keePassXCUpdateAvailable()) ? 'new_' : '';
     name += (!iconType || iconType === 'normal') ? 'normal' : iconType;
 
     // The colour comes from Cipher rather than from this extension's options,

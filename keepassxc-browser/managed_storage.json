@@ -44,10 +44,6 @@
           "title": "Where to position the Credential Banner. Default (top): 1",
           "type": "integer"
         },
-        "checkUpdateKeePassXC": {
-          "title": "When to check updates for KeePassXC. Default (never): 0",
-          "type": "integer"
-        },
         "clearCredentialsTimeout": {
           "title": "Clear credential info from tabs after timeout. Default (seconds): 10",
           "type": "integer"

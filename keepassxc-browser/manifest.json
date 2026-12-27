@@ -1,7 +1,7 @@
 {
     "manifest_version": 2,
     "name": "Cipher Bridge",
-    "version": "0.9.4",
+    "version": "0.9.5",
     "description": "__MSG_extensionDescription__",
     "browser_specific_settings": {
         "gecko": {
@@ -194,8 +194,7 @@
         "webRequest",
         "webRequestBlocking",
         "https://*/*",
-        "http://*/*",
-        "https://api.github.com/"
+        "http://*/*"
     ],
     "optional_permissions": [
         "privacy"

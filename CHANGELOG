@@ -6,6 +6,34 @@ than the upstream releases they descend from. Upstream's own history is kept
 under the heading further down, unchanged.
 
 
+0.9.5 (2026-12-26)
+=========================
+- Only offer credentials to frames with the same origin as the page, unless
+  Site Preferences allows iframes. A frame from another subdomain of the same
+  site used to be offered the page's logins. This is KeePassXC-Browser's fix
+  from 1.10.4.1 (credits: NATO Cyber Security Centre (NCSC), Pedro Paniago
+  NCIA/NCSC, @router0mail)
+- Stop exposing the extension's address to web pages. The in-field icon color
+  was set on each page's root element, where any site could read a URL that in
+  Firefox identifies the browser profile. The icons themselves gave the same
+  address away through the page's Largest Contentful Paint entries, so they are
+  no longer drawn as background images
+- Do not add the passkeys script to pages while Cipher has no passkey support.
+  Its address was readable in the same way
+- When a site allows cross-origin iframes, no longer answer a frame with the
+  credentials already retrieved for another origin in the same tab
+- Remove the update check, which asked GitHub for KeePassXC's releases, and the
+  permission for api.github.com. Settings exported by earlier versions still
+  import
+- Finish requests that Cipher answers with error code 0 instead of waiting for
+  them forever, and requests still pending when the connection is lost
+- Use the safe on open pages right after pairing. Fields kept a gray icon and
+  offered no logins until the page was reloaded. The same goes for a page
+  that is behind another window while the safe is opened
+- Keep the pairing when the popup is opened again while Cipher is still asking
+  whether to allow the browser. The extension took the wait for a lost
+  connection, ignored the answer and had to be paired once more
+
 0.9.4 (2026-09-30)
 =========================
 - Draw the toolbar icon as the cipher wheel, the same drawing the application's

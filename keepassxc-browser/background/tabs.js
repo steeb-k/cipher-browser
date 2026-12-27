@@ -8,6 +8,7 @@ const TAB_OBJECT = {
         url: ''
     },
     credentials: [],
+    credentialsOrigin: undefined,
     errorMessage: null,
     iframeDetected: false,
     loginList: [],

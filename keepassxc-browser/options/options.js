@@ -109,11 +109,6 @@ options.initGeneralSettings = async function() {
         checkbox.addEventListener('click', changeCheckboxValue);
     }
 
-    $('#tab-general-settings input[type=radio]#checkUpdateThreeDays').value = CHECK_UPDATE_THREE_DAYS;
-    $('#tab-general-settings input[type=radio]#checkUpdateOneWeek').value = CHECK_UPDATE_ONE_WEEK;
-    $('#tab-general-settings input[type=radio]#checkUpdateOneMonth').value = CHECK_UPDATE_ONE_MONTH;
-    $('#tab-general-settings input[type=radio]#checkUpdateNever').value = CHECK_UPDATE_NEVER;
-
     $('#tab-general-settings input[type=range]').value = options.settings['redirectAllowance'];
     $('#redirectAllowanceLabel').textContent = tr('optionsRedirectAllowance',
         options.settings['redirectAllowance'] === 11 ? 'Infinite' : String(options.settings['redirectAllowance']));
@@ -187,15 +182,6 @@ options.initGeneralSettings = async function() {
     await browser.runtime.sendMessage({
         action: 'get_keepassxc_versions'
     }).then(options.showKeePassXCVersions);
-
-    $('#tab-general-settings button.checkUpdateKeePassXC').addEventListener('click', function(e) {
-        e.preventDefault();
-        e.disabled = true;
-
-        browser.runtime.sendMessage({
-            action: 'check_update_keepassxc'
-        }).then(options.showKeePassXCVersions);
-    });
 
     browser.commands.getAll().then(function(commands) {
         commands.forEach(function(command) {
@@ -284,12 +270,14 @@ options.initGeneralSettings = async function() {
                     const contents = JSON.parse(ev.target.result);
 
                     // A quick check that this is the KeePassXC-Browser settings file
-                    if (contents['checkUpdateKeePassXC'] === undefined
-                        || contents['autoCompleteUsernames'] === undefined
+                    if (contents['autoCompleteUsernames'] === undefined
                         || contents['autoFillAndSend'] === undefined) {
                         console.log('Error: Not a KeePassXC-Browser settings file.');
                         return;
                     }
+
+                    // Older exports carry the removed update check option
+                    delete contents['checkUpdateKeePassXC'];
 
                     // Verify the import
                     temporarySettings = contents;
@@ -363,15 +351,10 @@ options.showKeePassXCVersions = async function(response) {
     if (response.current === '') {
         response.current = 'unknown';
     }
-    if (response.latest === '') {
-        response.latest = 'unknown';
-    }
 
     $('#tab-general-settings .kphVersion span.yourVersion').textContent = response.current;
-    $('#tab-general-settings .kphVersion span.latestVersion').textContent = response.latest;
     $('#tab-about span.versionKPH').textContent = response.current;
     $('#tab-about span.kpxcVersion').textContent = response.current;
-    $('#tab-general-settings button.checkUpdateKeePassXC').disabled = false;
 
     const featureList = await browser.runtime.sendMessage({ action: 'get_features_list' });
     if (featureList?.requiredKeePassXCVersionFound) {

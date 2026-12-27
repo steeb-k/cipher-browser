@@ -1,32 +1,38 @@
 /*
- * In-field icons in the colour chosen in Cipher.
+ * In-field icons in the color chosen in Cipher.
  *
  * Loaded into each icon's shadow root after the upstream stylesheet
  * (username.css, totp.css, pwgen.css), so these rules win on order. The
  * image comes from a custom property that content/cipher-icons.js sets on
- * the document root; custom properties inherit across the shadow boundary,
- * which is what lets one script colour icons it cannot otherwise reach.
+ * the icon element itself, inside the shadow root, where the page cannot
+ * read it.
+ *
+ * Drawn as a border image and not as a background: browsers report the URL of
+ * a page's largest background image to the page (Largest Contentful Paint),
+ * even for an element inside a closed shadow root.
  *
  * Each fallback is the brand pink set, for the moment before the script has
- * run and for a page that manages to strip the property. Relative URLs, so
- * this works without the __MSG_@@extension_id__ placeholder upstream needs
- * for its per-browser rules.
+ * run. Relative URLs, so this works without the __MSG_@@extension_id__
+ * placeholder upstream needs for its per-browser rules.
  */
 
 .kpxc-username-icon.unlock,
 .kpxc-username-icon.unlock-moz,
 .kpxc-username-icon.unlock-safari {
-    background-image: var(--cipher-icon-unlock, url('../icons/field/colored/unlock.svg'));
+    background: none;
+    border-image: var(--cipher-icon-unlock, url('../icons/field/colored/unlock.svg')) 0 fill / 0 stretch;
 }
 
 .kpxc-totp-icon,
 .kpxc-totp-icon-moz,
 .kpxc-totp-icon-safari {
-    background-image: var(--cipher-icon-totp, url('../icons/field/colored/totp.svg'));
+    background: none;
+    border-image: var(--cipher-icon-totp, url('../icons/field/colored/totp.svg')) 0 fill / 0 stretch;
 }
 
 .kpxc-pwgen-icon.key,
 .kpxc-pwgen-icon.key-moz,
 .kpxc-pwgen-icon.key-safari {
-    background-image: var(--cipher-icon-key, url('../icons/field/colored/key.svg'));
+    background: none;
+    border-image: var(--cipher-icon-key, url('../icons/field/colored/key.svg')) 0 fill / 0 stretch;
 }

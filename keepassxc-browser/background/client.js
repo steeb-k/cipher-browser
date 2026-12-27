@@ -88,7 +88,7 @@ const kpErrors = {
     },
 
     getError(errorCode) {
-        return this.errorMessages[errorCode].msg;
+        return (this.errorMessages[errorCode] ?? this.errorMessages[this.UNKNOWN_ERROR]).msg;
     }
 };
 
@@ -99,10 +99,10 @@ const messageBuffer = {
         this.buffer.push(message);
     },
 
-    // Returns corresponding message from the response. If the response is an error,
-    // return the first matching action from the buffer.
+    // Returns corresponding message from the response. Only errors come without a nonce,
+    // return the first matching action from the buffer for them.
     getMessage(response) {
-        const isError = Boolean(!response.nonce && response.error && response.errorCode);
+        const isError = !response.nonce;
         return this.buffer.find(message => {
             if (keepassClient.incrementedNonce(message.request.nonce) === response.nonce
                 || (isError && message.request?.action === response?.action)) {
@@ -120,6 +120,18 @@ const messageBuffer = {
         const index = this.buffer.indexOf(message);
         if (index >= 0 && index < this.buffer.length) {
             this.buffer.splice(index, 1);
+        }
+    },
+
+    // Completes every pending request with an error. No reply can arrive after the connection is gone.
+    failAll(errorCode) {
+        for (const message of this.buffer.splice(0)) {
+            message.cancelTimeout();
+            message.resolve({
+                action: message.request.action,
+                error: kpErrors.getError(errorCode),
+                errorCode: errorCode
+            });
         }
     },
 };
@@ -208,6 +220,12 @@ keepassClient.handleNativeMessage = async function(response) {
     });
 };
 
+// A reply that carries an error code, including a numeric 0, or reports no success
+keepassClient.isErrorResponse = function(response) {
+    const hasCode = response?.errorCode !== undefined && response?.errorCode !== null && response?.errorCode !== '';
+    return hasCode || response?.success === false || response?.success === 'false';
+};
+
 keepassClient.handleResponse = function(response, incrementedNonce, tab) {
     if (response.message && response.nonce) {
         const res = keepassClient.decrypt(response.message, response.nonce);
@@ -222,8 +240,12 @@ keepassClient.handleResponse = function(response, incrementedNonce, tab) {
         if (keepassClient.verifyResponse(parsed, incrementedNonce)) {
             return parsed;
         }
-    } else if (response.error && response.errorCode) {
-        keepass.handleError(tab, response.errorCode, response.error);
+
+        if (keepassClient.isErrorResponse(parsed)) {
+            keepass.handleError(tab, parsed.errorCode ?? kpErrors.UNKNOWN_ERROR, parsed.error);
+        }
+    } else {
+        keepass.handleError(tab, response.errorCode ?? kpErrors.UNKNOWN_ERROR, response.error);
     }
 
     return undefined;
@@ -391,6 +413,9 @@ keepassClient.connectToNative = function() {
     if (keepassClient.nativePort) {
         keepassClient.nativePort.disconnect();
     }
+
+    // Disconnecting from this side does not call onDisconnected()
+    messageBuffer.failAll(kpErrors.ACTION_CANCELLED_OR_DENIED);
     keepassClient.nativeConnect();
 };
 
@@ -412,6 +437,7 @@ function onDisconnected() {
     keepass.associated.hash = null;
     keepass.databaseHash = '';
 
+    messageBuffer.failAll(kpErrors.TIMEOUT_OR_NOT_CONNECTED);
     page.clearAllLogins();
     keepass.updatePopup('cross');
     keepass.updateDatabaseHashToContent();

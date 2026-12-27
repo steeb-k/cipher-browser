@@ -71,7 +71,6 @@ unsaved changes.
 | `webRequestBlocking`      | For handling HTTP Basic Auth |
 | `http://*/*`              | To allow using Cipher Bridge on all websites |
 | `https://*/*`             | To allow using Cipher Bridge on all websites |
-| `https://api.github.com/` | Inherited from upstream's version check; unused by Cipher Bridge |
 
 ## Protocol
 

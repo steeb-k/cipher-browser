@@ -134,4 +134,3 @@ test('Test elementsOverlap()', async ({ page }) => {
     // Overlay is outside the input field
     expect(elementsOverlap(inputRect, { left: 210, top: 0, right: 240, bottom: 40 })).toBe(false);
 });
-

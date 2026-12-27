@@ -4,12 +4,6 @@ const $ = function(elem) {
     return document.querySelector(elem);
 };
 
-function updateAvailableResponse(available) {
-    if (available) {
-        $('#update-available').show();
-    }
-}
-
 async function initSettings() {
     $('#settings #options-button').addEventListener('click', () => {
         browser.runtime.openOptionsPage().then(close());
@@ -57,8 +51,4 @@ async function getLoginData(useBasicAuth = false) {
     } else {
         document.addEventListener('DOMContentLoaded', initSettings);
     }
-
-    updateAvailableResponse(await browser.runtime.sendMessage({
-        action: 'update_available_keepassxc'
-    }));
 })();

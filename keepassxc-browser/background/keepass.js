@@ -15,12 +15,12 @@ keepass.cacheTimeout = 30 * 1000; // Milliseconds
 keepass.clientID = '';
 keepass.currentKeePassXC = '';
 keepass.databaseHash = '';
+keepass.isAssociating = false;
 keepass.isConnected = false;
 keepass.isDatabaseClosed = true;
 keepass.isEncryptionKeyUnrecognized = false;
 keepass.isKeePassXCAvailable = false;
 keepass.keyPair = { publicKey: null, secretKey: null };
-keepass.latestVersionUrl = 'https://api.github.com/repos/keepassxreboot/keepassxc/releases/latest';
 keepass.previousDatabaseHash = '';
 keepass.reconnectLoop = null;
 keepass.requiredKeePassXC = '2.6.0';
@@ -51,8 +51,7 @@ const kpActions = {
     ICON_COLOR: 'icon-color'
 };
 
-browser.storage.local.get({ 'latestKeePassXC': { 'version': '', 'lastChecked': null }, 'keyRing': {} }).then((item) => {
-    keepass.latestKeePassXC = item.latestKeePassXC;
+browser.storage.local.get({ 'keyRing': {} }).then((item) => {
     keepass.keyRing = item.keyRing;
 });
 
@@ -222,6 +221,11 @@ keepass.associate = async function(tab) {
         return AssociatedAction.ASSOCIATED;
     }
 
+    // The user is already being asked
+    if (keepass.isAssociating) {
+        return AssociatedAction.NOT_ASSOCIATED;
+    }
+
     try {
         await keepass.getDatabaseHash(tab);
         if (keepass.isDatabaseClosed || !keepass.isKeePassXCAvailable) {
@@ -242,13 +246,18 @@ keepass.associate = async function(tab) {
             idKey: idKey
         };
 
+        keepass.isAssociating = true;
         const response = await keepassClient.sendMessage(kpAction, tab, messageData, nonce, false, true);
         if (response) {
             keepass.setCryptoKey(response.id, idKey);
             keepass.associated.value = true;
             keepass.associated.hash = response.hash || 0;
 
+            // Pages have to look again, as after an unlock. The popup cannot tell them, because
+            // it is closed as soon as the application's window takes the focus.
+            page.clearAllLogins();
             browserAction.showDefault(tab);
+            keepass.updateDatabaseHashToContent();
             return AssociatedAction.NEW_ASSOCIATION;
         }
 
@@ -256,6 +265,8 @@ keepass.associate = async function(tab) {
         return AssociatedAction.NOT_ASSOCIATED;
     } catch (err) {
         logError(`associate failed: ${err}`);
+    } finally {
+        keepass.isAssociating = false;
     }
 
     return AssociatedAction.NOT_ASSOCIATED;
@@ -384,13 +395,20 @@ keepass.getDatabaseHash = async function(tab, args = []) {
                 }
 
                 return parsed.hash;
-            } else if (parsed.errorCode) {
+            } else if (keepassClient.isErrorResponse(parsed)) {
                 keepass.databaseHash = '';
                 keepass.isDatabaseClosed = true;
                 keepass.handleError(tab, kpErrors.DATABASE_NOT_OPENED);
                 return keepass.databaseHash;
             }
 
+            return keepass.databaseHash;
+        }
+
+        // Nothing else is answered while the user is being asked about a pairing. That is no lost connection,
+        // and the reply to the pairing would be refused without the hash.
+        if (keepass.isAssociating && keepass.isConnected && response.errorCode === kpErrors.TIMEOUT_OR_NOT_CONNECTED) {
+            keepass.isKeePassXCAvailable = true;
             return keepass.databaseHash;
         }
 
@@ -895,39 +913,6 @@ keepass.setcurrentKeePassXCVersion = function(version) {
     }
 };
 
-keepass.keePassXCUpdateAvailable = async function() {
-    const checkUpdate = Number(page.settings.checkUpdateKeePassXC);
-    if (checkUpdate !== CHECK_UPDATE_NEVER) {
-        const lastChecked = keepass.latestKeePassXC.lastChecked
-            ? new Date(keepass.latestKeePassXC.lastChecked)
-            : new Date(1986, 11, 21);
-        const daysSinceLastCheck = Math.floor(((new Date()).getTime() - lastChecked.getTime()) / 86400000);
-        if (daysSinceLastCheck >= checkUpdate) {
-            await keepass.checkForNewKeePassXCVersion();
-        }
-
-        return compareVersion(keepass.currentKeePassXC, keepass.latestKeePassXC.version, false);
-    }
-
-    return false;
-};
-
-keepass.checkForNewKeePassXCVersion = async function() {
-    let version = -1;
-
-    try {
-        const response = await fetch(keepass.latestVersionUrl, { signal: AbortSignal.timeout(DEFAULT_FETCH_TIMEOUT) });
-        const jsonData = await response.json();
-        if (jsonData?.tag_name && jsonData?.prerelease === false) {
-            version = jsonData.tag_name;
-            keepass.latestKeePassXC.version = version;
-        }
-    } catch (ex) {
-        logError(`checkForNewKeePassXCVersion error: ${ex}`);
-    }
-    keepass.latestKeePassXC.lastChecked = new Date().valueOf();
-};
-
 // Implements retrieval of Related Origin Requests for passkeys
 // https://www.w3.org/TR/webauthn-3/#sctn-related-origins
 keepass.getPasskeysRelatedOrigins = async function(rpId) {
@@ -971,7 +956,7 @@ keepass.clearErrorMessage = function(tab) {
 };
 
 keepass.handleError = function(tab, errorCode, errorMessage = '') {
-    if (errorMessage.length === 0) {
+    if (typeof errorMessage !== 'string' || errorMessage.length === 0) {
         errorMessage = kpErrors.getError(errorCode);
     }
 

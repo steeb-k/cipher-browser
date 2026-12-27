@@ -73,12 +73,13 @@ div.kpxc-banner .kpxc-banner-icon {
     background-size: contain;
 }
 
+/* Firefox: drawn as border images. A background image here is reported to the
+   page as its largest contentful paint, with the extension's per-profile URL. */
 div.kpxc-banner .kpxc-banner-icon-moz {
     width: 24px;
     height: 24px;
     overflow: hidden;
-    background: url('moz-extension://__MSG_@@extension_id__/icons/keepassxc.svg') right no-repeat;
-    background-size: contain;
+    border-image: url('moz-extension://__MSG_@@extension_id__/icons/keepassxc.svg') 0 fill / 0 stretch;
 }
 
 div.kpxc-banner .kpxc-banner-icon-safari {
@@ -101,8 +102,7 @@ div.kpxc-banner .kpxc-help-icon-moz {
     width: 24px;
     height: 24px;
     overflow: hidden;
-    background: url('moz-extension://__MSG_@@extension_id__/icons/help.svg') right no-repeat;
-    background-size: contain;
+    border-image: url('moz-extension://__MSG_@@extension_id__/icons/help.svg') 0 fill / 0 stretch;
 }
 
 div.kpxc-banner .kpxc-help-icon-safari {

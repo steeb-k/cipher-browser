@@ -17,7 +17,6 @@ const defaultSettings = {
     autoRetrieveCredentials: true,
     autoSubmit: false,
     bannerPosition: BannerPosition.TOP,
-    checkUpdateKeePassXC: CHECK_UPDATE_NEVER,
     clearCredentialsTimeout: 10,
     colorTheme: 'system',
     connectionMethod: ConnectionMethod.NATIVE_MESSAGING,
@@ -203,7 +202,9 @@ page.retrieveCredentials = async function(tab, args = []) {
 
     const [ url, submitUrl, force ] = args;
     const currentTab = tabs.getTabFromId(tab.id);
-    if (currentTab?.credentials?.length > 0 && !force) {
+    // Allowed cross-origin iframes share the tab. Never answer one origin with another's credentials.
+    const origin = URL.canParse(url) ? new URL(url).origin : url;
+    if (currentTab?.credentials?.length > 0 && currentTab.credentialsOrigin === origin && !force) {
         return currentTab.credentials;
     }
 
@@ -220,7 +221,7 @@ page.retrieveCredentials = async function(tab, args = []) {
     }
 
     const credentials = await keepass.retrieveCredentials(tab, args);
-    tabs.updateTabValues(tab.id, { credentials: credentials });
+    tabs.updateTabValues(tab.id, { credentials: credentials, credentialsOrigin: origin });
     return credentials;
 };
 
@@ -381,17 +382,20 @@ page.setAllowIframes = async function(tab, args = []) {
 };
 
 page.isIframeAllowed = async function(tab, args = []) {
-    const [ url, hostname ] = args;
-    const baseDomain = await page.getBaseDomainFromUrl(hostname, url);
-
     // Allow if exception has been set from Site Preferences
-    if (tabs.getTabFromId(tab.id)?.allowIframes) {
+    if (tabs.getTabFromId(tab?.id)?.allowIframes) {
         return true;
     }
 
-    // Allow iframe if the base domain is included in iframes' and tab's hostname
-    const tabUrl = new URL(tab?.url);
-    return hostname.endsWith(baseDomain) && tabUrl.hostname?.endsWith(baseDomain);
+    try {
+        const [ url ] = args;
+        const currentFrameUrl = new URL(url);
+        const tabUrl = new URL(tab?.url);
+        return currentFrameUrl.origin === tabUrl.origin;
+    } catch (e) {
+        logError(e);
+        return false;
+    }
 };
 
 /**
