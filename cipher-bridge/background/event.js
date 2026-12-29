@@ -37,7 +37,7 @@ kpxcEvent.showStatus = async function(tab, configured, internalPoll, forceShowDe
         encryptionKeyUnrecognized: keepass.isEncryptionKeyUnrecognized,
         error: errorMessage,
         iframeDetected: iframeDetected,
-        identifier: keyId,
+        identifier: shownKeyName(keyId),
         keePassXCAvailable: keepass.isKeePassXCAvailable,
         showGettingStartedGuideAlert: page.settings.showGettingStartedGuideAlert,
         showTroubleshootingGuideAlert: page.settings.showTroubleshootingGuideAlert,
@@ -143,7 +143,9 @@ kpxcEvent.onGetConnectedDatabase = async function() {
     return Promise.resolve({
         count: Object.keys(keepass.keyRing).length,
         hash: keepass.associated.hash,
-        identifier: (keepass.keyRing[keepass.associated.hash]) ? keepass.keyRing[keepass.associated.hash].id : null
+        identifier: (keepass.keyRing[keepass.associated.hash])
+            ? shownKeyName(keepass.keyRing[keepass.associated.hash].id)
+            : null
     });
 };
 

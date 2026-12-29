@@ -120,6 +120,7 @@ export default defineConfig([globalIgnores(["**/*.min.js"]), {
             retrieveColorScheme: "readonly",
             sendMessage: "readonly",
             showNotification: "readonly",
+            shownKeyName: "readonly",
             siteMatch: "readonly",
             SitePreferences: "readonly",
             slashNeededForUrl: "readonly",

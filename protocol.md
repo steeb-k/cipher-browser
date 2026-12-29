@@ -50,6 +50,8 @@ Unencrypted message:
 }
 ```
 
+Cipher Bridge also sends `"browserName"`, such as `"Firefox"`, where the browser says what it is. Cipher names the pairing after it; KeePassXC ignores it.
+
 Request:
 ```json
 {

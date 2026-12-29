@@ -6,6 +6,20 @@ than the upstream releases they descend from. Upstream's own history is kept
 under the heading further down, unchanged.
 
 
+0.9.13 (2026-12-29)
+=========================
+- Tell Cipher which browser is asking to connect (Firefox, Chrome, Edge and so
+  on, never the user agent string), so that Cipher can name the pairing itself
+  and nobody has to type a name. KeePassXC ignores this
+- Show the name that Cipher gave without the part that only tells pairings
+  apart
+- Offer to connect again when access was taken away in Cipher. Until now the
+  popup only showed an error until the browser was restarted
+- Ask only once when the connect button is clicked twice
+- Keep a new key for the safe that was asked about, also if another one was
+  opened before the answer, whose key it replaced until now
+
+
 0.9.12 (2026-12-27)
 =========================
 - Offer to save a submitted login right away while Cipher is locked or not

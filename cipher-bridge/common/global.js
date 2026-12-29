@@ -86,6 +86,12 @@ const isEdge = function() {
     return navigator.userAgent.indexOf('Edg') !== -1;
 };
 
+// Cipher ends the names it makes up in a part that only tells them apart, after a character that cannot be seen.
+// That part is not shown; what is sent back to Cipher stays the whole name.
+const shownKeyName = function(id) {
+    return id ? id.replace(/\u2063 #[0-9a-f]{6}/, '') : id;
+};
+
 const getIconClass = function(className) {
     if (isFirefox()) {
         return className + '-moz';

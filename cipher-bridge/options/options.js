@@ -441,7 +441,7 @@ options.initConnectedDatabases = function() {
             ? new Date(options.keyRing[hash].created).toLocaleDateString()
             : 'unknown';
 
-        row.children[0].textContent = options.keyRing[hash].id;
+        row.children[0].textContent = shownKeyName(options.keyRing[hash].id);
         row.children[1].textContent = options.getPartiallyHiddenKey(options.keyRing[hash].key);
         row.children[2].textContent = lastUsed;
         row.children[3].textContent = date;

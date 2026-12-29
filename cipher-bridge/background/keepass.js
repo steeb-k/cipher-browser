@@ -14,6 +14,7 @@ keepass.clientID = '';
 keepass.currentKeePassXC = '';
 keepass.databaseHash = '';
 keepass.isAssociating = false;
+keepass.isPreparingAssociation = false;
 keepass.isConnected = false;
 keepass.isDatabaseClosed = true;
 keepass.isEncryptionKeyUnrecognized = false;
@@ -297,16 +298,46 @@ keepass.generatePassword = async function(tab) {
     }
 };
 
+// What browser this is, if it says so itself. The user agent string is not used: it says much more, and many
+// browsers copy each other's.
+keepass.getBrowserName = async function() {
+    try {
+        // Firefox and the browsers built on it
+        if (browser.runtime?.getBrowserInfo) {
+            const info = await browser.runtime.getBrowserInfo();
+            return info?.name || undefined;
+        }
+
+        // Chromium ones. Their brands are mixed with made-up ones, and most also claim to be Chromium and some
+        // to be Chrome, so the most telling one that is known wins.
+        const brands = navigator.userAgentData?.brands?.map(item => item.brand) ?? [];
+        const known = [
+            [ 'Microsoft Edge', 'Edge' ],
+            [ 'Brave', 'Brave' ],
+            [ 'Vivaldi', 'Vivaldi' ],
+            [ 'Opera', 'Opera' ],
+            [ 'Google Chrome', 'Chrome' ],
+            [ 'Chromium', 'Chromium' ]
+        ];
+        return known.find(([ brand ]) => brands.includes(brand))?.[1];
+    } catch (err) {
+        logError(`Cannot tell the browser's name: ${err}`);
+        return undefined;
+    }
+};
+
 keepass.associate = async function(tab) {
     if (keepass.isAssociated()) {
         return AssociatedAction.ASSOCIATED;
     }
 
-    // The user is already being asked
-    if (keepass.isAssociating) {
+    // The user is already being asked, or is about to be. A second click would have Cipher ask again after the
+    // first question was answered.
+    if (keepass.isAssociating || keepass.isPreparingAssociation) {
         return AssociatedAction.NOT_ASSOCIATED;
     }
 
+    keepass.isPreparingAssociation = true;
     try {
         await keepass.getDatabaseHash(tab);
         if (keepass.isDatabaseClosed || !keepass.isKeePassXCAvailable) {
@@ -328,9 +359,19 @@ keepass.associate = async function(tab) {
         };
 
         keepass.isAssociating = true;
+
+        // Cipher's own, which KeePassXC ignores: names the browser in Cipher's question and list
+        const browserName = await keepass.getBrowserName();
+        if (browserName) {
+            messageData.browserName = browserName;
+        }
+
         const response = await keepassClient.sendMessage(kpAction, tab, messageData, nonce, false, true);
         if (response) {
-            keepass.setCryptoKey(response.id, idKey);
+            // Under the database that was asked about. Another one may have become the current one meanwhile, and
+            // its own key must not be lost.
+            keepass.saveKey(response.hash || keepass.databaseHash, response.id, idKey);
+            keepass.isEncryptionKeyUnrecognized = false;
             keepass.associated.value = true;
             keepass.associated.hash = response.hash || 0;
 
@@ -348,6 +389,7 @@ keepass.associate = async function(tab) {
         logError(`associate failed: ${err}`);
     } finally {
         keepass.isAssociating = false;
+        keepass.isPreparingAssociation = false;
     }
 
     return AssociatedAction.NOT_ASSOCIATED;
@@ -406,15 +448,22 @@ keepass.checkAssociation = async function(tab, args = []) {
             key: dbkey
         };
 
-        const response = await keepassClient.sendMessage(kpAction, tab, messageData, nonce, enableTimeout);
+        let errorCode = null;
+        const response = await keepassClient.sendMessage(kpAction, tab, messageData, nonce, enableTimeout, false,
+            undefined, code => errorCode = Number(code));
         if (!response) {
-            const hash = response.hash || 0;
-            keepass.deleteKey(hash);
-            keepass.isEncryptionKeyUnrecognized = true;
-            keepass.handleError(tab, kpErrors.ENCRYPTION_KEY_UNRECOGNIZED);
-            keepass.associated.value = false;
-            keepass.associated.hash = null;
-        } else if (!keepass.isAssociated()) {
+            // Refused, and not just unanswered: access was taken away in the application. Without this the popup
+            // offers no way to connect again, and a request for it does nothing. The error is already shown.
+            if (errorCode === kpErrors.ASSOCIATION_FAILED || errorCode === kpErrors.ENCRYPTION_KEY_UNRECOGNIZED) {
+                keepass.isEncryptionKeyUnrecognized = true;
+                keepass.associated.value = false;
+                keepass.associated.hash = null;
+            }
+
+            return false;
+        }
+
+        if (!keepass.isAssociated()) {
             keepass.handleError(tab, kpErrors.ASSOCIATION_FAILED);
         } else {
             keepass.isEncryptionKeyUnrecognized = false;
@@ -879,11 +928,6 @@ keepass.updateDatabaseHash = function(oldHash, newHash) {
     }
 };
 
-keepass.deleteKey = function(hash) {
-    delete keepass.keyRing[hash];
-    browser.storage.local.set({ 'keyRing': keepass.keyRing });
-};
-
 keepass.getCryptoKey = function() {
     let dbkey = null;
     let dbid = null;
@@ -899,10 +943,6 @@ keepass.getCryptoKey = function() {
     }
 
     return [ dbid, dbkey ];
-};
-
-keepass.setCryptoKey = function(id, key) {
-    keepass.saveKey(keepass.databaseHash, id, key);
 };
 
 keepass.getCryptoKeys = function() {
