@@ -68,7 +68,8 @@ const loadBackground = () => {
             return { action: request.action, errorCode: 15, error: 'No logins found' };
         }
 
-        const reply = { entries, success: 'true', version: '2.7.0', nonce, hash: app.paired ? 'abc' : 'other', error: '' };
+        const reply = { entries, success: 'true', version: '2.7.0', nonce, hash: app.paired ? 'abc' : 'other', error: '',
+            savedAsNew: request.action === 'set-login' && message.uuid === 'deleted' ? 'true' : undefined };
         const encrypted = nacl.box(nacl.util.decodeUTF8(JSON.stringify(reply)), nacl.util.decodeBase64(nonce),
             clientKey, server.secretKey);
         return { action: request.action, message: nacl.util.encodeBase64(encrypted), nonce };
@@ -156,6 +157,18 @@ const login = [ null, 'alice', 'secret', 'https://example.com' ];
 // Until the background scripts have checked for themselves, and are left waiting
 const armed = (keepass: any) => expect.poll(() => [ ...keepass.unlockWaiters ].some((waiter: any) => waiter.waiting))
     .toBe(true);
+
+test('An update of an entry that has been deleted is said to be a new login', async () => {
+    const { keepass, unlock } = loadBackground();
+    await keepass.reconnect();
+    const unlocked = keepass.waitForUnlock(tab);
+    await armed(keepass);
+    unlock();
+    await unlocked;
+    const update = (uuid: string) => keepass.updateCredentials(tab, [ uuid, ...login.slice(1) ]);
+    expect(await update('deleted')).toBe('created');
+    expect(await update('there')).toBe('updated');
+});
 
 test('Waiting for the unlock asks Cipher for it and ends when the safe is opened', async () => {
     const { keepass, app, unlock } = loadBackground();
@@ -729,6 +742,26 @@ test('Going back from the entries before the update is on its way leaves the ban
     await click(page, '#kpxc-banner-btn-new');
     await expect.poll(() => sent(page, 'add_credentials')).toHaveLength(1);
 });
+
+// Another one of the list, or the chosen one itself, which Cipher then saves as a new entry
+for (const [ which, left ] of [ [ 'Another', [ entries[0] ] ], [ 'The chosen', [ entries[1] ] ] ] as const) {
+    test(`${which} entry being deleted since the list was made does not lose the update`, async ({ page }) => {
+        await openPage(page);
+        const url = `http://a-rather-long-name-of-a-server.${'department.'.repeat(4)}test`;
+        await page.evaluate(`kpxc.databaseState = DatabaseState.UNLOCKED;
+            kpxc.rememberCredentials('alice', 'secret', '${url}', ${JSON.stringify(entries)})`);
+        await click(page, '#kpxc-banner-btn-update');
+        await page.evaluate(`window.send = browser.runtime.sendMessage;
+            browser.runtime.sendMessage = async message => {
+                const reply = await send(message);
+                return message.action === 'retrieve_credentials' ? ${JSON.stringify(left)} : reply;
+            }`);
+        await click(page, 'a[entryId="0"]');
+        await expect.poll(() => sent(page, 'update_credentials')).toEqual([ [ 'u1', 'alice', 'secret', url ] ]);
+        // The whole address is asked about
+        expect((await sent(page, 'retrieve_credentials')).map(([ asked ]) => asked)).toContain(url);
+    });
+}
 
 test('A service worker stopped during the wait leaves the banner open', async ({ page }) => {
     await showBanner(page, 'carol');

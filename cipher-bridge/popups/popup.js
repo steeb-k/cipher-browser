@@ -12,6 +12,7 @@ HTMLElement.prototype.hide = function() {
 
 function statusResponse(r) {
     $('#initial-state').hide();
+    $('#connect-refused').hidden = true;
     $('#error-encountered').hide();
     $('#need-reconfigure').hide();
     $('#not-configured').hide();
@@ -81,19 +82,23 @@ const sendMessageToTab = async function(message) {
 (async () => {
     await initColorTheme();
 
-    $('#connect-button').addEventListener('click', async () => {
-        await browser.runtime.sendMessage({
+    const connect = async () => {
+        $('#connect-refused').hidden = true;
+        const result = await browser.runtime.sendMessage({
             action: 'associate'
         });
-        close();
-    });
 
-    $('#reconnect-button').addEventListener('click', async () => {
-        await browser.runtime.sendMessage({
-            action: 'associate'
-        });
+        // Cipher asks nothing then, so there is something to say here and no window to go to
+        if (result === AssociatedAction.REFUSED_FOR_NOW) {
+            $('#connect-refused').hidden = false;
+            return;
+        }
+
         close();
-    });
+    };
+
+    $('#connect-button').addEventListener('click', connect);
+    $('#reconnect-button').addEventListener('click', connect);
 
     $('#reload-status-button').addEventListener('click', async () => {
         statusResponse(await browser.runtime.sendMessage({

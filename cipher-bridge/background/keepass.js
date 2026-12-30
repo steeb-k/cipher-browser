@@ -128,7 +128,9 @@ keepass.updateCredentials = async function(tab, args = []) {
             // KeePassXC versions lower than 2.5.0 will have an empty parsed.error
             let successMessage = response.error;
             if (response.error === 'success' || response.error === '') {
-                successMessage = entryId ? CreationError.UPDATED : CreationError.CREATED;
+                // Cipher's own: the entry has been deleted since it was offered, and stays that way
+                const isUpdated = entryId && response.savedAsNew !== 'true';
+                successMessage = isUpdated ? CreationError.UPDATED : CreationError.CREATED;
                 // Not left to the page, which may be gone by now: the next one would offer the login again
                 await credentials.clearSubmittedCredentials(tab);
             }
@@ -366,7 +368,10 @@ keepass.associate = async function(tab) {
             messageData.browserName = browserName;
         }
 
-        const response = await keepassClient.sendMessage(kpAction, tab, messageData, nonce, false, true);
+        // Cipher's own: it is not asking the user for a while, and says so
+        let isRefusedForNow = false;
+        const response = await keepassClient.sendMessage(kpAction, tab, messageData, nonce, false, true,
+            undefined, (code, reason) => isRefusedForNow = reason === 'too-many-requests');
         if (response) {
             // Under the database that was asked about. Another one may have become the current one meanwhile, and
             // its own key must not be lost.
@@ -381,6 +386,11 @@ keepass.associate = async function(tab) {
             browserAction.showDefault(tab);
             keepass.updateDatabaseHashToContent();
             return AssociatedAction.NEW_ASSOCIATION;
+        }
+
+        if (isRefusedForNow) {
+            keepass.handleError(tab, kpErrors.ACTION_CANCELLED_OR_DENIED, tr('errorMessageTooManyRequests'));
+            return AssociatedAction.REFUSED_FOR_NOW;
         }
 
         keepass.handleError(tab, kpErrors.ASSOCIATION_FAILED);

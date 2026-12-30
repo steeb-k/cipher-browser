@@ -52,6 +52,16 @@ Unencrypted message:
 
 Cipher Bridge also sends `"browserName"`, such as `"Firefox"`, where the browser says what it is. Cipher names the pairing after it; KeePassXC ignores it.
 
+After too many refused requests Cipher stops asking for a while. Its unencrypted error reply then has a field of its own besides the usual code, so that Cipher Bridge can say to try again later. It gives no timeframe. KeePassXC does not send it, and other clients ignore it.
+```json
+{
+    "action": "associate",
+    "error": "Action cancelled or denied",
+    "errorCode": "6",
+    "reason": "too-many-requests"
+}
+```
+
 Request:
 ```json
 {
@@ -407,6 +417,8 @@ Response message data (success, decrypted):
     "version": "2.2.0"
 }
 ```
+
+When `uuid` is an entry that has been deleted since it was offered, Cipher 0.10.1 and later leave that one as it is and save the login as a new entry. The response then also has `"savedAsNew": "true"`. KeePassXC does not send it.
 
 ### test-associate
 Unencrypted message:

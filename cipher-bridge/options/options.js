@@ -456,7 +456,9 @@ options.initConnectedDatabases = function() {
     }
 
     $('#connect-button').addEventListener('click', async function() {
+        $('#connect-refused').hidden = true;
         const result = await browser.runtime.sendMessage({ action: 'associate' });
+        $('#connect-refused').hidden = result !== AssociatedAction.REFUSED_FOR_NOW;
 
         if (result === AssociatedAction.NEW_ASSOCIATION) {
             // Update the connection list with the added hash

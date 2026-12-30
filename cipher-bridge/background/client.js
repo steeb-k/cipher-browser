@@ -238,7 +238,8 @@ keepassClient.isErrorResponse = function(response) {
     return hasCode || response?.success === false || response?.success === 'false';
 };
 
-// Calls onError with the code of an error, as the caller only gets undefined for it
+// Calls onError with the code of an error, as the caller only gets undefined for it. An error that is not
+// encrypted can also come with Cipher's own reason, passed on as the second argument.
 keepassClient.handleResponse = function(response, incrementedNonce, tab, onError = () => {}) {
     if (response.message && response.nonce) {
         const res = keepassClient.decrypt(response.message, response.nonce);
@@ -261,7 +262,7 @@ keepassClient.handleResponse = function(response, incrementedNonce, tab, onError
         }
     } else {
         keepass.handleError(tab, response.errorCode ?? kpErrors.UNKNOWN_ERROR, response.error);
-        onError(response.errorCode ?? kpErrors.UNKNOWN_ERROR);
+        onError(response.errorCode ?? kpErrors.UNKNOWN_ERROR, response.reason);
     }
 
     return undefined;

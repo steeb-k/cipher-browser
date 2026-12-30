@@ -648,18 +648,16 @@ kpxcBanner.updateCredentials = async function(credentials = {}) {
                     credentials.username = cred.login;
                 }
 
-                let url = credentials.url;
-                url = (url.length > 50) ? url.substring(0, 50) + '...' : url;
-
                 if (!await kpxcBanner.waitForUnlock(credentials)) {
                     return;
                 }
 
                 const attempt = kpxcBanner.saveAttempt;
-                // Check if the password has changed for the updated credentials
+                // Whether entries can be read. Some may have been added or deleted since the list was made, also the
+                // chosen one: Cipher then saves the login as a new entry.
                 browser.runtime.sendMessage({
                     action: 'retrieve_credentials',
-                    args: [ url, '', true ] // Sets triggerUnlock to true
+                    args: [ credentials.url, '', true ] // Sets triggerUnlock to true
                 }).then(async creds => {
                     // The user has gone back in the meantime
                     if (attempt !== kpxcBanner.saveAttempt) {
@@ -670,11 +668,6 @@ kpxcBanner.updateCredentials = async function(credentials = {}) {
                     // Nothing comes back for a safe that has just been locked, or a tab that is not in view
                     if (!creds?.length) {
                         kpxcBanner.keepOpen(tr('rememberErrorCannotSaveCredentials'));
-                        return;
-                    }
-
-                    if (creds.length !== credentials.list.length) {
-                        kpxcBanner.verifyResult('error');
                         return;
                     }
 

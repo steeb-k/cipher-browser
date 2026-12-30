@@ -45,7 +45,8 @@ const AssociatedAction = {
     NOT_ASSOCIATED: 0,
     ASSOCIATED: 1,
     NEW_ASSOCIATION: 2,
-    CANCELED: 3
+    CANCELED: 3,
+    REFUSED_FOR_NOW: 4
 };
 
 const BannerPosition = {

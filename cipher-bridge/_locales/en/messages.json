@@ -123,6 +123,10 @@
         "message": "Message encryption failed. Is Cipher running?",
         "description": "Message encryption failed. Is KeePassXC running?"
     },
+    "errorMessageTooManyRequests": {
+        "message": "Cipher is not taking new connection requests right now. Try again later.",
+        "description": "Cipher turned a connection request away without asking the user, after too many of them."
+    },
     "errorMessageAssociate": {
         "message": "Cipher association failed, try again.",
         "description": "KeePassXC association failed, try again."

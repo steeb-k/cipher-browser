@@ -18,6 +18,14 @@ under the heading further down, unchanged.
 - Ask only once when the connect button is clicked twice
 - Keep a new key for the safe that was asked about, also if another one was
   opened before the answer, whose key it replaced until now
+- Say to try again later when Cipher is not taking new connection requests,
+  after too many of them, instead of doing nothing that can be seen
+- Keep a changed password when the entry it is for, or another one of the list,
+  has been deleted in Cipher since the list was made. Until now the update
+  ended with an error and the login was gone. Cipher 0.10.1 and later save it
+  as a new entry, and the notice says so
+- Use the whole address of a long login page when updating an entry chosen from
+  the list, not the shortened one that the banner shows
 
 
 0.9.12 (2026-12-27)
